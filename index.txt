@@ -1,0 +1,3464 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>射频道场 · RFID 期末 65 题闯关</title>
+<script>window.__RFID_VPS_SERVER__=true;</script>
+<style>
+:root {
+  --bg: #0b101b;
+  --bg-elev: #111827;
+  --card: #151e31;
+  --card-hover: #1a253d;
+  --border: #24324d;
+  --text: #e6edf7;
+  --muted: #94a3b8;
+  --dim: #64748b;
+  --accent: #22d3ee;
+  --accent-2: #818cf8;
+  --green: #34d399;
+  --amber: #fbbf24;
+  --rose: #fb7185;
+  --red-ans: #ff6b81;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+button, input, select { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: var(--bg-elev);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 40;
+  transition: transform 0.25s ease;
+}
+
+.brand {
+  padding: 20px 18px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #06b6d4, #6366f1);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 16px;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(34, 211, 238, 0.3);
+  flex-shrink: 0;
+}
+.brand h1 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+.brand p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.progress-card {
+  margin: 14px 14px 10px;
+  padding: 14px;
+  background: linear-gradient(145deg, rgba(34,211,238,0.1), rgba(129,140,248,0.08));
+  border: 1px solid rgba(34,211,238,0.25);
+  border-radius: 12px;
+}
+.rank-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+.rank-badge {
+  background: rgba(34,211,238,0.15);
+  color: var(--accent);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 12px;
+}
+.xp-text {
+  font-weight: 700;
+  color: var(--amber);
+  font-size: 13px;
+}
+.progress-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+.progress-sub {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.nav-section-label {
+  padding: 10px 18px 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  font-weight: 700;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  text-align: left;
+  transition: all 0.18s ease;
+}
+.nav-btn:hover {
+  background: rgba(255,255,255,0.04);
+  color: var(--text);
+}
+.nav-btn.active {
+  background: rgba(34,211,238,0.12);
+  border-color: rgba(34,211,238,0.35);
+  color: #fff;
+  font-weight: 600;
+}
+.nav-btn-left {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.nav-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.06);
+  display: grid;
+  place-items: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.nav-btn.active .nav-num {
+  background: var(--accent);
+  color: #0b101b;
+}
+.nav-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.nav-count {
+  font-size: 11.5px;
+  color: var(--dim);
+  flex-shrink: 0;
+}
+.nav-count.done {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 12px 14px 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.foot-btn {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.foot-btn:hover { border-color: var(--accent); color: var(--accent); }
+.foot-btn.danger { color: var(--rose); border-color: rgba(251,113,133,0.28); background: rgba(251,113,133,0.06); }
+.foot-btn.danger:hover { border-color: var(--rose); background: rgba(251,113,133,0.14); }
+
+/* Mobile header */
+.mobile-topbar {
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 35;
+  background: rgba(17,24,39,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.menu-toggle {
+  padding: 7px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  font-size: 14px;
+  font-weight: 600;
+}
+.sidebar-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 38;
+}
+
+/* Main content */
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 26px 28px 60px;
+  max-width: 1080px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Hero & Cards */
+.hero {
+  background: linear-gradient(135deg, rgba(6,182,212,0.16), rgba(99,102,241,0.16));
+  border: 1px solid rgba(34,211,238,0.28);
+  border-radius: 18px;
+  padding: 26px 26px 24px;
+  margin-bottom: 22px;
+}
+.hero-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(34,211,238,0.12);
+  border: 1px solid rgba(34,211,238,0.3);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h2 {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.hero p {
+  color: var(--muted);
+  font-size: 14.5px;
+  max-width: 720px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  transition: all 0.18s;
+}
+.btn:hover { border-color: var(--accent); color: #fff; }
+.btn-primary {
+  background: linear-gradient(135deg, #06b6d4, #6366f1);
+  border: none;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(99,102,241,0.35);
+}
+.btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-green {
+  background: rgba(52,211,153,0.15);
+  border-color: rgba(52,211,153,0.45);
+  color: var(--green);
+}
+.btn-green.mastered {
+  background: var(--green);
+  color: #06281c;
+  border-color: var(--green);
+}
+.btn-amber {
+  background: rgba(251,191,36,0.14);
+  border-color: rgba(251,191,36,0.4);
+  color: var(--amber);
+}
+.btn-rose {
+  background: rgba(251,113,133,0.14);
+  border-color: rgba(251,113,133,0.4);
+  color: var(--rose);
+}
+.btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.stat-val {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.stat-lbl {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 24px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.level-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.level-card:hover {
+  border-color: var(--accent);
+  background: var(--card-hover);
+  transform: translateY(-2px);
+}
+.level-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.level-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(34,211,238,0.12);
+  padding: 2px 9px;
+  border-radius: 999px;
+}
+.level-meta {
+  font-size: 12px;
+  color: var(--muted);
+}
+.level-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+.level-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.strategy-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.strategy-card h4 {
+  font-size: 14.5px;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+.strategy-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Level View */
+.level-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.level-header h2 { font-size: 24px; font-weight: 800; }
+.level-header p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+.mantra-box {
+  background: linear-gradient(135deg, rgba(251,191,36,0.1), rgba(245,158,11,0.04));
+  border: 1px solid rgba(251,191,36,0.32);
+  border-radius: var(--radius);
+  padding: 15px 18px;
+  margin-bottom: 18px;
+}
+.mantra-box h4 {
+  font-size: 13.5px;
+  color: var(--amber);
+  margin-bottom: 6px;
+}
+.mantra-box ul {
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: #fde68a;
+}
+.mantra-box li { margin-bottom: 3px; }
+
+/* Interactive Lab Container */
+.lab-box {
+  background: var(--card);
+  border: 1px solid rgba(34,211,238,0.32);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+.lab-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.lab-title {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.lab-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.pill-btn {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg-elev);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.pill-btn:hover { color: #fff; border-color: var(--accent); }
+.pill-btn.active {
+  background: rgba(34,211,238,0.18);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.lab-input {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 13px;
+  color: #fff;
+}
+.lab-panel {
+  background: #0d1424;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  overflow-x: auto;
+}
+.lab-readout {
+  margin-top: 10px;
+  padding: 10px 13px;
+  background: rgba(34,211,238,0.08);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* Toolbar */
+.q-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Question Cards */
+.q-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.q-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  transition: border-color 0.2s;
+}
+.q-card.is-mastered {
+  border-color: rgba(52,211,153,0.45);
+  background: linear-gradient(180deg, rgba(52,211,153,0.05), var(--card));
+}
+.q-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.q-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.tag {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.tag-fill { background: rgba(34,211,238,0.14); color: var(--accent); }
+.tag-short { background: rgba(129,140,248,0.18); color: #a5b4fc; }
+.tag-draw { background: rgba(251,191,36,0.16); color: var(--amber); }
+.tag-src { background: rgba(255,255,255,0.06); color: var(--muted); font-weight: 500; }
+.tag-wrong { background: rgba(251,113,133,0.16); color: var(--rose); border: 1px solid rgba(251,113,133,0.35); }
+.nav-count.warn { color: var(--rose); font-weight: 700; }
+.streak-pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: var(--amber); background: rgba(251,191,36,0.12); border: 1px solid rgba(251,191,36,0.32); padding: 2px 9px; border-radius: 999px; }
+.streak-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.18); display: inline-block; }
+.streak-dot.on { background: var(--green); box-shadow: 0 0 6px rgba(52,211,153,0.65); }
+
+.q-stem {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin-bottom: 8px;
+}
+
+/* Fill blank interactive span */
+.blank-slot {
+  display: inline-block;
+  padding: 0 7px;
+  margin: 0 2px;
+  border-bottom: 2px solid var(--red-ans);
+  color: var(--red-ans);
+  font-weight: 700;
+  border-radius: 4px 4px 0 0;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.blank-slot.hidden-ans {
+  background: rgba(255,107,129,0.14);
+  color: transparent;
+  user-select: none;
+  min-width: 56px;
+  position: relative;
+}
+.blank-slot.hidden-ans::after {
+  content: "点击显示";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--rose);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.q-tip {
+  font-size: 12.5px;
+  color: #93c5fd;
+  background: rgba(59,130,246,0.09);
+  border-radius: 8px;
+  padding: 7px 11px;
+  margin-bottom: 10px;
+}
+
+.q-ans-box {
+  margin-top: 10px;
+  padding: 13px 15px;
+  background: #0d1424;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13.8px;
+  color: #dbeafe;
+}
+.q-ans-box.collapsed { display: none; }
+.q-ans-box ol, .q-ans-box ul { padding-left: 20px; }
+.q-ans-box li { margin-bottom: 5px; }
+.q-ans-box strong { color: #fff; }
+
+.q-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* SVG Diagram Box */
+.svg-wrap {
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0;
+  overflow-x: auto;
+}
+.svg-wrap svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Tables */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin: 8px 0;
+}
+.data-table th, .data-table td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.data-table th {
+  background: rgba(34,211,238,0.1);
+  color: var(--accent);
+  font-weight: 700;
+}
+.data-table tr:nth-child(even) td {
+  background: rgba(255,255,255,0.015);
+}
+
+/* Cheat sheet */
+.formula-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.formula-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 15px;
+}
+.formula-card h4 {
+  color: var(--accent);
+  font-size: 14.5px;
+  margin-bottom: 8px;
+}
+.formula-card ul {
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--text);
+}
+.formula-card li { margin-bottom: 4px; }
+
+/* Exam mode */
+.exam-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+.exam-score {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+/* Modal & Toast */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  z-index: 80;
+  place-items: center;
+  padding: 16px;
+}
+.modal-overlay.open { display: grid; }
+.modal-box {
+  background: var(--bg-elev);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  max-width: 440px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+.account-card {
+  margin: 10px 14px 4px;
+  padding: 11px 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  font-size: 12.5px;
+}
+.account-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.account-email {
+  font-weight: 700;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 165px;
+}
+.sync-status {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.sync-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  background: var(--dim);
+  margin-right: 5px;
+}
+.sync-dot.ok { background: var(--green); }
+.sync-dot.busy { background: var(--amber); }
+.sync-dot.err { background: var(--rose); }
+.form-group { margin-bottom: 11px; }
+.form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+.form-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 13.5px;
+  color: #fff;
+}
+.form-input:focus { outline: none; border-color: var(--accent); }
+.sql-pre {
+  background: #090e18;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #93c5fd;
+  overflow-x: auto;
+  white-space: pre;
+  margin: 8px 0;
+}
+.modal-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.modal-box h3 { font-size: 17px; margin-bottom: 8px; }
+.modal-box p { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: #1e293b;
+  border: 1px solid var(--accent);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+  z-index: 90;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+#confettiCanvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 95;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .mobile-topbar { display: flex; }
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-backdrop.open { display: block; }
+  .main { padding: 18px 14px 50px; }
+  .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .level-grid, .strategy-grid, .formula-grid { grid-template-columns: 1fr; }
+}
+
+/* Print styles */
+@media print {
+  body { background: #fff; color: #111; }
+  .sidebar, .mobile-topbar, .no-print, .hero-actions, .q-actions { display: none !important; }
+  .main { max-width: 100%; padding: 0; }
+  .formula-card, .q-card, .stat-card {
+    background: #fff !important;
+    border: 1px solid #ccc !important;
+    color: #111 !important;
+    break-inside: avoid;
+  }
+  .data-table th { background: #eef2ff !important; color: #111 !important; }
+  .data-table td, .data-table th { border-color: #bbb !important; color: #111 !important; }
+  .blank-slot { color: #b91c1c !important; border-bottom-color: #b91c1c !important; }
+}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="mobile-topbar no-print">
+  <button class="menu-toggle" id="mobileMenuBtn">☰ 关卡导航</button>
+  <div style="font-weight:700;font-size:14.5px;">射频道场 · RFID 65 题</div>
+  <div class="xp-text" id="mobileXp">0/325 XP</div>
+</div>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<div class="app-shell">
+  <aside class="sidebar no-print" id="sidebar">
+    <div class="brand">
+      <div class="brand-row">
+        <div class="brand-icon">RF</div>
+        <div>
+          <h1>射频道场</h1>
+          <p>RFID 期末 · 65 题闯关</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="account-card" id="accountCard">
+      <div class="account-row">
+        <span class="account-email" id="accountEmail">本地游客模式</span>
+        <button class="btn btn-sm" id="openAuthBtn" style="padding:4px 9px;font-size:11.5px;">👤 登录/注册</button>
+      </div>
+      <div class="sync-status" id="syncStatusRow">
+        <span><span class="sync-dot" id="syncDot"></span><span id="syncText">仅本地保存</span></span>
+      </div>
+    </div>
+
+    <div class="progress-card">
+      <div class="rank-row">
+        <span class="rank-badge" id="rankBadge">还没出发</span>
+        <span class="xp-text" id="xpDisplay">0 / 325 XP</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="xpFill"></div></div>
+      <div class="progress-sub">
+        <span id="masteredCount">已掌握 0 / 65 题</span>
+        <span id="pctDisplay">0%</span>
+      </div>
+    </div>
+
+    <div class="nav-section-label">学习路线</div>
+    <ul class="nav-list" id="navMain"></ul>
+
+    <div class="nav-section-label">考前冲刺</div>
+    <ul class="nav-list" id="navExtra"></ul>
+
+    <div class="sidebar-footer">
+      <button class="foot-btn" id="quickExamBtn">📝 模拟考（随机 10 题）</button>
+      <button class="foot-btn" id="quickWrongBtn">📕 错题本随机自测</button>
+      <button class="foot-btn" id="quickCheatBtn">📄 考前速查表（可打印）</button>
+      <button class="foot-btn danger" id="resetBtn">↺ 重置学习进度</button>
+    </div>
+  </aside>
+
+  <main class="main" id="mainContent"></main>
+</div>
+
+<div class="modal-overlay" id="resetModal">
+  <div class="modal-box">
+    <h3>确认重置进度？</h3>
+    <p>将清空所有已点亮的题目掌握状态、XP 经验值与错题本记录，无法撤销。</p>
+    <div class="modal-actions">
+      <button class="btn btn-sm" id="cancelResetBtn">取消</button>
+      <button class="btn btn-sm btn-rose" id="confirmResetBtn">确认清空</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="authModal">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;">👤 账号与数据同步</h3>
+      <button class="btn btn-sm" id="closeAuthModalBtn" style="padding:4px 9px;">✕</button>
+    </div>
+    <div class="modal-tabs">
+      <button class="pill-btn active" data-auth-tab="account">👤 账号登录/注册</button>
+      <button class="pill-btn" data-auth-tab="backup">💾 本地备份</button>
+    </div>
+    <div id="authModalBody"></div>
+  </div>
+</div>
+
+<input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;">
+<div class="toast" id="toast"></div>
+
+<script>
+// ==================== 1. 完整 65 题题库数据（严格对应 PDF 分类答案版） ====================
+const LEVELS = [
+  {
+    id: 1,
+    short: "基础与系统架构",
+    title: "第 1 关：RFID 基础与系统架构",
+    subtitle: "系统组成、耦合与数据交换、工作方式、时序与 4 大频段",
+    estMin: 12,
+    mantras: [
+      "系统三大件：电子标签 + 读写器 + 应用系统（中间件+应用软件）。",
+      "两种耦合配两种调制：近场电感耦合 → 负载调制；远场电磁反向散射耦合 → 反向散射调制。",
+      "四大频段记锚点：LF(125/133kHz·动物) → HF(13.56MHz·车票) → UHF(862-928MHz·行李) → MW(2.45/5.8GHz·ETC)。"
+    ],
+    labId: "lab1"
+  },
+  {
+    id: 2,
+    short: "编码、调制与通信模型",
+    title: "第 2 关：数字通信、编码与副载波调制",
+    subtitle: "校验和、多路存取、NRZ-I / 曼彻斯特编码、副载波 5 波形与通信模型",
+    estMin: 18,
+    mantras: [
+      "本教材曼彻斯特约定（必记！）：高→低跳变 = 1，低→高跳变 = 0；波特率 = 2 × 数据传输率。",
+      "反向不归零（NRZ-I）：1 翻转、0 不变 → 抗极性反转，但连 0 丢同步、有直流分量。",
+      "副载波调制 5 步速画：(a)数字 → (b)副载波 → (c)=a切b → (d)高频载波 → (e)=c切d。"
+    ],
+    labId: "lab2"
+  },
+  {
+    id: 3,
+    short: "天线与谐振回路",
+    title: "第 3 关：天线与谐振回路（射频前端）",
+    subtitle: "变压器模型、绕线/蚀刻/印刷、串/并联谐振与电阻/电容负载调制",
+    estMin: 16,
+    mantras: [
+      "阅读器串联谐振 = 电压谐振：阻抗最小、电流最大、L/C 电压为 Q 倍。",
+      "无源标签并联谐振 = 电流谐振：阻抗最大、端电压最大、L/C 支路电流为 Q 倍。",
+      "负载调制区别：R_mod 不改谐振频率（双谐振）；C_mod 使次级失谐并反射引起初级失谐。"
+    ],
+    labId: "lab3"
+  },
+  {
+    id: 4,
+    short: "电子标签原理与结构",
+    title: "第 4 关：电子标签原理与内部结构",
+    subtitle: "无芯片/有芯片、声表面波、整流滤波稳压、S50 卡与射频法 EAS",
+    estMin: 12,
+    mantras: [
+      "有芯片标签三大块：天线 + 射频前端 + 控制电路（微处理器型含：编解码 + 微处理器 + 存储器）。",
+      "无源标签供能三步：交变电压 → 整流 → 滤波 → 稳压 → 芯片直流电压。",
+      "射频法 EAS 防盗：标签内 L-C 谐振在 f_R，当 f_G = f_R 时谐振吸能使磁场振幅减小 → 报警。"
+    ],
+    labId: "lab4"
+  },
+  {
+    id: 5,
+    short: "读写器与芯片系统设计",
+    title: "第 5 关：读写器硬件与经典芯片系统设计",
+    subtitle: "MF RC500 / AT89S51 / P89C58BP 框图、6 步工作流、国际标准与考勤系统",
+    estMin: 20,
+    mantras: [
+      "大题高频核心：AT89S51 + MF RC500（8个框）+ 电控门锁 = 门禁系统；工作流 6 步（初始化→寻卡→防冲突→选卡→认证→读写休眠）。",
+      "国际标准速记：13.56MHz = ISO14443 / 15693 / 18000-3；860~960MHz = 18000-6；微波 = 18000-6/7（2.45GHz 为 18000-4）。",
+      "编码位数：日本 UID ucode = 128 位；EPCglobal EPC = 96 位。"
+    ],
+    labId: "lab5"
+  },
+  {
+    id: 6,
+    short: "中间件、架构与 ETC 应用",
+    title: "第 6 关：RFID 中间件、企业架构与 ETC 应用",
+    subtitle: "企业三类架构、中间件两层/特点/功能、设备接入技术与 5.8 GHz ETC",
+    estMin: 10,
+    mantras: [
+      "中间件两层：边缘层 + 业务集成层；四大功能：设备管理、采集过滤清洗、聚合事件转换、路由集成。",
+      "ETC 三大件（子系统/关键技术通用）：车辆自动识别 + 自动车型分类 + 图像识别；我国频段 5.8 GHz。",
+      "设备接入三大功能：发现与重配、新设备自动免手工接入、简单故障动态重配与自动恢复。"
+    ],
+    labId: "lab6"
+  }
+];
+
+// Question types: 'fill' (45), 'short' (14), 'draw' (6)
+const QUESTIONS = [
+  // ===== LEVEL 1 (12题) =====
+  {
+    id: "F01", level: 1, type: "fill", num: "填空 1", src: "习题 1-1(2)",
+    parts: ["常见的自动识别技术有 ", "条形码识别", " 、 ", "IC卡识别", " 、 ", "生物特征识别", " 、 ", "RFID", " 等。"],
+    tip: "记住四大主流自动识别技术：条码、IC卡、生物特征、RFID。"
+  },
+  {
+    id: "F02", level: 1, type: "fill", num: "填空 2", src: "习题 1-1(3)",
+    parts: ["典型的 RFID 系统主要由 ", "电子标签", " 、 ", "读写器", " 和 ", "应用系统", " 组成，一般把中间件和应用软件统称为应用系统。"],
+    tip: "RFID 三大组成部分：标签 + 读写器 + 应用系统。"
+  },
+  {
+    id: "F03", level: 1, type: "fill", num: "填空 3", src: "习题 1-1(4)",
+    parts: ["在 RFID 系统工作的信道中存在有 3 种事件模型：", "以能量提供为基础的事件模型（能量）", " 、 ", "以时序方式实现数据交换的事件模型（时序）", " 和 ", "以数据交换为目的的事件模型（数据）", " 。"],
+    tip: "抓三个核心词：能量、时序、数据。"
+  },
+  {
+    id: "F04", level: 1, type: "fill", num: "填空 4", src: "习题 1-1(8)",
+    parts: ["在 RFID 系统中，实现读写器与电子标签之间能量与数据的传递耦合类型有两种：", "电感耦合", " 和 ", "电磁反向散射耦合", " 。"],
+    tip: "近场用电感耦合（变压器原理），远场用电磁反向散射耦合（雷达原理）。"
+  },
+  {
+    id: "F05", level: 1, type: "fill", num: "填空 5", src: "习题 1-1(9)",
+    parts: ["读写器和电子标签之间的数据交换方式可以划分为两种，分别是 ", "负载调制", " 和 ", "反向散射调制", " 。"],
+    tip: "电感耦合对应负载调制，电磁反向散射耦合对应反向散射调制。"
+  },
+  {
+    id: "F06", level: 1, type: "fill", num: "填空 6", src: "习题 1-1(10)",
+    parts: ["按照射频识别系统的基本工作方式来划分，可以将射频识别系统分为 ", "全双工系统", " 、 ", "半双工系统", " 和 ", "时序系统", " 。"],
+    tip: "全双工（同时双向）、半双工（交替双向）、时序系统（先供能后回传）。"
+  },
+  {
+    id: "F35", level: 1, type: "fill", num: "填空 35", src: "补 1 / 习题 1-1(5)",
+    parts: ["电子标签的两种工作时序是 ", "读写器先讲方式（RTF）", " 和 ", "标签先讲方式（TTF）", " 。"],
+    tip: "RTF = Reader Talks First；TTF = Tag Talks First。"
+  },
+  {
+    id: "F39", level: 1, type: "fill", num: "填空 39", src: "补 5",
+    parts: ["阅读器射频接口功能通常包括提供能量、 ", "时序", " 和 ", "数据", " 。"],
+    tip: "与信道三种事件模型（能量、时序、数据）完全对应！"
+  },
+  {
+    id: "S01", level: 1, type: "short", num: "简答 1", src: "专题第 2 题 / 习题 1-3 · P6",
+    stem: "简要说明 RFID 读写器的组成部分及各部分的功能。",
+    tip: "背诵四块：射频模块、天线、控制模块、接口。",
+    answerHtml: `<ol>
+      <li><strong>射频模块</strong>：负责射频信号的产生、调制、放大与解调。</li>
+      <li><strong>天线</strong>：负责射频信号的发射和接收。</li>
+      <li><strong>控制模块</strong>：负责逻辑控制、协议处理、防冲突和数据处理。</li>
+      <li><strong>接口</strong>：负责读写器与外部系统之间的数据通信。</li>
+    </ol>`
+  },
+  {
+    id: "S02", level: 1, type: "short", num: "简答 2", src: "专题第 3 题 / 习题 1-4 · P6",
+    stem: "简述电子标签内部各模块的功能。",
+    tip: "按信号流向记 6 个模块：天线 → 电压调节器 / 调制器 / 解调器 → 逻辑控制单元 → 存储单元。",
+    answerHtml: `<ol>
+      <li><strong>天线</strong>：用来接收阅读器送来的信号，并把要求的数据送回阅读器。</li>
+      <li><strong>电压调节器</strong>：把阅读器送来的射频信号转换为直流电源。</li>
+      <li><strong>调制器</strong>：逻辑控制电路送出的数据经调制电路调制后加载到天线送给阅读器。</li>
+      <li><strong>解调器</strong>：把载波去除以取出真正的调制信号。</li>
+      <li><strong>逻辑控制单元</strong>：用来译码阅读器送来的信号，并依其要求回送数据给阅读器。</li>
+      <li><strong>存储单元</strong>：运行及存放识别数据的位置。</li>
+    </ol>`
+  },
+  {
+    id: "S10", level: 1, type: "short", num: "简答 10", src: "专题第 10 题 · P5",
+    stem: "读写器的核心模块的主要任务是什么？",
+    tip: "分“射频接口”和“逻辑控制单元”两大核心模块作答。",
+    answerHtml: `<ol>
+      <li><strong>射频接口</strong>：产生高频能量激活并给电子标签供电；调制发射信号并发送数据给电子标签；接收并解调标签返回的射频信号。</li>
+      <li><strong>逻辑控制单元</strong>：与应用软件通信并执行指令；控制与标签的通信过程；完成信号编解码、数据加解密、防碰撞及身份验证。</li>
+    </ol>`
+  },
+  {
+    id: "S12", level: 1, type: "short", num: "简答 12", src: "专题第 12 题 / 习题 9-2 · P265–266",
+    stem: "RFID 标签分哪 4 种频段、典型频率及相应的应用场景（应用场合）？",
+    tip: "必背大表！用上方「频段探索仪」配合记忆。",
+    answerHtml: `<table class="data-table">
+      <thead><tr><th>频段分类</th><th>典型工作频率</th><th>主要工作特点</th><th>典型应用场景</th></tr></thead>
+      <tbody>
+        <tr><td><strong>低频（LF）</strong><br>30–300 kHz</td><td>125 kHz、133 kHz<br>（135 kHz 以下）</td><td>电感耦合（近场区）；阅读距离一般 &lt;1 m；可穿透水、有机组织、木材等；低速近距离。</td><td>动物识别</td></tr>
+        <tr><td><strong>高频（HF / 中高频）</strong><br>3–30 MHz</td><td>13.56 MHz</td><td>电感耦合（近场区）；阅读距离一般 &lt;1 m（最大 1.5 m）；易制成标准卡片、标准成熟。</td><td>电子车票</td></tr>
+        <tr><td><strong>超高频（UHF）</strong><br>300 MHz–3 GHz</td><td>433.92 MHz<br>862(902)–928 MHz</td><td>电磁耦合（远场区）；阅读距离一般 &gt;1 m（典型 4–7 m，最大 100 m）；读取快、适合群读。</td><td>航空行李追踪</td></tr>
+        <tr><td><strong>微波（MW）</strong><br>&gt;1 GHz</td><td>2.45 GHz<br>5.8 GHz</td><td>电磁耦合（远场区，分有源/无源）；通信速率高、方向性强、距离远，适于高速移动目标。</td><td>ETC</td></tr>
+      </tbody>
+    </table>`
+  },
+
+  // ===== LEVEL 2 (10题) =====
+  {
+    id: "F07", level: 2, type: "fill", num: "填空 7", src: "习题 2-1(1)",
+    parts: ["数字通信的主要性能指标包括 ", "数据传输速率", " 、 ", "信道频带宽度", " 和 ", "误码率", " 。"],
+    tip: "有效性看速率和带宽，可靠性看误码率。"
+  },
+  {
+    id: "F08", level: 2, type: "fill", num: "填空 8", src: "习题 2-1(8)",
+    parts: ["在射频识别系统中常用的纠错编码是校验和法，最常用的校验和法是 ", "奇偶校验法", " 、 ", "LRC", " 和 ", "CRC", " 。"],
+    tip: "奇偶校验、纵向冗余校验 LRC、循环冗余校验 CRC。"
+  },
+  {
+    id: "F09", level: 2, type: "fill", num: "填空 9", src: "习题 2-1(9)",
+    parts: ["常用在多路存取（多路通信）方式有 ", "空分多路法", " 、 ", "时分多路法", " 、 ", "码分多路法", " 。在 RFID 系统中，主要采用 ", "时分多路法", " 。"],
+    tip: "SDMA / TDMA / CDMA，RFID 防碰撞主要用时分多路法（TDMA）。"
+  },
+  {
+    id: "F36", level: 2, type: "fill", num: "填空 36", src: "补 2",
+    parts: ["反向散射调制中射频标签返回数据的方式是控制天线的 ", "阻抗", " 。"],
+    tip: "改变天线负载阻抗（匹配 vs 失配）→ 改变反射电磁波强弱。"
+  },
+  {
+    id: "F37", level: 2, type: "fill", num: "填空 37", src: "补 3",
+    parts: ["单极性码使用正或负电压表示数据 ", "1", " ，零电压表示数据 ", "0", " 。"],
+    tip: "单极性：非零电压=1，零电平=0。"
+  },
+  {
+    id: "S03", level: 2, type: "short", num: "简答 3", src: "专题第 4 题 · P41",
+    stem: "说说反向不归零编码的特点和不足。",
+    tip: "特点 2 点（抗极性反转 + 连1有同步带宽小），不足 2 点（连0丢同步 + 直流分量漂移）。",
+    answerHtml: `<p><strong>特点（2 点）：</strong></p>
+    <ol>
+      <li><strong>差分编码、抗极性反转</strong>：靠相邻电平是否跳变表示数据（1 翻转、0 不变），信号线极性接反也不影响解码。</li>
+      <li><strong>连续“1”有同步能力且频带效率较高</strong>：每个“1”都产生跳变沿，便于提取时钟；不归零两电平，占用带宽相对小。</li>
+    </ol>
+    <p style="margin-top:8px;"><strong>不足（2 点）：</strong></p>
+    <ol>
+      <li><strong>连续“0”丢失同步</strong>：连续 0 时电平不变，无跳变沿，接收端难以直接提取位同步时钟。</li>
+      <li><strong>有直流分量和基线漂移</strong>：长串不变电平会积累低频/直流分量，不适合交流耦合信道，需位填充、扰码等额外措施。</li>
+    </ol>`
+  },
+  {
+    id: "S04", level: 2, type: "short", num: "简答 4", src: "专题第 5 题 · P41",
+    stem: "简述曼彻斯特编码的特点。",
+    tip: "三大关键词：自同步编码、标签到读写器利于检错、归零码。",
+    answerHtml: `<ol>
+      <li>曼彻斯特编码由于跳变都发生在每个码元的中间，接收端可以方便地利用它作为<strong>位同步时钟</strong>，因此这种编码也称<strong>自同步编码</strong>。</li>
+      <li>曼彻斯特编码在采用副载波的负载调制或反向散射调制时，通常用于从电子标签到读写器的数据传输，因为这<strong>有利于发现数据传输的错误</strong>。</li>
+      <li>曼彻斯特编码是一种<strong>归零码</strong>。</li>
+    </ol>`
+  },
+  {
+    id: "D01", level: 2, type: "draw", num: "画图 1", src: "专题第 1 题 · P35 图 2-5",
+    stem: "画出 RFID 系统的通信模型。",
+    tip: "左右完全对称：信息 ↔ 编码 ↔ 调制 ↔ 射频前端 ↔ 天线 ↔ 自由空间电波传播，下方括出“信道”范围！",
+    diagramId: "svg_comm_model",
+    answerHtml: `<p><strong>画图要点</strong>：信道由<strong>读写器射频前端、读写器天线、自由空间电波传播、电子标签天线、电子标签射频前端</strong>组成，注意箭头的双向/单向标注。</p>`
+  },
+  {
+    id: "D02", level: 2, type: "draw", num: "画图 2", src: "专题第 13 题 · P47–48 图 2-17",
+    stem: "画出副载波调制波形图（含 (a)–(e) 全部 5 条波形）。",
+    tip: "考场速画法：先画 (a) 数字信号与 (b) 副载波；(c) 按 (a) 切出 (b)；再画密高频 (d) 载波；(e) 按 (c) 切出 (d)，并标好 (a)–(e) 名称。",
+    diagramId: "svg_subcarrier",
+    answerHtml: `<p><strong>考场速画法</strong>：先画 (a) 数字信号与 (b) 副载波；(c) 在 (a) 为高电平时保留 (b)、低电平置零；再画更密集的高频 (d) 载波信号；(e) 在 (c) 为高脉冲时切出 (d) 的高频包络，最后标清 (a)–(e) 名称。</p>`
+  },
+  {
+    id: "D03", level: 2, type: "draw", num: "画图 3", src: "习题 2-3 · P70",
+    stem: "画出 1 0011 0111 的曼彻斯特编码波形。若曼彻斯特编码的数据传输率为 1200 kb/s，则它的波特率是多少？",
+    tip: "严格遵循本教材 P41 图 2-7 约定：从高到低跳变表示 1，从低到高跳变表示 0。",
+    diagramId: "svg_manchester_exam",
+    answerHtml: `<p><strong>（1）波形约定</strong>：从高到低跳变（↓）表示 <strong>1</strong>，从低到高跳变（↑）表示 <strong>0</strong>（见上图）。</p>
+    <p style="margin-top:6px;"><strong>（2）波特率计算</strong>：曼彻斯特编码每 1 比特在码元中点跳变一次（1 bit 对应 2 个半比特信号状态），故 <strong>波特率 = 2 × 1200 kb/s = 2400 kBaud（即 2.4 MBaud）</strong>。</p>`
+  },
+
+  // ===== LEVEL 3 (13题) =====
+  {
+    id: "F10", level: 3, type: "fill", num: "填空 10", src: "习题 3-1(1)",
+    parts: ["电感耦合式系统的工作模型类似于变压器模型，其中变压器的初级和次级线圈分别是 ", "读写器天线线圈", " 和 ", "电子标签天线线圈", " 。"],
+    tip: "初级供能端 = 读写器天线线圈；次级感应端 = 电子标签天线线圈。"
+  },
+  {
+    id: "F11", level: 3, type: "fill", num: "填空 11", src: "习题 3-1(2)",
+    parts: ["在低频和高频频段，读写器与电子标签基本都采用 ", "线圈型", " 天线。读写器天线与电子标签天线工作在 ", "无功近场", " 区。"],
+    tip: "LF/HF 都是线圈型天线，工作在无功近场区。"
+  },
+  {
+    id: "F12", level: 3, type: "fill", num: "填空 12", src: "习题 3-1(4)",
+    parts: ["RFID 天线制作工艺主要有 ", "绕线", " 法、 ", "蚀刻", " 法和 ", "印刷", " 法。"],
+    tip: "三大工艺：绕线、蚀刻、印刷。"
+  },
+  {
+    id: "F13", level: 3, type: "fill", num: "填空 13", src: "习题 4-1(1)",
+    parts: ["3 种典型的阅读器天线电路是 ", "串联谐振回路", " 、 ", "并联谐振回路", " 和 ", "耦合回路", " ，被广泛采用的是 ", "串联谐振回路", " 。"],
+    tip: "阅读器天线广泛采用串联谐振回路（低阻大电流产生强磁场）。"
+  },
+  {
+    id: "F14", level: 3, type: "fill", num: "填空 14", src: "习题 4-1(5)",
+    parts: ["无源应答器的天线电路多采用 ", "并联", " 谐振回路。在谐振时，电感和电容支路中 ", "电流", " 最大，即谐振回路两端可获得最大电压。"],
+    tip: "无源标签要高电压驱动芯片 → 用并联谐振。"
+  },
+  {
+    id: "F15", level: 3, type: "fill", num: "填空 15", src: "习题 4-1(7)",
+    parts: ["负载调制是应答器向阅读器传输数据所使用的方法。在电感耦合方式的 RFID 系统中，负载调制有 ", "电阻", " 负载调制和 ", "电容", " 负载调制两种方法。"],
+    tip: "并接电阻 R_mod 或并接电容 C_mod。"
+  },
+  {
+    id: "F16", level: 3, type: "fill", num: "填空 16", src: "习题 4-1(8)",
+    parts: ["电阻负载调制和电容负载调制的不同之处在于：R<sub>mod</sub> 的接入不改变应答器回路的 ", "谐振", " 频率，因此阅读器和应答器回路在工作频率下都处于 ", "谐振", " 状态；而 C<sub>mod</sub> 接入后，应答器（次级）回路 ", "失谐", " ，其反射电抗也会引起阅读器回路的 ", "失谐", " 。"],
+    tip: "R_mod 保持双谐振；C_mod 改变总电容导致次级和初级都失谐。"
+  },
+  {
+    id: "F17", level: 3, type: "fill", num: "填空 17", src: "习题 4-1(9)",
+    parts: ["微波 RFID 的射频前端主要包括 ", "发射机", " 、 ", "接收机", " 和 ", "天线", " 。"],
+    tip: "微波射频前端三件套：发射机、接收机、天线。"
+  },
+  {
+    id: "F44", level: 3, type: "fill", num: "填空 44", src: "谐振高频补 10",
+    parts: ["阅读器天线采用 ", "串联", " 谐振回路，谐振时阻抗 ", "最小", " 、回路电流 ", "最大", " ，电感与电容电压是外加电压的 ", "Q", " 倍。"],
+    tip: "串联谐振 = 电压谐振（阻抗最小、电流最大、Q 倍电压）。"
+  },
+  {
+    id: "F45", level: 3, type: "fill", num: "填空 45", src: "谐振高频补 11",
+    parts: ["标签天线采用 ", "并联", " 谐振回路，谐振时阻抗 ", "最大", " ，电感与电容电流幅值是外加电流源的 ", "Q", " 倍，也称为 ", "电流", " 谐振。"],
+    tip: "并联谐振 = 电流谐振（阻抗最大、端电压最大、Q 倍电流）。"
+  },
+  {
+    id: "S05", level: 3, type: "short", num: "简答 5", src: "专题第 6 题 / 习题 3-6 · P78",
+    stem: "简述低频和高频 RFID 天线有何特点。",
+    tip: "三句话：线圈形式、圆形或矩形、尺寸远大于芯片并决定标签尺寸。",
+    answerHtml: `<ol>
+      <li>天线都采用<strong>线圈</strong>的形式。</li>
+      <li>线圈的形式多样，可以是<strong>圆形环</strong>，也可以是<strong>矩形环</strong>。</li>
+      <li>天线的尺寸比芯片的尺寸大很多，<strong>电子标签的尺寸主要由天线决定</strong>。</li>
+    </ol>`
+  },
+  {
+    id: "S13", level: 3, type: "short", num: "简答 13", src: "习题 4-2 · P145",
+    stem: "简述串联谐振回路的特性。",
+    tip: "背诵 4 个关键词：总阻抗最小、电流最大、Q 倍电压（电压谐振）、用于阅读器天线。",
+    answerHtml: `<p>谐振时<strong>总阻抗最小</strong>（纯阻性）、<strong>电流最大</strong>；电感与电容电压相等反相，为外加电压的 <strong>Q 倍</strong>（称<strong>电压谐振</strong>）；多用于阅读器天线。</p>`
+  },
+  {
+    id: "S14", level: 3, type: "short", num: "简答 14", src: "习题 4-3 · P145",
+    stem: "简述并联谐振回路的特性。",
+    tip: "背诵 4 个关键词：总阻抗最大、端电压最大、Q 倍电流（电流谐振）、用于无源电子标签。",
+    answerHtml: `<p>谐振时<strong>总阻抗最大</strong>（纯阻性）、<strong>端电压最大</strong>；电感与电容支路电流最大，为外加电流源的 <strong>Q 倍</strong>（称<strong>电流谐振</strong>）；多用于无源电子标签。</p>`
+  },
+
+  // ===== LEVEL 4 (9题) =====
+  {
+    id: "F18", level: 4, type: "fill", num: "填空 18", src: "习题 5-1(1)",
+    parts: ["根据工作原理的不同，电子标签可以划分为两大类，一类是 ", "无芯片", " 的电子标签，一类是 ", "有芯片", " 的电子标签。"],
+    tip: "按有无芯片分为无芯片与有芯片两大类。"
+  },
+  {
+    id: "F19", level: 4, type: "fill", num: "填空 19", src: "习题 5-1(3)",
+    parts: ["当电子标签以 ", "集成电路", " 为理论基础进行工作时，属于有芯片的电子标签系统。这种类型的电子标签主要分为 ", "无源", " 的电子标签和 ", "有源", " 的电子标签两种结构。"],
+    tip: "集成电路（IC）→ 有芯片标签 → 分无源（无电池）与有源（带电池）。"
+  },
+  {
+    id: "F20", level: 4, type: "fill", num: "填空 20", src: "习题 5-1(4)",
+    parts: ["一位电子标签是最早商用的电子标签，主要应用在 ", "商品防盗系统", " 中。"],
+    tip: "1-bit 标签只表示“有/无”状态，即超市商场常见的 EAS 商品防盗系统。"
+  },
+  {
+    id: "F21", level: 4, type: "fill", num: "填空 21", src: "习题 5-1(5)",
+    parts: ["声表面波器件可以实现 ", "电信号与声信号之间", " 的变换过程，并完成对电信号的处理过程，以获得各种用途的电子器件。"],
+    tip: "SAW（声表面波）通过叉指换能器实现电信号 ↔ 声信号转换。"
+  },
+  {
+    id: "F22", level: 4, type: "fill", num: "填空 22", src: "习题 5-1(6)",
+    parts: ["含有芯片的电子标签基本由 ", "天线", " 、 ", "射频前端", " 和 ", "控制电路", " 三部分组成。"],
+    tip: "三大块：天线 + 射频前端 + 控制电路。"
+  },
+  {
+    id: "F23", level: 4, type: "fill", num: "填空 23", src: "习题 5-1(8)",
+    parts: ["含有微处理器的电子标签，控制部分主要由 ", "编解码电路", " 、 ", "微处理器", " 和 ", "存储器", " 组成。"],
+    tip: "控制部分三小块：编解码电路 + 微处理器 + 存储器。"
+  },
+  {
+    id: "F24", level: 4, type: "fill", num: "填空 24", src: "习题 5-1(10)",
+    parts: ["电子标签通过与读写器电感耦合，产生交变电压，该交变电压通过 ", "整流", " 、 ", "滤波", " 和 ", "稳压", " 后，给电子标签的芯片提供所需的直流电压。"],
+    tip: "模拟电源经典三步：整流 → 滤波 → 稳压。"
+  },
+  {
+    id: "F25", level: 4, type: "fill", num: "填空 25", src: "习题 5-1(11)",
+    parts: ["Mifare one IC S50 卡的工作频率是 ", "13.56 MHz", " 。"],
+    tip: "经典校园卡/门禁卡 Mifare S50，工作在高频 13.56 MHz。"
+  },
+  {
+    id: "S09", level: 4, type: "short", num: "简答 9", src: "专题第 9 题 · P147–148",
+    stem: "简述射频法的电子标签的工作原理。",
+    tip: "三步：组成（读写器/标签/去激活器）→ f_G = f_R 谐振振幅减小报警 → 去激活器破坏 L-C。",
+    answerHtml: `<ol>
+      <li>系统由<strong>读写器（检测器）、电子标签、去激活器</strong>组成，标签内部是调谐在 <em>f</em><sub>R</sub> 的 L-C 振荡回路；</li>
+      <li>读写器发射频率为 <em>f</em><sub>G</sub> 的交变磁场，当 <strong><em>f</em><sub>G</sub> = <em>f</em><sub>R</sub></strong> 时标签谐振，使<strong>磁场振幅减小</strong>，读写器检测到即报警；</li>
+      <li><strong>去激活器</strong>可使 L-C 结构失效。</li>
+    </ol>`
+  },
+
+  // ===== LEVEL 5 (12题) =====
+  {
+    id: "F26", level: 5, type: "fill", num: "填空 26", src: "习题 6-1(1)",
+    parts: ["读写器的硬件一般由 ", "天线", " 、 ", "射频模块", " 、 ", "控制模块", " 和 ", "接口", " 组成。"],
+    tip: "与简答 1 完全呼应：天线、射频模块、控制模块、接口。"
+  },
+  {
+    id: "F27", level: 5, type: "fill", num: "填空 27", src: "习题 6-1(4)",
+    parts: ["Philips 公司的 MF RC500 芯片主要应用于 ", "13.56 MHz", " 的高频读写器。"],
+    tip: "MF RC500 配套 Mifare S50 卡，均为 13.56 MHz。"
+  },
+  {
+    id: "F28", level: 5, type: "fill", num: "填空 28", src: "习题 6-1(5)",
+    parts: ["微波读写器的硬件包括 ", "发射机", " 、 ", "接收机", " 和 ", "天线", " 3 部分。"],
+    tip: "与填空 17 一致：发射机、接收机、天线。"
+  },
+  {
+    id: "F29", level: 5, type: "fill", num: "填空 29", src: "习题 6-1(6)",
+    parts: ["微波 RFID 系统遵循的通信协议一般是 ", "ISO/IEC 18000-6", " 、 ", "ISO/IEC 18000-7", " 。（注：2.45 GHz 频段对应 ISO/IEC 18000-4）"],
+    tip: "记住教材原文 18000-6 与 18000-7，顺便留意 2.45 GHz 对应 18000-4。"
+  },
+  {
+    id: "F40", level: 5, type: "fill", num: "填空 40", src: "补 6",
+    parts: ["ISO/IEC 18000-6 标准规定的是 ", "860～960 MHz", " 频率段的射频识别系统空中接口协议。"],
+    tip: "18000-6 对应 UHF 超高频 860～960 MHz。"
+  },
+  {
+    id: "F41", level: 5, type: "fill", num: "填空 41", src: "补 7",
+    parts: ["UID 标准的 ucode 编码码长为 ", "128", " 位，EPC 标准的位数是 ", "96", " 位。"],
+    tip: "UID 128 位，EPC 96 位（容易考反，重点记忆）。"
+  },
+  {
+    id: "F42", level: 5, type: "fill", num: "填空 42", src: "补 8",
+    parts: ["国际上具影响力三大 RFID 标准化体系组织是 ", "EPCglobal", " 、日本 UID 和 ", "ISO/IEC", " 。"],
+    tip: "欧美 EPCglobal、日本 UID、国际 ISO/IEC。"
+  },
+  {
+    id: "F43", level: 5, type: "fill", num: "填空 43", src: "补 9",
+    parts: ["中高频电子标签的典型工作频率为 ", "13.56 MHz", " ，相应的国际标准有 ", "ISO14443", " 、 ", "ISO15693", " 、ISO18000-3 等。"],
+    tip: "13.56 MHz 三大标准：近耦合 14443、疏耦合 15693、18000-3。"
+  },
+  {
+    id: "S08", level: 5, type: "short", num: "简答 8", src: "专题第 8 题 · P187",
+    stem: "说明学生考勤系统的工作原理。",
+    tip: "按三阶段背：待机状态 → 唤醒供能（U2270B）→ 读卡显示（MCU+液晶屏）。",
+    answerHtml: `<ol>
+      <li><strong>待机状态</strong>：平时 MCU 处于低功耗状态，电子标签因无能量而处于休眠状态；</li>
+      <li><strong>唤醒供能</strong>：按下工作按钮后，MCU 被唤醒并激活基站芯片 <strong>U2270B</strong>，通过天线线圈向外发射能量；</li>
+      <li><strong>读卡显示</strong>：标签靠近线圈后获能工作，将内部信息发给 <strong>U2270B</strong>，经转换送入 <strong>MCU</strong> 解析为可识别数据，并在液晶屏显示。</li>
+    </ol>`
+  },
+  {
+    id: "D04", level: 5, type: "draw", num: "画图 4", src: "专题第 14 题 · 参考 P193 图 6-13",
+    stem: "画出门禁系统的结构框图，并简要介绍设计方案。",
+    tip: "在图 6-13（8 个框）基础上，从 AT89S51 补引出「电控门锁（及声光报警）」即可！",
+    diagramId: "svg_access_control",
+    answerHtml: `<p><strong>画图要点</strong>：以图 6-13（8 个框）为主体，从 AT89S51 再补引出一个<strong>电控门锁（及声光报警）</strong>即可。</p>
+    <p style="margin-top:8px;"><strong>设计方案简要介绍（背诵 4 句）：</strong></p>
+    <ol>
+      <li><strong>主控与射频</strong>：以 AT89S51 为控制核心、MF RC500 为高频读写芯片，各自配独立晶体振荡器，经天线与射频卡非接触通信；</li>
+      <li><strong>输入与通信</strong>：通过矩阵键盘输入密码/参数，经 MAX232 串口与上位机管理中心通信（下发权限、上传刷卡记录）；</li>
+      <li><strong>可靠性保障</strong>：引入看门狗电路防止系统死机；</li>
+      <li><strong>门禁执行</strong>：刷卡认证合法后由 AT89S51 控制打开电控门锁，非法卡则拒绝开锁并报警。</li>
+    </ol>`
+  },
+  {
+    id: "D05", level: 5, type: "draw", num: "画图 5", src: "习题 6-6 · P193 图 6-13",
+    stem: "画出基于 AT89S51 和 MF RC500 的读写器系统框图，说明该系统的工作流程。",
+    tip: "6 步流程必背：初始化 → 寻卡(ATQA) → 防冲突(UID) → 选卡(SAK) → 认证(Crypto1) → 读写与休眠。",
+    diagramId: "svg_at89s51",
+    answerHtml: `<p><strong>工作流程（6 步）：</strong></p>
+    <ol>
+      <li><strong>上电初始化</strong>：MCU 复位并初始化串口、中断及 RC500 寄存器，开启 13.56 MHz 射频场；</li>
+      <li><strong>寻卡（Request）</strong>：返回卡片类型 ATQA；</li>
+      <li><strong>防冲突（Anticollision）</strong>：获取唯一 4 字节序列号 UID；</li>
+      <li><strong>选卡（Select）</strong>：锁定目标卡返回 SAK；</li>
+      <li><strong>密码认证（Authentication）</strong>：调用 RC500 内置 Crypto1 完成三次相互认证；</li>
+      <li><strong>数据读写与休眠（Read/Write &amp; Halt）</strong>：完成扇区读写并将结果经 RS-232 上传上位机，发休眠指令结束。</li>
+    </ol>`
+  },
+  {
+    id: "D06", level: 5, type: "draw", num: "画图 6", src: "习题 6-7",
+    stem: "给出基于 P89C58BP 和 MF RC500 的读写器系统框图，并对各部分进行简要说明。",
+    tip: "主线从左到右：PC上位机 ↔ 串口(RS-232/485) ↔ P89C58BP ↔ MF RC500 ↔ 滤波匹配天线 ↔ 射频卡，外加电源/交互/看门狗。",
+    diagramId: "svg_p89c58bp",
+    answerHtml: `<p><strong>各部分说明（5 点）：</strong></p>
+    <ol>
+      <li><strong>P89C58BP 主控模块</strong>：Philips 增强型 51 单片机（内置 32 KB Flash），经 8 位并行总线与中断控制 MF RC500，完成调度与外设管理；</li>
+      <li><strong>MF RC500 基站模块</strong>：13.56 MHz 专用读写芯片，内置调制解调、64B FIFO、CRC 与 Crypto1 加密单元，负责 ISO/IEC 14443A 底层射频通信；</li>
+      <li><strong>EMC 滤波与天线匹配电路</strong>：滤除谐波干扰并实现阻抗匹配以提高识读距离；</li>
+      <li><strong>串口通信电路</strong>：RS-232/485 电平转换对接 PC 上位机；</li>
+      <li><strong>交互与辅助电路</strong>：电源稳压、晶振复位、看门狗监控及按键/LCD/蜂鸣器。</li>
+    </ol>`
+  },
+
+  // ===== LEVEL 6 (9题) =====
+  {
+    id: "F30", level: 6, type: "fill", num: "填空 30", src: "习题 8-1(1)",
+    parts: ["企业 RFID 应用系统架构从简单到复杂分为三类是 ", "RFID 信息采集与处理系统", " 、 ", "企业内 RFID 应用系统", " 和 ", "企业间 RFID 应用系统", " 。"],
+    tip: "由小到大：单点采集处理 → 企业内 → 企业间。"
+  },
+  {
+    id: "F31", level: 6, type: "fill", num: "填空 31", src: "习题 8-1(2)",
+    parts: ["RFID 中间件从体系结构上来看，分为 ", "边缘层", " 与 ", "业务集成层", " 两个部分。"],
+    tip: "靠设备的是边缘层，靠上层软件的是业务集成层。"
+  },
+  {
+    id: "F32", level: 6, type: "fill", num: "填空 32", src: "习题 9-1(7)",
+    parts: ["不停车收费的车道控制系统包括三大关键子系统：", "车辆自动识别子系统", " 、 ", "自动车型分类子系统", " 和 ", "图像识别系统", " 。"],
+    tip: "认车（识别）+ 分型（车型分类）+ 拍照（图像识别）。"
+  },
+  {
+    id: "F33", level: 6, type: "fill", num: "填空 33", src: "习题 9-1(8)",
+    parts: ["ETC 主要的关键技术为 ", "车辆自动识别技术", " 、 ", "自动车型分类技术", " 及 ", "图像识别技术", " 。"],
+    tip: "与填空 32 完美对应，把“子系统”换成“技术”。"
+  },
+  {
+    id: "F34", level: 6, type: "fill", num: "填空 34", src: "习题 9-1(9)",
+    parts: ["我国 ETC 系统的射频标签工作频率是 ", "5.8G", " Hz。"],
+    tip: "我国高速 ETC 为微波 5.8 GHz。"
+  },
+  {
+    id: "F38", level: 6, type: "fill", num: "填空 38", src: "补 4",
+    parts: ["RFID 读写设备的发现、重新配置是通过 RFID 设备 ", "接入", " 技术实现的。"],
+    tip: "对应简答 11「RFID 设备接入技术的功能」。"
+  },
+  {
+    id: "S06", level: 6, type: "short", num: "简答 6", src: "专题第 7 题",
+    stem: "说说 RFID 中间件的一般特点。",
+    tip: "5 个关键词：松耦合、过滤清洗聚合、路由共享、标准可扩展、分布式高可靠。",
+    answerHtml: `<ol>
+      <li><strong>独立于架构（松耦合性）</strong></li>
+      <li><strong>数据过滤、清洗与聚合</strong></li>
+      <li><strong>数据流路由与多应用共享</strong></li>
+      <li><strong>标准化与可扩展性</strong></li>
+      <li><strong>分布式处理与高可靠性</strong></li>
+    </ol>`
+  },
+  {
+    id: "S07", level: 6, type: "short", num: "简答 7", src: "习题 1-5 · P30",
+    stem: "RFID 中间件的主要功能是什么？",
+    tip: "4 步流水线：管设备 → 采/滤/洗 → 聚合转换 → 路由集成。",
+    answerHtml: `<ol>
+      <li><strong>设备管理与适配</strong></li>
+      <li><strong>数据采集、过滤与清洗</strong></li>
+      <li><strong>数据聚合与事件转换</strong></li>
+      <li><strong>数据路由与系统集成</strong></li>
+    </ol>`
+  },
+  {
+    id: "S11", level: 6, type: "short", num: "简答 11", src: "专题第 11 题 · 第 8 章",
+    stem: "简述 RFID 设备接入技术的功能。",
+    tip: "3 点：发现重配、自动免手工接入、故障动态重配自恢复。",
+    answerHtml: `<ol>
+      <li><strong>对读写设备的发现与重新配置</strong></li>
+      <li><strong>新设备入网自动发现与免手工接入</strong></li>
+      <li><strong>设备简单故障动态重配与自动恢复</strong></li>
+    </ol>`
+  }
+];
+
+// ==================== 2. 高清矢量图（对应 6 道画图题） ====================
+function getDiagramSVG(id) {
+  if (id === "svg_comm_model") {
+    return `<svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L10,5 L0,9 z" fill="#38bdf8"/>
+        </marker>
+      </defs>
+      <rect x="242" y="18" width="336" height="150" rx="10" fill="rgba(34,211,238,0.06)" stroke="#22d3ee" stroke-dasharray="5,4"/>
+      <text x="410" y="198" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="700">信 道（虚线框内）</text>
+      <path d="M242,175 L242,184 L578,184 L578,175" fill="none" stroke="#22d3ee" stroke-width="1.5"/>
+      <!-- Left boxes -->
+      <rect x="14" y="68" width="66" height="48" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="47" y="89" text-anchor="middle" fill="#f1f5f9" font-size="12">读写器</text>
+      <text x="47" y="106" text-anchor="middle" fill="#f1f5f9" font-size="12">信息</text>
+
+      <rect x="102" y="68" width="46" height="48" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="125" y="96" text-anchor="middle" fill="#f1f5f9" font-size="12">编码</text>
+
+      <rect x="170" y="68" width="46" height="48" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="193" y="96" text-anchor="middle" fill="#f1f5f9" font-size="12">调制</text>
+
+      <rect x="252" y="68" width="84" height="48" rx="7" fill="#0f2942" stroke="#38bdf8"/>
+      <text x="294" y="89" text-anchor="middle" fill="#e0f2fe" font-size="12">读写器</text>
+      <text x="294" y="106" text-anchor="middle" fill="#e0f2fe" font-size="12">射频前端</text>
+
+      <!-- Antennas -->
+      <line x1="336" y1="92" x2="365" y2="92" stroke="#38bdf8" stroke-width="2"/>
+      <line x1="365" y1="92" x2="365" y2="48" stroke="#38bdf8" stroke-width="2"/>
+      <path d="M355,36 L365,50 L375,36" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <text x="328" y="34" text-anchor="middle" fill="#94a3b8" font-size="11">读写器天线</text>
+
+      <!-- Waves -->
+      <text x="410" y="32" text-anchor="middle" fill="#fbbf24" font-size="11.5" font-weight="600">自由空间电波传播</text>
+      <path d="M392,46 Q400,56 392,66 M404,43 Q414,56 404,69 M416,40 Q428,56 416,72" fill="none" stroke="#fbbf24" stroke-width="2"/>
+
+      <line x1="455" y1="92" x2="484" y2="92" stroke="#38bdf8" stroke-width="2"/>
+      <line x1="455" y1="92" x2="455" y2="48" stroke="#38bdf8" stroke-width="2"/>
+      <path d="M445,36 L455,50 L465,36" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <text x="498" y="34" text-anchor="middle" fill="#94a3b8" font-size="11">电子标签天线</text>
+
+      <!-- Right boxes -->
+      <rect x="484" y="68" width="84" height="48" rx="7" fill="#0f2942" stroke="#38bdf8"/>
+      <text x="526" y="89" text-anchor="middle" fill="#e0f2fe" font-size="12">电子标签</text>
+      <text x="526" y="106" text-anchor="middle" fill="#e0f2fe" font-size="12">射频前端</text>
+
+      <rect x="602" y="68" width="46" height="48" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="625" y="96" text-anchor="middle" fill="#f1f5f9" font-size="12">调制</text>
+
+      <rect x="670" y="68" width="46" height="48" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="693" y="96" text-anchor="middle" fill="#f1f5f9" font-size="12">编码</text>
+
+      <rect x="738" y="68" width="68" height="48" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="772" y="89" text-anchor="middle" fill="#f1f5f9" font-size="12">电子标签</text>
+      <text x="772" y="106" text-anchor="middle" fill="#f1f5f9" font-size="12">信息</text>
+
+      <!-- Arrows -->
+      <line x1="80" y1="92" x2="100" y2="92" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+      <line x1="148" y1="92" x2="168" y2="92" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+      <line x1="216" y1="92" x2="250" y2="92" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+      <line x1="568" y1="92" x2="600" y2="92" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+      <line x1="648" y1="92" x2="668" y2="92" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+      <line x1="716" y1="92" x2="736" y2="92" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arr)" marker-start="url(#arr)"/>
+    </svg>`;
+  }
+
+  if (id === "svg_subcarrier") {
+    return buildSubcarrierSVG("1011001");
+  }
+
+  if (id === "svg_manchester_exam") {
+    return buildManchesterExamSVG("100110111");
+  }
+
+  if (id === "svg_at89s51" || id === "svg_access_control") {
+    const isDoor = id === "svg_access_control";
+    return `<svg viewBox="0 0 760 ${isDoor ? 330 : 280}" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L10,5 L0,9 z" fill="#38bdf8"/>
+        </marker>
+      </defs>
+      <!-- Top keyboard -->
+      <rect x="260" y="16" width="120" height="36" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="320" y="39" text-anchor="middle" fill="#f1f5f9" font-size="13">矩阵键盘</text>
+      <line x1="320" y1="52" x2="320" y2="86" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#a2)"/>
+
+      <!-- Left crystal & watchdog -->
+      <rect x="85" y="78" width="110" height="42" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="140" y="104" text-anchor="middle" fill="#f1f5f9" font-size="12.5">晶体振荡器</text>
+      <line x1="195" y1="99" x2="256" y2="99" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#a2)"/>
+
+      <rect x="85" y="142" width="110" height="40" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="140" y="167" text-anchor="middle" fill="#f1f5f9" font-size="12.5">看门狗</text>
+      <line x1="195" y1="162" x2="256" y2="162" stroke="#38bdf8" stroke-width="1.8" marker-start="url(#a2)" marker-end="url(#a2)"/>
+
+      <!-- AT89S51 -->
+      <rect x="260" y="88" width="120" height="106" rx="10" fill="#0f2942" stroke="#22d3ee" stroke-width="2"/>
+      <text x="320" y="138" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">AT89S51</text>
+      <text x="320" y="158" text-anchor="middle" fill="#7dd3fc" font-size="11.5">主控单片机</text>
+
+      <!-- MAX232 -->
+      <rect x="260" y="226" width="120" height="38" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="320" y="250" text-anchor="middle" fill="#f1f5f9" font-size="13">MAX232</text>
+      <line x1="320" y1="194" x2="320" y2="224" stroke="#38bdf8" stroke-width="1.8" marker-start="url(#a2)" marker-end="url(#a2)"/>
+
+      <!-- MF RC500 -->
+      <rect x="445" y="88" width="130" height="106" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+      <text x="510" y="138" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">MF RC500</text>
+      <text x="510" y="158" text-anchor="middle" fill="#c7d2fe" font-size="11.5">13.56MHz 读写芯片</text>
+      <line x1="382" y1="141" x2="443" y2="141" stroke="#38bdf8" stroke-width="2" marker-start="url(#a2)" marker-end="url(#a2)"/>
+
+      <!-- RC500 Crystal -->
+      <rect x="455" y="226" width="110" height="38" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="510" y="250" text-anchor="middle" fill="#f1f5f9" font-size="12.5">晶体振荡器</text>
+      <line x1="510" y1="226" x2="510" y2="196" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#a2)"/>
+
+      <!-- Antenna -->
+      <rect x="625" y="106" width="66" height="70" rx="8" fill="#1e293b" stroke="#fbbf24"/>
+      <text x="658" y="146" text-anchor="middle" fill="#fde68a" font-size="13" font-weight="700">天线</text>
+      <line x1="577" y1="141" x2="623" y2="141" stroke="#fbbf24" stroke-width="2" marker-start="url(#a2)" marker-end="url(#a2)"/>
+
+      ${isDoor ? `
+        <rect x="48" y="226" width="160" height="44" rx="8" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="2"/>
+        <text x="128" y="246" text-anchor="middle" fill="#34d399" font-size="12.5" font-weight="700">电控门锁 &amp; 声光报警</text>
+        <text x="128" y="262" text-anchor="middle" fill="#a7f3d0" font-size="10.5">（门禁系统补充框）</text>
+        <path d="M260,180 L232,180 L232,248 L210,248" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#a2)"/>
+      ` : ""}
+    </svg>`;
+  }
+
+  if (id === "svg_p89c58bp") {
+    return `<svg viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,1 L10,5 L0,9 z" fill="#38bdf8"/>
+        </marker>
+      </defs>
+      <!-- Top auxiliary -->
+      <rect x="240" y="14" width="140" height="36" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="310" y="37" text-anchor="middle" fill="#f1f5f9" font-size="12">电源 / 复位 / 晶振</text>
+      <line x1="310" y1="50" x2="310" y2="88" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#a3)"/>
+
+      <rect x="410" y="14" width="155" height="36" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="487" y="37" text-anchor="middle" fill="#f1f5f9" font-size="12">按键 / LCD / 蜂鸣器</text>
+      <path d="M365,88 L365,68 L487,68 L487,52" fill="none" stroke="#38bdf8" stroke-width="1.6" marker-end="url(#a3)"/>
+
+      <!-- Main row -->
+      <rect x="14" y="90" width="96" height="58" rx="8" fill="#1e293b" stroke="#34d399"/>
+      <text x="62" y="116" text-anchor="middle" fill="#34d399" font-size="12.5" font-weight="700">PC 上位机</text>
+      <text x="62" y="134" text-anchor="middle" fill="#94a3b8" font-size="10.5">数据管理终端</text>
+
+      <rect x="134" y="90" width="104" height="58" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="186" y="116" text-anchor="middle" fill="#e0f2fe" font-size="12">串口通信电路</text>
+      <text x="186" y="134" text-anchor="middle" fill="#94a3b8" font-size="10.5">RS-232 / 485</text>
+
+      <rect x="266" y="90" width="124" height="58" rx="8" fill="#0f2942" stroke="#22d3ee" stroke-width="2"/>
+      <text x="328" y="116" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">P89C58BP</text>
+      <text x="328" y="134" text-anchor="middle" fill="#7dd3fc" font-size="10.5">51 核微控制器</text>
+
+      <rect x="444" y="90" width="116" height="58" rx="8" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+      <text x="502" y="116" text-anchor="middle" fill="#fff" font-size="13.5" font-weight="700">MF RC500</text>
+      <text x="502" y="134" text-anchor="middle" fill="#c7d2fe" font-size="10.5">射频读写芯片</text>
+
+      <rect x="588" y="90" width="106" height="58" rx="8" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="641" y="116" text-anchor="middle" fill="#e0f2fe" font-size="12">滤波与匹配</text>
+      <text x="641" y="134" text-anchor="middle" fill="#94a3b8" font-size="10.5">13.56MHz 天线</text>
+
+      <rect x="720" y="90" width="86" height="58" rx="8" fill="rgba(251,191,36,0.14)" stroke="#fbbf24"/>
+      <text x="763" y="116" text-anchor="middle" fill="#fde68a" font-size="12.5" font-weight="700">射频卡</text>
+      <text x="763" y="134" text-anchor="middle" fill="#fcd34d" font-size="10.5">应答器</text>
+
+      <!-- Connections -->
+      <line x1="112" y1="119" x2="132" y2="119" stroke="#38bdf8" stroke-width="1.6" marker-start="url(#a3)" marker-end="url(#a3)"/>
+      <line x1="240" y1="119" x2="264" y2="119" stroke="#38bdf8" stroke-width="1.6" marker-start="url(#a3)" marker-end="url(#a3)"/>
+      <line x1="392" y1="119" x2="442" y2="119" stroke="#38bdf8" stroke-width="1.8" marker-start="url(#a3)" marker-end="url(#a3)"/>
+      <text x="417" y="110" text-anchor="middle" fill="#94a3b8" font-size="10">并行/中断</text>
+      <line x1="562" y1="119" x2="586" y2="119" stroke="#38bdf8" stroke-width="1.6" marker-start="url(#a3)" marker-end="url(#a3)"/>
+      <line x1="696" y1="119" x2="718" y2="119" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="3,2" marker-start="url(#a3)" marker-end="url(#a3)"/>
+
+      <!-- Bottom watchdog -->
+      <rect x="266" y="186" width="294" height="38" rx="7" fill="#1e293b" stroke="#64748b"/>
+      <text x="413" y="210" text-anchor="middle" fill="#f1f5f9" font-size="12">外部存储器 / 时钟 / 监控看门狗电路</text>
+      <line x1="328" y1="150" x2="328" y2="184" stroke="#38bdf8" stroke-width="1.6" marker-start="url(#a3)" marker-end="url(#a3)"/>
+    </svg>`;
+  }
+  return "";
+}
+
+function buildManchesterExamSVG(bits) {
+  const n = bits.length;
+  const cellW = Math.min(68, Math.floor(660 / Math.max(n, 1)));
+  const startX = 56;
+  const W = startX + n * cellW + 24;
+  const yH = 44, yL = 96;
+  let path = "";
+  let grid = "";
+  let labels = "";
+  let prevY = null;
+
+  for (let i = 0; i < n; i++) {
+    const b = bits[i] === "1" ? 1 : 0;
+    const x0 = startX + i * cellW;
+    const xm = x0 + cellW / 2;
+    const x1 = x0 + cellW;
+    // Textbook P41 convention: 1 = High -> Low, 0 = Low -> High
+    const yStart = b === 1 ? yH : yL;
+    const yEnd = b === 1 ? yL : yH;
+
+    if (i === 0) {
+      path += `M ${x0} ${yStart} `;
+    } else if (prevY !== yStart) {
+      path += `L ${x0} ${yStart} `;
+    }
+    path += `L ${xm} ${yStart} L ${xm} ${yEnd} L ${x1} ${yEnd} `;
+    prevY = yEnd;
+
+    grid += `<line x1="${x0}" y1="30" x2="${x0}" y2="112" stroke="#334155" stroke-width="1"/>`;
+    grid += `<line x1="${xm}" y1="34" x2="${xm}" y2="108" stroke="#1e293b" stroke-dasharray="3,3"/>`;
+    labels += `<text x="${xm}" y="22" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700">${b}</text>`;
+    labels += `<text x="${xm}" y="130" text-anchor="middle" fill="${b === 1 ? '#fb7185' : '#34d399'}" font-size="11.5" font-weight="700">${b === 1 ? '↓(1)' : '↑(0)'}</text>`;
+  }
+  grid += `<line x1="${startX + n * cellW}" y1="30" x2="${startX + n * cellW}" y2="112" stroke="#334155" stroke-width="1"/>`;
+
+  return `<svg viewBox="0 0 ${W} 145" xmlns="http://www.w3.org/2000/svg">
+    <text x="26" y="48" text-anchor="middle" fill="#94a3b8" font-size="12">高</text>
+    <text x="26" y="100" text-anchor="middle" fill="#94a3b8" font-size="12">低</text>
+    <line x1="${startX}" y1="${yL}" x2="${startX + n * cellW}" y2="${yL}" stroke="#475569" stroke-width="1"/>
+    ${grid}
+    <path d="${path}" fill="none" stroke="#f43f5e" stroke-width="2.8" stroke-linejoin="round"/>
+    ${labels}
+  </svg>`;
+}
+
+function buildSubcarrierSVG(bits) {
+  const n = bits.length;
+  const cellW = Math.floor(620 / n);
+  const xStart = 115;
+  const W = xStart + n * cellW + 20;
+  const H = 290;
+
+  // (a) digital
+  let pA = "";
+  let prevA = null;
+  for (let i = 0; i < n; i++) {
+    const b = bits[i] === "1" ? 1 : 0;
+    const x0 = xStart + i * cellW;
+    const x1 = x0 + cellW;
+    const y = b ? 20 : 44;
+    if (i === 0) pA += `M ${x0} ${y} `;
+    else if (prevA !== y) pA += `L ${x0} ${y} `;
+    pA += `L ${x1} ${y} `;
+    prevA = y;
+  }
+
+  // (b) subcarrier square wave: 3 cycles per bit
+  const cyclesPerBit = 3;
+  let pB = "";
+  let pC = "";
+  let pD = "";
+  let pE = "";
+
+  for (let i = 0; i < n; i++) {
+    const b = bits[i] === "1" ? 1 : 0;
+    const x0 = xStart + i * cellW;
+    const subW = cellW / cyclesPerBit;
+
+    for (let c = 0; c < cyclesPerBit; c++) {
+      const sx0 = x0 + c * subW;
+      const sxm = sx0 + subW / 2;
+      const sx1 = sx0 + subW;
+      // (b) y: 74..98
+      pB += (i === 0 && c === 0 ? `M ${sx0} 74 ` : `L ${sx0} 74 `) + `L ${sxm} 74 L ${sxm} 98 L ${sx1} 98 `;
+      // (c) y: 128..152
+      if (b === 1) {
+        pC += (i === 0 && c === 0 ? `M ${sx0} 152 ` : `L ${sx0} 152 `) + `L ${sx0} 128 L ${sxm} 128 L ${sxm} 152 L ${sx1} 152 `;
+      } else {
+        pC += (i === 0 && c === 0 ? `M ${sx0} 152 ` : `L ${sx0} 152 `) + `L ${sx1} 152 `;
+      }
+      // (d) & (e) high-freq sine
+      const steps = 16;
+      for (let s = 0; s <= steps; s++) {
+        const px = sx0 + (s / steps) * subW;
+        const val = Math.sin((s / steps) * 4 * Math.PI * 2);
+        const yD = 194 - val * 13;
+        const activeE = (b === 1 && s < steps / 2) ? 1 : 0;
+        const yE = 250 - (activeE ? val * 14 : 0);
+        pD += (i === 0 && c === 0 && s === 0 ? `M ${px.toFixed(1)} ${yD.toFixed(1)} ` : `L ${px.toFixed(1)} ${yD.toFixed(1)} `);
+        pE += (i === 0 && c === 0 && s === 0 ? `M ${px.toFixed(1)} ${yE.toFixed(1)} ` : `L ${px.toFixed(1)} ${yE.toFixed(1)} `);
+      }
+    }
+  }
+
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+    <text x="10" y="36" fill="#93c5fd" font-size="11.5" font-weight="700">(a) 数字信号</text>
+    <path d="${pA}" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+
+    <text x="10" y="90" fill="#a7f3d0" font-size="11.5" font-weight="700">(b) 副载波</text>
+    <path d="${pB}" fill="none" stroke="#34d399" stroke-width="1.8"/>
+
+    <text x="10" y="144" fill="#fde68a" font-size="11.5" font-weight="700">(c) 调制副载波</text>
+    <path d="${pC}" fill="none" stroke="#fbbf24" stroke-width="2"/>
+
+    <text x="10" y="198" fill="#c4b5fd" font-size="11.5" font-weight="700">(d) 载波信号</text>
+    <path d="${pD}" fill="none" stroke="#818cf8" stroke-width="1.4"/>
+
+    <text x="10" y="254" fill="#fda4af" font-size="11.5" font-weight="700">(e) 二次调制波形</text>
+    <path d="${pE}" fill="none" stroke="#fb7185" stroke-width="1.6"/>
+  </svg>`;
+}
+
+// ==================== 3. 账号同步与状态管理 ====================
+const IS_VPS_SERVER = !!window.__RFID_VPS_SERVER__;
+const STORAGE_KEY = "rfid_quest_v1_mastered";
+const WRONG_STORAGE_KEY = "rfid_quest_v1_wrong";
+const TOKEN_KEY = "rfid_quest_v1_token";
+const LOCAL_USERS_KEY = "rfid_quest_v1_local_users";
+const LOCAL_CUR_USER_KEY = "rfid_quest_v1_local_cur";
+
+let syncTimer = null;
+
+let state = {
+  view: "overview", // 'overview' | 'level-1'..'level-6' | 'exam' | 'wrong' | 'cheat'
+  mastered: {},
+  wrongBook: {}, // { [qid]: { streak: 0..2, wrongCount: number } }
+  hideBlanks: false,
+  typeFilter: "all",
+  exam: { items: [], revealed: {}, grades: {}, snapshots: {} },
+  wrongTab: "quiz", // 'quiz' | 'list'
+  wrongDrawLimit: 5, // 0 = all, 5, 10
+  wrongExam: { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} },
+  cheatFilter: "all",
+  // Account & sync state
+  authTab: "account",
+  authMode: "login", // 'login' | 'signup'
+  authUser: null, // { username: string, mode: 'vps' | 'local' }
+  authToken: "",
+  authBusy: false,
+  authMsg: "",
+  syncStatus: "local", // 'local' | 'syncing' | 'synced' | 'error'
+  syncTime: "",
+  // Interactive lab states
+  lab1Band: "HF",
+  lab1Seq: "RTF",
+  lab2Bits: "100110111",
+  lab2Rate: 1200,
+  lab2Mode: "manchester", // 'manchester' | 'subcarrier'
+  lab3Type: "series", // 'series' | 'parallel'
+  lab3Q: 20,
+  lab3Mod: "none", // 'none' | 'R' | 'C'
+  lab4Mode: "power", // 'power' | 'eas'
+  lab4Fg: 7.2,
+  lab4Deact: false,
+  lab5Step: 0,
+  lab6Step: 0
+};
+
+function getLocalUsersMap() {
+  try { return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || "{}") || {}; }
+  catch (e) { return {}; }
+}
+function saveLocalUsersMap(map) {
+  try { localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(map)); } catch (e) {}
+}
+
+function loadProgress() {
+  try {
+    state.authToken = localStorage.getItem(TOKEN_KEY) || "";
+    if (!IS_VPS_SERVER) {
+      const curLocal = localStorage.getItem(LOCAL_CUR_USER_KEY);
+      if (curLocal) {
+        const users = getLocalUsersMap();
+        if (users[curLocal]) {
+          state.authUser = { username: curLocal, mode: "local" };
+          state.mastered = users[curLocal].mastered || {};
+          state.wrongBook = users[curLocal].wrongBook || {};
+          return;
+        }
+      }
+    }
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state.mastered = JSON.parse(raw) || {};
+    const rawW = localStorage.getItem(WRONG_STORAGE_KEY);
+    if (rawW) state.wrongBook = JSON.parse(rawW) || {};
+  } catch (e) {}
+}
+
+function saveProgress(skipCloud) {
+  try {
+    if (state.authUser && state.authUser.mode === "local") {
+      const users = getLocalUsersMap();
+      users[state.authUser.username] = {
+        ...(users[state.authUser.username] || {}),
+        mastered: state.mastered,
+        wrongBook: state.wrongBook,
+        updatedAt: Date.now()
+      };
+      saveLocalUsersMap(users);
+    } else {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.mastered));
+      localStorage.setItem(WRONG_STORAGE_KEY, JSON.stringify(state.wrongBook));
+    }
+  } catch (e) {}
+  if (!skipCloud && IS_VPS_SERVER && state.authUser && state.authUser.mode === "vps") {
+    scheduleCloudSync();
+  }
+}
+
+function updateAccountUI() {
+  const emailEl = document.getElementById("accountEmail");
+  const btnEl = document.getElementById("openAuthBtn");
+  const dotEl = document.getElementById("syncDot");
+  const txtEl = document.getElementById("syncText");
+  if (!emailEl) return;
+
+  if (state.authUser) {
+    emailEl.textContent = state.authUser.username;
+    btnEl.textContent = "切换/退出";
+  } else {
+    emailEl.textContent = IS_VPS_SERVER ? "未登录（游客）" : "本地游客模式";
+    btnEl.textContent = "👤 登录/注册";
+  }
+
+  dotEl.className = "sync-dot";
+  if (!state.authUser) {
+    txtEl.textContent = IS_VPS_SERVER ? "登录后跨设备自动保存" : "可新建本地账号或部署到VPS";
+  } else if (state.authUser.mode === "local") {
+    dotEl.classList.add("ok");
+    txtEl.textContent = "本地账号已独立保存";
+  } else if (state.syncStatus === "syncing") {
+    dotEl.classList.add("busy");
+    txtEl.textContent = "正在同步到云端...";
+  } else if (state.syncStatus === "synced") {
+    dotEl.classList.add("ok");
+    txtEl.textContent = state.syncTime ? `云端已同步 ${state.syncTime}` : "云端已同步";
+  } else if (state.syncStatus === "error") {
+    dotEl.classList.add("err");
+    txtEl.textContent = "同步失败（已本地暂存）";
+  } else {
+    dotEl.classList.add("ok");
+    txtEl.textContent = "云端自动保存已开启";
+  }
+}
+
+function vpsHeaders() {
+  const h = { "Content-Type": "application/json" };
+  if (state.authToken) h["Authorization"] = "Bearer " + state.authToken;
+  return h;
+}
+
+function scheduleCloudSync() {
+  state.syncStatus = "syncing";
+  updateAccountUI();
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(() => { pushCloudProgress(); }, 500);
+}
+
+async function pushCloudProgress() {
+  if (!IS_VPS_SERVER || !state.authUser || state.authUser.mode !== "vps") return;
+  try {
+    state.syncStatus = "syncing";
+    updateAccountUI();
+    const res = await fetch("/api/progress", {
+      method: "PUT",
+      headers: vpsHeaders(),
+      credentials: "same-origin",
+      body: JSON.stringify({ mastered: state.mastered, wrongBook: state.wrongBook })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "sync failed");
+    const now = new Date();
+    state.syncTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+    state.syncStatus = "synced";
+  } catch (err) {
+    state.syncStatus = "error";
+  }
+  updateAccountUI();
+}
+
+async function initServerSession() {
+  if (!IS_VPS_SERVER) {
+    updateAccountUI();
+    return;
+  }
+  try {
+    const res = await fetch("/api/me", { headers: vpsHeaders(), credentials: "same-origin" });
+    const data = await res.json();
+    if (res.ok && data.authenticated) {
+      state.authUser = { username: data.username, mode: "vps" };
+      state.mastered = data.mastered || {};
+      state.wrongBook = data.wrongBook || {};
+      state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+      const now = new Date();
+      state.syncTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      state.syncStatus = "synced";
+      renderApp();
+    } else {
+      updateAccountUI();
+    }
+  } catch (e) {
+    updateAccountUI();
+  }
+}
+
+function renderAuthModal() {
+  document.querySelectorAll("[data-auth-tab]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.authTab === state.authTab);
+  });
+  const body = document.getElementById("authModalBody");
+  if (!body) return;
+
+  if (state.authTab === "account") {
+    if (state.authUser) {
+      body.innerHTML = `
+        <div class="q-card" style="margin-bottom:12px;">
+          <div style="font-size:12px;color:var(--muted);">当前已登录账号（${state.authUser.mode === "vps" ? "Cloudflare D1 云端数据库" : "本地预览多账号"}）</div>
+          <div style="font-size:16px;font-weight:700;color:var(--accent);margin:4px 0;">${state.authUser.username}</div>
+          <div style="font-size:12.5px;color:var(--muted);">已掌握 ${getMasteredCount()}/65 题 · 错题本 ${getWrongIds().length} 题</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${state.authUser.mode === "vps" ? `<button class="btn btn-primary" id="manualSyncBtn" style="flex:1;">☁️ 立即同步到云端</button>` : ""}
+          <button class="btn btn-rose" id="signOutBtn" style="flex:1;">退出 / 切换其他账号</button>
+        </div>
+      `;
+      return;
+    }
+    const modeNote = IS_VPS_SERVER
+      ? "已连接 Cloudflare D1 云端数据库，注册或登录后所有做题进度与错题本将自动保存，换手机/电脑登录即可同步。"
+      : "当前为本地预览模式，支持直接创建多个本地账号体验隔离保存；部署附带的 VPS 压缩包后将自动无缝切换为服务器 SQLite 跨设备保存。";
+    body.innerHTML = `
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">${modeNote}</p>
+      <div style="display:flex;gap:6px;margin-bottom:12px;">
+        <button class="pill-btn ${state.authMode === 'login' ? 'active' : ''}" data-auth-mode="login">登录已有账号</button>
+        <button class="pill-btn ${state.authMode === 'signup' ? 'active' : ''}" data-auth-mode="signup">注册新账号</button>
+      </div>
+      <form id="authForm">
+        <div class="form-group">
+          <label>用户名 / 学号 / 昵称（2~32 位）</label>
+          <input class="form-input" id="authUserInput" type="text" required minlength="2" maxlength="32" placeholder="例如：zhangsan">
+        </div>
+        <div class="form-group">
+          <label>密码（至少 6 位）</label>
+          <input class="form-input" id="authPassInput" type="password" required minlength="6" placeholder="请输入密码">
+        </div>
+        ${state.authMsg ? `<div style="font-size:12.5px;color:var(--amber);margin-bottom:10px;">${state.authMsg}</div>` : ""}
+        <button class="btn btn-primary" type="submit" style="width:100%;" ${state.authBusy ? 'disabled' : ''}>
+          ${state.authBusy ? '处理中...' : (state.authMode === 'login' ? '登录并加载我的数据' : '注册并自动保存')}
+        </button>
+      </form>
+    `;
+    return;
+  }
+
+  if (state.authTab === "backup") {
+    body.innerHTML = `
+      <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+        你可以随时将当前账号的已掌握进度与错题本导出为 JSON 文件备份，或导入备份文件恢复数据。
+      </p>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button class="btn btn-primary" id="exportJsonBtn">⬇ 导出当前进度与错题本 (.json)</button>
+        <button class="btn" id="triggerImportBtn">⬆ 导入备份文件恢复进度</button>
+      </div>
+    `;
+  }
+}
+
+function getWrongIds() {
+  return Object.keys(state.wrongBook).filter(id => QUESTIONS.some(q => q.id === id));
+}
+function renderStreakDots(streak) {
+  const s = Math.max(0, Math.min(3, streak || 0));
+  return `<span class="streak-pill" title="在错题本自测中连续答对 3 次自动移除">连对 ${s}/3 <span class="streak-dot ${s >= 1 ? 'on' : ''}"></span><span class="streak-dot ${s >= 2 ? 'on' : ''}"></span><span class="streak-dot ${s >= 3 ? 'on' : ''}"></span></span>`;
+}
+
+function getMasteredCount(levelId) {
+  const list = levelId ? QUESTIONS.filter(q => q.level === levelId) : QUESTIONS;
+  return list.filter(q => state.mastered[q.id]).length;
+}
+function getRankTitle(xp) {
+  if (xp === 0) return "还没出发";
+  if (xp < 65) return "射频新兵";
+  if (xp < 130) return "耦合学徒";
+  if (xp < 200) return "谐振技师";
+  if (xp < 260) return "协议专家";
+  if (xp < 325) return "芯片架构师";
+  return "RFID 道场宗师";
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+}
+
+// Lightweight fireworks celebration
+function launchConfetti() {
+  const canvas = document.getElementById("confettiCanvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const colors = ["#22d3ee", "#818cf8", "#34d399", "#fbbf24", "#fb7185"];
+  const particles = Array.from({ length: 75 }, () => ({
+    x: canvas.width * (0.25 + Math.random() * 0.5),
+    y: canvas.height * 0.45,
+    vx: (Math.random() - 0.5) * 10,
+    vy: -Math.random() * 11 - 3,
+    size: 4 + Math.random() * 5,
+    color: colors[Math.floor(Math.random() * colors.length)],
+    life: 65 + Math.random() * 35
+  }));
+  let frame = 0;
+  function tick() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    for (const p of particles) {
+      if (p.life > 0) {
+        alive = true;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.25;
+        p.life--;
+        ctx.globalAlpha = Math.max(0, p.life / 80);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (alive && frame++ < 110) requestAnimationFrame(tick);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  tick();
+}
+
+// ==================== 4. 侧边栏渲染 ====================
+function renderSidebar() {
+  const totalMastered = getMasteredCount();
+  const xp = totalMastered * 5;
+  const pct = Math.round((totalMastered / QUESTIONS.length) * 100);
+
+  document.getElementById("rankBadge").textContent = getRankTitle(xp);
+  document.getElementById("xpDisplay").textContent = `${xp} / 325 XP`;
+  document.getElementById("mobileXp").textContent = `${xp}/325 XP`;
+  document.getElementById("xpFill").style.width = `${pct}%`;
+  document.getElementById("masteredCount").textContent = `已掌握 ${totalMastered} / ${QUESTIONS.length} 题`;
+  document.getElementById("pctDisplay").textContent = `${pct}%`;
+
+  const navMain = document.getElementById("navMain");
+  let html = `<li>
+    <button class="nav-btn ${state.view === 'overview' ? 'active' : ''}" data-nav="overview">
+      <span class="nav-btn-left"><span class="nav-num">总</span><span class="nav-title">总览与复习攻略</span></span>
+      <span class="nav-count">${totalMastered}/65</span>
+    </button>
+  </li>`;
+
+  for (const lv of LEVELS) {
+    const lvTotal = QUESTIONS.filter(q => q.level === lv.id).length;
+    const lvDone = getMasteredCount(lv.id);
+    const isAll = lvDone === lvTotal;
+    html += `<li>
+      <button class="nav-btn ${state.view === 'level-' + lv.id ? 'active' : ''}" data-nav="level-${lv.id}">
+        <span class="nav-btn-left"><span class="nav-num">${lv.id}</span><span class="nav-title">${lv.short}</span></span>
+        <span class="nav-count ${isAll ? 'done' : ''}">${isAll ? '✓' : lvDone + '/' + lvTotal}</span>
+      </button>
+    </li>`;
+  }
+  navMain.innerHTML = html;
+
+  updateAccountUI();
+  const wrongCount = getWrongIds().length;
+  const navExtra = document.getElementById("navExtra");
+  navExtra.innerHTML = `
+    <li>
+      <button class="nav-btn ${state.view === 'exam' ? 'active' : ''}" data-nav="exam">
+        <span class="nav-btn-left"><span class="nav-num">考</span><span class="nav-title">模拟考自测</span></span>
+        <span class="nav-count">抽题</span>
+      </button>
+    </li>
+    <li>
+      <button class="nav-btn ${state.view === 'wrong' ? 'active' : ''}" data-nav="wrong">
+        <span class="nav-btn-left"><span class="nav-num">错</span><span class="nav-title">错题本专练</span></span>
+        <span class="nav-count ${wrongCount > 0 ? 'warn' : ''}">${wrongCount}题</span>
+      </button>
+    </li>
+    <li>
+      <button class="nav-btn ${state.view === 'cheat' ? 'active' : ''}" data-nav="cheat">
+        <span class="nav-btn-left"><span class="nav-num">速</span><span class="nav-title">考前速查表</span></span>
+        <span class="nav-count">65题</span>
+      </button>
+    </li>
+  `;
+}
+
+// ==================== 5. 视图渲染：总览 ====================
+function renderOverview() {
+  const fillCount = QUESTIONS.filter(q => q.type === "fill").length;
+  const shortCount = QUESTIONS.filter(q => q.type === "short").length;
+  const drawCount = QUESTIONS.filter(q => q.type === "draw").length;
+
+  let cardsHtml = LEVELS.map(lv => {
+    const qs = QUESTIONS.filter(q => q.level === lv.id);
+    const done = getMasteredCount(lv.id);
+    const fC = qs.filter(q => q.type === "fill").length;
+    const sC = qs.filter(q => q.type === "short").length;
+    const dC = qs.filter(q => q.type === "draw").length;
+    return `<div class="level-card" data-nav="level-${lv.id}">
+      <div class="level-card-head">
+        <span class="level-badge">第 ${lv.id} 关</span>
+        <span class="level-meta">${done}/${qs.length} 已掌握 · 约 ${lv.estMin} 分钟</span>
+      </div>
+      <h3>${lv.short}</h3>
+      <p>${lv.subtitle}</p>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+        <span class="tag tag-fill">填空 ${fC}</span>
+        ${sC ? `<span class="tag tag-short">简答 ${sC}</span>` : ""}
+        ${dC ? `<span class="tag tag-draw">画图 ${dC}</span>` : ""}
+      </div>
+    </div>`;
+  }).join("");
+
+  return `
+    <div class="hero">
+      <span class="hero-tag">配套《RFID 原理与应用（第 2 版）》· 严格 1:1 题号对应</span>
+      <h2>射频道场 · RFID 期末 65 题闯关</h2>
+      <p>把 45 道填空 + 14 道简答 + 6 道画图拆成 6 个闯关主题。每关先玩互动实验室建立直觉，再切「遮罩背诵模式」逐题刷真题，点亮掌握攒满 325 XP。</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-nav="level-1">▶ 从第 1 关开始闯关</button>
+        <button class="btn" data-nav="exam">📝 抽 10 题模拟考</button>
+        <button class="btn ${getWrongIds().length ? 'btn-rose' : ''}" data-nav="wrong">📕 错题本 (${getWrongIds().length})</button>
+        <button class="btn" data-nav="cheat">📄 打开考前速查表</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><div class="stat-val">65</div><div class="stat-lbl">真题总数（${fillCount}填/${shortCount}简/${drawCount}画）</div></div>
+      <div class="stat-card"><div class="stat-val">6</div><div class="stat-lbl">专题闯关 + 互动实验室</div></div>
+      <div class="stat-card"><div class="stat-val">6</div><div class="stat-lbl">高清矢量画图题解答</div></div>
+      <div class="stat-card"><div class="stat-val">325 XP</div><div class="stat-lbl">每掌握 1 题 +5 XP</div></div>
+    </div>
+
+    <h3 class="section-title">🗺️ 6 关学习路线</h3>
+    <div class="level-grid">${cardsHtml}</div>
+
+    <h3 class="section-title">⚡ 如果只剩一个晚上：分层复习攻略</h3>
+    <div class="strategy-grid">
+      <div class="strategy-card">
+        <h4>🎯 保及格突击路线（约 45 分钟）</h4>
+        <p>优先拿下 <strong>第 2 关（画图 1–3）</strong> 和 <strong>第 5 关（AT89S51 / P89C58BP 框图与 6 步工作流）</strong>，画图与大题分值占比最高；再过一遍第 1 关 4 大频段表。</p>
+      </div>
+      <div class="strategy-card">
+        <h4>🔥 冲高分完整路线（约 90 分钟）</h4>
+        <p>按 1→6 关顺序通关，开启每关的<strong>「背诵模式（隐藏红字填空）」</strong>点击逐空默背，重点区分第 3 关串/并联谐振与 R<sub>mod</sub>/C<sub>mod</sub> 失谐规律。</p>
+      </div>
+      <div class="strategy-card">
+        <h4>🖨️ 考前 10 分钟速查</h4>
+        <p>直接打开左侧<strong>「考前速查表」</strong>，集中核对 13.56 MHz / 860–960 MHz / 5.8 GHz 频段与 ISO 标准、UID 128 位 vs EPC 96 位等易混数字。</p>
+      </div>
+    </div>
+  `;
+}
+
+// ==================== 6. 六大互动实验室 ====================
+function renderLabHTML(labId) {
+  if (labId === "lab1") {
+    const bands = {
+      LF: { name: "低频 (LF)", range: "30–300 kHz", freq: "125 kHz / 133 kHz", coupling: "电感耦合（近场区）", dist: "< 1 m", distPct: 12, feature: "可穿透水、有机组织、木材等；低速近距离", app: "动物识别、门禁钥匙扣" },
+      HF: { name: "高频 (HF / 中高频)", range: "3–30 MHz", freq: "13.56 MHz", coupling: "电感耦合（近场区）", dist: "< 1 m（最大 1.5 m）", distPct: 22, feature: "易制成标准卡片、标准成熟（ISO14443/15693）", app: "电子车票、校园卡 (S50)" },
+      UHF: { name: "超高频 (UHF)", range: "300 MHz–3 GHz", freq: "433.92 MHz / 862(902)–928 MHz", coupling: "电磁反向散射耦合（远场区）", dist: "> 1 m（典型 4–7 m，最大 100 m）", distPct: 72, feature: "读取快、适合群读（ISO/IEC 18000-6）", app: "航空行李追踪、仓储物流" },
+      MW: { name: "微波 (MW)", range: "> 1 GHz", freq: "2.45 GHz / 5.8 GHz", coupling: "电磁反向散射耦合（远场区）", dist: "远距离、方向性强", distPct: 95, feature: "分有源/无源，通信速率高，适于高速移动目标", app: "我国高速 ETC (5.8 GHz)" }
+    };
+    const b = bands[state.lab1Band];
+    const seqDesc = state.lab1Seq === "RTF"
+      ? "<strong>RTF（读写器先讲）</strong>：读写器先发指令唤醒/盘点 → 标签收到指令后才响应（主流防冲突方式，安静有序）。"
+      : "<strong>TTF（标签先讲）</strong>：标签一进入能量场获能，立即主动发送自身 ID 给读写器（响应快，但多标签易冲突）。";
+    return `<div class="lab-box">
+      <div class="lab-head">
+        <div class="lab-title">🧪 互动实验室 1：RFID 四大频段与时序探索仪</div>
+        <div class="lab-sub">点击频段对比耦合方式、读取距离与典型应用</div>
+      </div>
+      <div class="lab-controls">
+        ${["LF", "HF", "UHF", "MW"].map(k => `<button class="pill-btn ${state.lab1Band === k ? 'active' : ''}" data-lab1-band="${k}">${bands[k].name}</button>`).join("")}
+        <span style="color:var(--dim);margin:0 4px;">|</span>
+        <button class="pill-btn ${state.lab1Seq === 'RTF' ? 'active' : ''}" data-lab1-seq="RTF">RTF 读写器先讲</button>
+        <button class="pill-btn ${state.lab1Seq === 'TTF' ? 'active' : ''}" data-lab1-seq="TTF">TTF 标签先讲</button>
+      </div>
+      <div class="lab-panel">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px;">
+          <div><div style="font-size:11.5px;color:var(--muted);">频段范围</div><div style="font-weight:700;color:#fff;">${b.range}</div></div>
+          <div><div style="font-size:11.5px;color:var(--muted);">典型工作频率</div><div style="font-weight:700;color:var(--accent);">${b.freq}</div></div>
+          <div><div style="font-size:11.5px;color:var(--muted);">耦合类型</div><div style="font-weight:700;color:var(--amber);">${b.coupling}</div></div>
+          <div><div style="font-size:11.5px;color:var(--muted);">典型应用场景</div><div style="font-weight:700;color:var(--green);">${b.app}</div></div>
+        </div>
+        <div style="font-size:12px;color:var(--muted);margin-bottom:4px;">相对识读距离：${b.dist}</div>
+        <div class="progress-bar" style="height:10px;"><div class="progress-fill" style="width:${b.distPct}%;"></div></div>
+        <div style="font-size:12.5px;color:#cbd5e1;margin-top:8px;">特点：${b.feature}</div>
+      </div>
+      <div class="lab-readout">${seqDesc}</div>
+    </div>`;
+  }
+
+  if (labId === "lab2") {
+    const cleanBits = (state.lab2Bits.replace(/[^01]/g, "") || "100110111").slice(0, 12);
+    const baud = state.lab2Rate * 2;
+    let nrziPath = "", uniPath = "";
+    const n = cleanBits.length;
+    const cw = Math.min(68, Math.floor(660 / n));
+    const sx = 56, W = sx + n * cw + 24;
+    let level = 0; // NRZ-I state
+    for (let i = 0; i < n; i++) {
+      const bit = cleanBits[i] === "1" ? 1 : 0;
+      const x0 = sx + i * cw, x1 = x0 + cw;
+      if (bit === 1) level = 1 - level;
+      const yN = level ? 22 : 52;
+      nrziPath += (i === 0 ? `M ${x0} ${yN} ` : `L ${x0} ${yN} `) + `L ${x1} ${yN} `;
+      const yU = bit ? 22 : 52;
+      uniPath += (i === 0 ? `M ${x0} ${yU} ` : `L ${x0} ${yU} `) + `L ${x1} ${yU} `;
+    }
+
+    return `<div class="lab-box">
+      <div class="lab-head">
+        <div class="lab-title">🧪 互动实验室 2：编码波形与副载波调制实验室</div>
+        <div class="lab-sub">严格按教材 P41 约定：曼彻斯特 高→低=1，低→高=0</div>
+      </div>
+      <div class="lab-controls">
+        <button class="pill-btn ${state.lab2Mode === 'manchester' ? 'active' : ''}" data-lab2-mode="manchester">曼彻斯特 &amp; NRZ-I 编码</button>
+        <button class="pill-btn ${state.lab2Mode === 'subcarrier' ? 'active' : ''}" data-lab2-mode="subcarrier">副载波 ASK 调制 5 波形</button>
+        <label style="font-size:12.5px;color:var(--muted);">比特流：</label>
+        <input class="lab-input" id="lab2BitsInput" value="${cleanBits}" maxlength="12" style="width:120px;" placeholder="0/1序列">
+        <button class="btn btn-sm" id="lab2PresetBtn">恢复真题 100110111</button>
+        ${state.lab2Mode === "manchester" ? `
+          <label style="font-size:12.5px;color:var(--muted);">速率(kb/s)：</label>
+          <input class="lab-input" id="lab2RateInput" type="number" value="${state.lab2Rate}" min="10" max="10000" step="100" style="width:88px;">
+        ` : ""}
+      </div>
+      <div class="lab-panel">
+        ${state.lab2Mode === "manchester" ? `
+          <div style="font-size:12px;color:var(--rose);font-weight:700;margin-bottom:4px;">1. 曼彻斯特编码（高→低=1，低→高=0）</div>
+          ${buildManchesterExamSVG(cleanBits)}
+          <div style="font-size:12px;color:var(--accent);font-weight:700;margin:10px 0 4px;">2. 反向不归零编码 NRZ-I（遇 1 翻转，遇 0 不变）</div>
+          <svg viewBox="0 0 ${W} 68" xmlns="http://www.w3.org/2000/svg">
+            <text x="26" y="30" text-anchor="middle" fill="#94a3b8" font-size="11">高</text>
+            <text x="26" y="56" text-anchor="middle" fill="#94a3b8" font-size="11">低</text>
+            <path d="${nrziPath}" fill="none" stroke="#22d3ee" stroke-width="2.4"/>
+          </svg>
+          <div style="font-size:12px;color:var(--green);font-weight:700;margin:8px 0 4px;">3. 单极性码（1=正电压，0=零电压）</div>
+          <svg viewBox="0 0 ${W} 68" xmlns="http://www.w3.org/2000/svg">
+            <text x="26" y="30" text-anchor="middle" fill="#94a3b8" font-size="11">正</text>
+            <text x="26" y="56" text-anchor="middle" fill="#94a3b8" font-size="11">0V</text>
+            <path d="${uniPath}" fill="none" stroke="#34d399" stroke-width="2.4"/>
+          </svg>
+        ` : buildSubcarrierSVG(cleanBits.slice(0, 8))}
+      </div>
+      <div class="lab-readout">
+        ${state.lab2Mode === "manchester"
+          ? `当前数据传输率 <strong>${state.lab2Rate} kb/s</strong> → 曼彻斯特编码波特率 = 2 × ${state.lab2Rate} = <strong>${baud} kBaud（${(baud/1000).toFixed(2)} MBaud）</strong>。`
+          : `副载波调制通过将基带数字信号 (a) 先调制到副载波 (b) 得 (c)，再对高频载波 (d) 进行二次调制得 (e)，便于读写器在强载波背景中分离微弱的标签回波。`}
+      </div>
+    </div>`;
+  }
+
+  if (labId === "lab3") {
+    const isSeries = state.lab3Type === "series";
+    const Q = state.lab3Q;
+    const mod = state.lab3Mod;
+    // Generate resonance response SVG
+    const W = 640, H = 180;
+    const f0 = 13.56;
+    const shift = mod === "C" ? -0.9 : 0; // C_mod lowers resonant freq -> detuned!
+    const damp = mod === "R" ? 0.68 : 1.0; // R_mod keeps f0, lowers amplitude
+    let basePath = "", modPath = "";
+    for (let i = 0; i <= 120; i++) {
+      const f = 10.5 + (i / 120) * 6.0; // 10.5..16.5 MHz
+      const x = 44 + (i / 120) * 570;
+      const u0 = Q * (f / f0 - f0 / f) * 0.15;
+      const mag0 = 1 / Math.sqrt(1 + u0 * u0);
+      const y0 = 152 - mag0 * 124;
+      basePath += (i === 0 ? `M ${x.toFixed(1)} ${y0.toFixed(1)} ` : `L ${x.toFixed(1)} ${y0.toFixed(1)} `);
+
+      const f1 = f0 + shift;
+      const u1 = Q * (f / f1 - f1 / f) * 0.15;
+      const mag1 = (damp) / Math.sqrt(1 + u1 * u1);
+      const y1 = 152 - mag1 * 124;
+      modPath += (i === 0 ? `M ${x.toFixed(1)} ${y1.toFixed(1)} ` : `L ${x.toFixed(1)} ${y1.toFixed(1)} `);
+    }
+    const f0x = 44 + ((13.56 - 10.5) / 6.0) * 570;
+
+    return `<div class="lab-box">
+      <div class="lab-head">
+        <div class="lab-title">🧪 互动实验室 3：串/并联谐振与负载调制模拟器</div>
+        <div class="lab-sub">观察品质因数 Q 及 R<sub>mod</sub> / C<sub>mod</sub> 接入对谐振状态的影响</div>
+      </div>
+      <div class="lab-controls">
+        <button class="pill-btn ${isSeries ? 'active' : ''}" data-lab3-type="series">阅读器 · 串联谐振（电压谐振）</button>
+        <button class="pill-btn ${!isSeries ? 'active' : ''}" data-lab3-type="parallel">标签 · 并联谐振（电流谐振）</button>
+        <label style="font-size:12.5px;color:var(--muted);">Q 值：<strong style="color:#fff;">${Q}</strong></label>
+        <input type="range" id="lab3QSlider" min="5" max="45" value="${Q}" style="width:110px;">
+        <button class="pill-btn ${mod === 'none' ? 'active' : ''}" data-lab3-mod="none">未调制</button>
+        <button class="pill-btn ${mod === 'R' ? 'active' : ''}" data-lab3-mod="R">接入 R_mod</button>
+        <button class="pill-btn ${mod === 'C' ? 'active' : ''}" data-lab3-mod="C">接入 C_mod</button>
+      </div>
+      <div class="lab-panel">
+        <svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+          <line x1="44" y1="152" x2="614" y2="152" stroke="#475569"/>
+          <line x1="${f0x.toFixed(1)}" y1="18" x2="${f0x.toFixed(1)}" y2="152" stroke="#fbbf24" stroke-dasharray="4,4"/>
+          <text x="${f0x.toFixed(1)}" y="170" text-anchor="middle" fill="#fbbf24" font-size="11.5">工作频率 f₀ = 13.56 MHz</text>
+          <text x="12" y="26" fill="#94a3b8" font-size="11">${isSeries ? '电流 I' : '电压 U'}</text>
+          <path d="${basePath}" fill="none" stroke="#38bdf8" stroke-width="2.4" ${mod !== 'none' ? 'stroke-dasharray="5,4" opacity="0.55"' : ''}/>
+          ${mod !== "none" ? `<path d="${modPath}" fill="none" stroke="${mod === 'R' ? '#34d399' : '#fb7185'}" stroke-width="2.8"/>` : ""}
+        </svg>
+      </div>
+      <div class="lab-readout">
+        <strong>${isSeries ? "串联谐振（阅读器天线）" : "并联谐振（无源电子标签）"}</strong>：
+        ${isSeries ? `谐振时总阻抗最小、回路电流最大，L/C 两端电压为外加电压的 <strong>${Q} 倍</strong>。` : `谐振时总阻抗最大、端电压最大，L/C 支路电流为外加电流源的 <strong>${Q} 倍</strong>。`}
+        ${mod === "R" ? " <span style='color:var(--green);'>接入 R<sub>mod</sub>：谐振频率不变（仍对准 13.56 MHz），双回路保持谐振，仅幅值变化。</span>" : ""}
+        ${mod === "C" ? " <span style='color:var(--rose);'>接入 C<sub>mod</sub>：总电容增大导致谐振峰左移，次级回路失谐，且反射电抗引起阅读器初级回路同样失谐！</span>" : ""}
+      </div>
+    </div>`;
+  }
+
+  if (labId === "lab4") {
+    const isPower = state.lab4Mode === "power";
+    const fR = 8.2;
+    const diff = Math.abs(state.lab4Fg - fR);
+    const resonant = !state.lab4Deact && diff < 0.25;
+    const amp = resonant ? 0.35 : (state.lab4Deact ? 1.0 : Math.min(1.0, 0.35 + diff * 0.45));
+    let wavePath = "";
+    for (let i = 0; i <= 140; i++) {
+      const x = 20 + (i / 140) * 580;
+      const y = 70 - Math.sin(i * 0.45) * 46 * amp;
+      wavePath += (i === 0 ? `M ${x.toFixed(1)} ${y.toFixed(1)} ` : `L ${x.toFixed(1)} ${y.toFixed(1)} `);
+    }
+    return `<div class="lab-box">
+      <div class="lab-head">
+        <div class="lab-title">🧪 互动实验室 4：无源标签取电链路 &amp; 射频法 EAS 报警器</div>
+        <div class="lab-sub">直观理解“整流→滤波→稳压”与“f_G = f_R 谐振吸能报警”</div>
+      </div>
+      <div class="lab-controls">
+        <button class="pill-btn ${isPower ? 'active' : ''}" data-lab4-mode="power">无源标签取电三步</button>
+        <button class="pill-btn ${!isPower ? 'active' : ''}" data-lab4-mode="eas">射频法 EAS 防盗实验</button>
+        ${!isPower ? `
+          <label style="font-size:12.5px;color:var(--muted);">发射频率 f_G：<strong style="color:#fff;">${state.lab4Fg.toFixed(1)} MHz</strong> (标签 f_R = 8.2 MHz)</label>
+          <input type="range" id="lab4FgSlider" min="6.0" max="10.0" step="0.1" value="${state.lab4Fg}" style="width:120px;">
+          <button class="btn btn-sm ${state.lab4Deact ? 'btn-amber' : 'btn-rose'}" id="lab4DeactBtn">${state.lab4Deact ? '↺ 恢复 L-C 标签' : '⚡ 去激活器失效 L-C'}</button>
+        ` : ""}
+      </div>
+      <div class="lab-panel">
+        ${isPower ? `
+          <svg viewBox="0 0 740 120" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="24" width="140" height="72" rx="10" fill="#1e293b" stroke="#38bdf8"/>
+            <text x="80" y="48" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">1. 电感耦合交变电压</text>
+            <path d="M28,74 Q42,50 56,74 T84,74 T112,74 T132,74" fill="none" stroke="#38bdf8" stroke-width="2"/>
+
+            <text x="166" y="64" text-anchor="middle" fill="#94a3b8" font-size="16">→</text>
+            <rect x="184" y="24" width="140" height="72" rx="10" fill="#1e293b" stroke="#818cf8"/>
+            <text x="254" y="48" text-anchor="middle" fill="#a5b4fc" font-size="12" font-weight="700">2. 整流（单向脉动）</text>
+            <path d="M202,82 Q216,54 230,82 Q244,54 258,82 Q272,54 286,82 Q300,54 314,82" fill="none" stroke="#818cf8" stroke-width="2"/>
+
+            <text x="340" y="64" text-anchor="middle" fill="#94a3b8" font-size="16">→</text>
+            <rect x="358" y="24" width="140" height="72" rx="10" fill="#1e293b" stroke="#fbbf24"/>
+            <text x="428" y="48" text-anchor="middle" fill="#fde68a" font-size="12" font-weight="700">3. 滤波（平滑纹波）</text>
+            <path d="M376,66 Q392,60 408,66 T440,66 T472,66 T488,66" fill="none" stroke="#fbbf24" stroke-width="2"/>
+
+            <text x="514" y="64" text-anchor="middle" fill="#94a3b8" font-size="16">→</text>
+            <rect x="532" y="24" width="194" height="72" rx="10" fill="rgba(52,211,153,0.14)" stroke="#34d399"/>
+            <text x="629" y="48" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">4. 稳压（稳定直流供电）</text>
+            <line x1="556" y1="70" x2="702" y2="70" stroke="#34d399" stroke-width="3"/>
+          </svg>
+        ` : `
+          <svg viewBox="0 0 620 135" xmlns="http://www.w3.org/2000/svg">
+            <text x="20" y="20" fill="${resonant ? '#fb7185' : '#34d399'}" font-size="13" font-weight="700">
+              ${state.lab4Deact ? '✓ L-C 结构已去激活，磁场振幅正常，不报警' : (resonant ? '🚨 触发报警！f_G = f_R = 8.2 MHz，标签谐振吸能导致磁场振幅显著减小！' : '安全：当前未谐振，检测器磁场振幅正常')}
+            </text>
+            <path d="${wavePath}" fill="none" stroke="${resonant ? '#fb7185' : '#22d3ee'}" stroke-width="2.4"/>
+          </svg>
+        `}
+      </div>
+    </div>`;
+  }
+
+  if (labId === "lab5") {
+    const steps = [
+      { name: "① 上电初始化", detail: "MCU（AT89S51）复位并初始化串口、中断及 MF RC500 寄存器，开启 13.56 MHz 射频场。" },
+      { name: "② 寻卡 Request", detail: "RC500 向射频场发送寻卡命令，卡片返回卡片类型码 ATQA。" },
+      { name: "③ 防冲突 Anticollision", detail: "多张卡片同时在场时执行防冲突循环，获取目标卡唯一的 4 字节序列号 UID。" },
+      { name: "④ 选卡 Select", detail: "根据 UID 选中并锁定唯一目标卡，卡片返回选择确认字节 SAK。" },
+      { name: "⑤ 密码认证 Authentication", detail: "调用 MF RC500 内置 Crypto1 加密单元，与卡片完成三次相互认证。" },
+      { name: "⑥ 数据读写与休眠", detail: "完成扇区数据 Read/Write，结果经 MAX232 (RS-232) 上传上位机，最后发送 Halt 休眠指令。" }
+    ];
+    const cur = steps[state.lab5Step];
+    return `<div class="lab-box">
+      <div class="lab-head">
+        <div class="lab-title">🧪 互动实验室 5：AT89S51 + MF RC500 六步工作流状态机</div>
+        <div class="lab-sub">逐点击步，背熟习题 6-6 核心大题流程</div>
+      </div>
+      <div class="lab-controls">
+        ${steps.map((s, idx) => `<button class="pill-btn ${state.lab5Step === idx ? 'active' : ''}" data-lab5-step="${idx}">${s.name}</button>`).join("")}
+        <button class="btn btn-sm btn-primary" id="lab5NextBtn">下一步 →</button>
+      </div>
+      <div class="lab-readout">
+        <strong style="color:var(--accent);">${cur.name}</strong>：${cur.detail}
+      </div>
+    </div>`;
+  }
+
+  if (labId === "lab6") {
+    const stages = [
+      { title: "1. 车辆驶入 5.8 GHz ETC 车道", badge: "车辆自动识别子系统 (AVI)", desc: "路侧单元 (RSU) 与车载单元 (OBU) 通过 5.8 GHz 微波通信完成车辆身份识别与扣费交易。" },
+      { title: "2. 车型检测与核验", badge: "自动车型分类子系统 (AVC)", desc: "通过光幕/地感线圈等检测车轴数与车身轮廓，自动判定客/货车型费率。" },
+      { title: "3. 车牌抓拍留证", badge: "图像识别系统", desc: "高清抓拍车牌图像并与识别结果比对，处理无卡/异常闯关车辆。" },
+      { title: "4. 中间件边缘层处理", badge: "边缘层（设备接入/过滤/清洗）", desc: "管理多台读写设备（自动发现与故障动态重配），过滤重复读卡噪声数据。" },
+      { title: "5. 中间件业务集成层", badge: "业务集成层（聚合/路由/集成）", desc: "将清洗后的有效事件聚合转换，路由至企业内/企业间应用系统完成清分结算。" }
+    ];
+    const cur = stages[state.lab6Step];
+    return `<div class="lab-box">
+      <div class="lab-head">
+        <div class="lab-title">🧪 互动实验室 6：5.8 GHz ETC 车道 &amp; 中间件数据管道</div>
+        <div class="lab-sub">串联第 8 章中间件两层架构与第 9 章 ETC 三大子系统</div>
+      </div>
+      <div class="lab-controls">
+        ${stages.map((s, idx) => `<button class="pill-btn ${state.lab6Step === idx ? 'active' : ''}" data-lab6-step="${idx}">步骤 ${idx + 1}</button>`).join("")}
+        <button class="btn btn-sm btn-primary" id="lab6NextBtn">推进流程 →</button>
+      </div>
+      <div class="lab-readout">
+        <span class="tag tag-fill" style="margin-right:8px;">${cur.badge}</span>
+        <strong>${cur.title}</strong> — ${cur.desc}
+      </div>
+    </div>`;
+  }
+  return "";
+}
+
+// ==================== 7. 题目卡片渲染 ====================
+function renderFillText(q, forceShow) {
+  return q.parts.map((seg, idx) => {
+    if (idx % 2 === 0) return seg;
+    const hideClass = (!forceShow && state.hideBlanks) ? "hidden-ans" : "";
+    return `<span class="blank-slot ${hideClass}" data-blank-toggle="1">${seg}</span>`;
+  }).join("");
+}
+
+function renderQuestionCard(q) {
+  const isM = !!state.mastered[q.id];
+  const typeTag = q.type === "fill"
+    ? `<span class="tag tag-fill">${q.num}</span>`
+    : (q.type === "short" ? `<span class="tag tag-short">${q.num}</span>` : `<span class="tag tag-draw">${q.num}</span>`);
+
+  let bodyHtml = "";
+  if (q.type === "fill") {
+    bodyHtml = `<div class="q-stem">${renderFillText(q, false)}</div>`;
+  } else {
+    const svgHtml = q.diagramId ? `<div class="svg-wrap">${getDiagramSVG(q.diagramId)}</div>` : "";
+    bodyHtml = `
+      <div class="q-stem">${q.stem}</div>
+      <div class="q-ans-box collapsed" id="ans-${q.id}">
+        ${svgHtml}
+        ${q.answerHtml}
+      </div>
+    `;
+  }
+
+  return `<div class="q-card ${isM ? 'is-mastered' : ''}" data-qid="${q.id}">
+    <div class="q-top">
+      <div class="q-badges">
+        ${typeTag}
+        <span class="tag tag-src">${q.src}</span>
+        ${state.wrongBook[q.id] ? `<span class="tag tag-wrong">错题本 · 连对 ${state.wrongBook[q.id].streak || 0}/3</span>` : ""}
+      </div>
+      <button class="btn btn-sm btn-green ${isM ? 'mastered' : ''}" data-master="${q.id}">
+        ${isM ? '✓ 已掌握 (+5 XP)' : '○ 标记掌握 (+5 XP)'}
+      </button>
+    </div>
+    ${bodyHtml}
+    <div class="q-tip">💡 一句话记忆：${q.tip}</div>
+    ${q.type !== "fill" ? `
+      <div class="q-actions">
+        <button class="btn btn-sm" data-toggle-ans="${q.id}">👁 查看标准答案${q.type === 'draw' ? '与矢量图' : ''}</button>
+      </div>
+    ` : ""}
+  </div>`;
+}
+
+function renderLevelView(levelId) {
+  const lv = LEVELS.find(l => l.id === levelId);
+  const allQs = QUESTIONS.filter(q => q.level === levelId);
+  const filtered = state.typeFilter === "all" ? allQs : allQs.filter(q => q.type === state.typeFilter);
+  const done = getMasteredCount(levelId);
+
+  return `
+    <div class="level-header">
+      <div>
+        <h2>${lv.title}</h2>
+        <p>${lv.subtitle} · 本关进度 ${done}/${allQs.length}</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        ${levelId > 1 ? `<button class="btn btn-sm" data-nav="level-${levelId - 1}">← 上一关</button>` : ""}
+        ${levelId < 6 ? `<button class="btn btn-sm btn-primary" data-nav="level-${levelId + 1}">下一关 →</button>` : `<button class="btn btn-sm btn-primary" data-nav="exam">去模拟考 →</button>`}
+      </div>
+    </div>
+
+    <div class="mantra-box">
+      <h4>📌 本关核心口诀</h4>
+      <ul>${lv.mantras.map(m => `<li>${m}</li>`).join("")}</ul>
+    </div>
+
+    ${renderLabHTML(lv.labId)}
+
+    <div class="q-toolbar">
+      <div class="filter-group">
+        <button class="pill-btn ${state.typeFilter === 'all' ? 'active' : ''}" data-qfilter="all">全部 (${allQs.length})</button>
+        <button class="pill-btn ${state.typeFilter === 'fill' ? 'active' : ''}" data-qfilter="fill">填空 (${allQs.filter(q => q.type === 'fill').length})</button>
+        <button class="pill-btn ${state.typeFilter === 'short' ? 'active' : ''}" data-qfilter="short">简答 (${allQs.filter(q => q.type === 'short').length})</button>
+        <button class="pill-btn ${state.typeFilter === 'draw' ? 'active' : ''}" data-qfilter="draw">画图 (${allQs.filter(q => q.type === 'draw').length})</button>
+      </div>
+      <button class="btn btn-sm ${state.hideBlanks ? 'btn-amber' : ''}" id="toggleBlanksBtn">
+        ${state.hideBlanks ? '🙈 背诵模式中（点击填空显示）' : '👁 核对模式（点击切换遮罩背诵）'}
+      </button>
+    </div>
+
+    <div class="q-list">
+      ${filtered.length ? filtered.map(renderQuestionCard).join("") : `<div class="q-card" style="color:var(--muted);">本关暂无该题型题目。</div>`}
+    </div>
+  `;
+}
+
+// ==================== 8. 模拟考视图 ====================
+function startNewExam(mode) {
+  let pool = [...QUESTIONS];
+  if (mode === "fill") pool = QUESTIONS.filter(q => q.type === "fill");
+  else if (mode === "big") pool = QUESTIONS.filter(q => q.type !== "fill");
+  // Shuffle
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const count = mode === "big" ? Math.min(6, pool.length) : 10;
+  state.exam = { items: pool.slice(0, count), revealed: {}, grades: {}, snapshots: {} };
+}
+
+function renderExamView() {
+  if (!state.exam.items.length) startNewExam("mix");
+  const { items, revealed, grades } = state.exam;
+  const gradedCount = Object.keys(grades).length;
+  const rightCount = Object.values(grades).filter(v => v === true).length;
+  const score = items.length ? Math.round((rightCount / items.length) * 100) : 0;
+
+  return `
+    <div class="level-header">
+      <div>
+        <h2>📝 模拟考自测</h2>
+        <p>先在脑中或纸上作答，点击“核对答案”后自评对错；<strong>点「✗ 答错了」将自动收录至错题本</strong>（错题本内连续答对 3 次后移除）。</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" data-exam-new="mix">🎲 随机 10 题（混合）</button>
+        <button class="btn btn-sm" data-exam-new="fill">⚡ 10 题填空速刷</button>
+        <button class="btn btn-sm" data-exam-new="big">🔥 6 题简答/画图专练</button>
+      </div>
+    </div>
+
+    <div class="exam-bar">
+      <div>已自评：<strong>${gradedCount} / ${items.length}</strong> 题 · 答对 <strong style="color:var(--green);">${rightCount}</strong> 题</div>
+      <div class="exam-score">当前估分：${gradedCount ? score + " 分" : "待自评"}</div>
+    </div>
+
+    <div class="q-list">
+      ${items.map((q, idx) => {
+        const isRev = !!revealed[q.id];
+        const g = grades[q.id];
+        const svgHtml = q.diagramId ? `<div class="svg-wrap">${getDiagramSVG(q.diagramId)}</div>` : "";
+        return `<div class="q-card" style="${g === true ? 'border-color:rgba(52,211,153,0.5);' : (g === false ? 'border-color:rgba(251,113,133,0.5);' : '')}">
+          <div class="q-top">
+            <div class="q-badges">
+              <span class="tag ${q.type === 'fill' ? 'tag-fill' : (q.type === 'short' ? 'tag-short' : 'tag-draw')}">第 ${idx + 1} 题 · ${q.num}</span>
+              <span class="tag tag-src">${q.src}</span>
+            </div>
+            ${g === true ? `<span style="color:var(--green);font-weight:700;font-size:13px;">✓ 已答对</span>` : (g === false ? `<span style="color:var(--rose);font-weight:700;font-size:13px;">✗ 已加入错题本</span>` : (state.wrongBook[q.id] ? renderStreakDots(state.wrongBook[q.id].streak) : ""))}
+          </div>
+          <div class="q-stem">
+            ${q.type === "fill"
+              ? q.parts.map((seg, i) => i % 2 === 0 ? seg : (isRev ? `<span class="blank-slot">${seg}</span>` : `<span class="blank-slot hidden-ans">${seg}</span>`)).join("")
+              : q.stem}
+          </div>
+          ${isRev && q.type !== "fill" ? `<div class="q-ans-box">${svgHtml}${q.answerHtml}</div>` : ""}
+          <div class="q-actions">
+            <button class="btn btn-sm" data-exam-rev="${q.id}">${isRev ? '隐藏答案' : '👁 核对答案'}</button>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm btn-green ${g === true ? 'mastered' : ''}" data-exam-grade="${q.id}:1">✓ 答对了</button>
+              <button class="btn btn-sm btn-rose" data-exam-grade="${q.id}:0">✗ 答错了</button>
+            </div>
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+  `;
+}
+
+// ==================== 8.5 错题本与错题随机自测视图 ====================
+function startWrongExam(limit) {
+  const wrongIds = getWrongIds();
+  let pool = wrongIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const useLimit = typeof limit === "number" ? limit : state.wrongDrawLimit;
+  const items = useLimit > 0 ? pool.slice(0, Math.min(useLimit, pool.length)) : pool;
+  state.wrongExam = { items, revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+}
+
+function renderWrongBookView() {
+  const wrongIds = getWrongIds();
+  const wrongQs = wrongIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+
+  // If currently on quiz tab and no active items but wrong book has items, auto-draw
+  if (state.wrongTab === "quiz" && !state.wrongExam.items.length && wrongQs.length) {
+    startWrongExam(state.wrongDrawLimit);
+  }
+
+  const headerHtml = `
+    <div class="level-header">
+      <div>
+        <h2>📕 错题本专练</h2>
+        <p>自测答错的题目会自动收录于此；在错题本随机自测中<strong>连续答对 3 次</strong>即自动移出错题本，答错则连对清零。</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="pill-btn ${state.wrongTab === 'quiz' ? 'active' : ''}" data-wrong-tab="quiz">🎯 错题随机自测</button>
+        <button class="pill-btn ${state.wrongTab === 'list' ? 'active' : ''}" data-wrong-tab="list">📚 错题清单 (${wrongQs.length})</button>
+      </div>
+    </div>
+  `;
+
+  if (!wrongQs.length && !Object.keys(state.wrongExam.graduated).length) {
+    return `${headerHtml}
+      <div class="q-card" style="text-align:center;padding:38px 20px;">
+        <div style="font-size:36px;margin-bottom:8px;">✨</div>
+        <h3 style="font-size:18px;margin-bottom:8px;">错题本目前空空如也！</h3>
+        <p style="color:var(--muted);font-size:14px;max-width:480px;margin:0 auto 18px;">
+          去「模拟考自测」刷题时，凡是点击 <strong>✗ 答错了</strong> 的题目都会自动加入这里；之后就可以在这里专门随机抽取错题，连续答对 3 次即可消灭错题。
+        </p>
+        <button class="btn btn-primary" data-nav="exam">📝 前往模拟考自测</button>
+      </div>
+    `;
+  }
+
+  if (state.wrongTab === "list") {
+    return `${headerHtml}
+      <div class="exam-bar">
+        <div>当前错题总数：<strong style="color:var(--rose);">${wrongQs.length}</strong> 题 · 距移出规则：连续答对 <strong>3</strong> 次</div>
+        <button class="btn btn-sm btn-primary" id="goWrongQuizBtn">🎲 立即随机自测错题</button>
+      </div>
+      <div class="q-list">
+        ${wrongQs.length ? wrongQs.map(q => {
+          const rec = state.wrongBook[q.id] || { streak: 0, wrongCount: 1 };
+          const svgHtml = q.diagramId ? `<div class="svg-wrap">${getDiagramSVG(q.diagramId)}</div>` : "";
+          return `<div class="q-card" style="border-color:rgba(251,113,133,0.38);">
+            <div class="q-top">
+              <div class="q-badges">
+                <span class="tag ${q.type === 'fill' ? 'tag-fill' : (q.type === 'short' ? 'tag-short' : 'tag-draw')}">${q.num}</span>
+                <span class="tag tag-src">${q.src}</span>
+                <span class="tag tag-wrong">累计错 ${rec.wrongCount || 1} 次</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                ${renderStreakDots(rec.streak)}
+                <button class="btn btn-sm" data-wrong-remove="${q.id}" title="手动移出错题本">移出</button>
+              </div>
+            </div>
+            <div class="q-stem">${q.type === "fill" ? renderFillText(q, false) : q.stem}</div>
+            ${q.type !== "fill" ? `<div class="q-ans-box collapsed" id="wans-${q.id}">${svgHtml}${q.answerHtml}</div>` : ""}
+            <div class="q-tip">💡 一句话记忆：${q.tip}</div>
+            ${q.type !== "fill" ? `<div class="q-actions"><button class="btn btn-sm" data-toggle-wans="${q.id}">👁 查看标准答案</button></div>` : ""}
+          </div>`;
+        }).join("") : `<div class="q-card" style="text-align:center;color:var(--green);font-weight:700;">🎉 全部错题已清空！</div>`}
+      </div>
+    `;
+  }
+
+  // Quiz tab
+  const { items, revealed, grades, graduated } = state.wrongExam;
+  const gradedCount = Object.keys(grades).length;
+  const rightCount = Object.values(grades).filter(v => v === true).length;
+  const gradCount = Object.keys(graduated).length;
+
+  return `${headerHtml}
+    <div class="q-toolbar">
+      <div class="filter-group">
+        <button class="pill-btn ${state.wrongDrawLimit === 5 ? 'active' : ''}" data-wrong-limit="5">随机抽 5 题</button>
+        <button class="pill-btn ${state.wrongDrawLimit === 10 ? 'active' : ''}" data-wrong-limit="10">随机抽 10 题</button>
+        <button class="pill-btn ${state.wrongDrawLimit === 0 ? 'active' : ''}" data-wrong-limit="0">抽全部错题 (${wrongQs.length})</button>
+      </div>
+      <button class="btn btn-sm btn-primary" id="redrawWrongBtn">🎲 开始新一轮随机抽取</button>
+    </div>
+
+    <div class="exam-bar">
+      <div>本轮进度：<strong>${gradedCount} / ${items.length}</strong> 题 · 本轮答对 <strong style="color:var(--green);">${rightCount}</strong> 题 · 本轮消灭错题 <strong style="color:var(--amber);">${gradCount}</strong> 题</div>
+      <div style="font-size:13px;color:var(--muted);">剩余错题：<strong style="color:var(--rose);">${wrongQs.length}</strong> 题</div>
+    </div>
+
+    <div class="q-list">
+      ${items.map((q, idx) => {
+        const isRev = !!revealed[q.id];
+        const g = grades[q.id];
+        const isGrad = !!graduated[q.id];
+        const curRec = state.wrongBook[q.id];
+        const curStreak = isGrad ? 3 : (curRec ? curRec.streak : 0);
+        const svgHtml = q.diagramId ? `<div class="svg-wrap">${getDiagramSVG(q.diagramId)}</div>` : "";
+        return `<div class="q-card" style="${isGrad ? 'border-color:rgba(52,211,153,0.7);background:linear-gradient(180deg,rgba(52,211,153,0.08),var(--card));' : (g === true ? 'border-color:rgba(52,211,153,0.45);' : (g === false ? 'border-color:rgba(251,113,133,0.55);' : ''))}">
+          <div class="q-top">
+            <div class="q-badges">
+              <span class="tag ${q.type === 'fill' ? 'tag-fill' : (q.type === 'short' ? 'tag-short' : 'tag-draw')}">错题 ${idx + 1} · ${q.num}</span>
+              <span class="tag tag-src">${q.src}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              ${isGrad
+                ? `<span style="color:var(--green);font-weight:800;font-size:13px;">🎉 已连对 3 次 · 移出错题本！</span>`
+                : renderStreakDots(curStreak)}
+            </div>
+          </div>
+          <div class="q-stem">
+            ${q.type === "fill"
+              ? q.parts.map((seg, i) => i % 2 === 0 ? seg : (isRev ? `<span class="blank-slot">${seg}</span>` : `<span class="blank-slot hidden-ans">${seg}</span>`)).join("")
+              : q.stem}
+          </div>
+          ${isRev && q.type !== "fill" ? `<div class="q-ans-box">${svgHtml}${q.answerHtml}</div>` : ""}
+          <div class="q-actions">
+            <button class="btn btn-sm" data-wexam-rev="${q.id}">${isRev ? '隐藏答案' : '👁 核对答案'}</button>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-sm btn-green ${g === true ? 'mastered' : ''}" data-wexam-grade="${q.id}:1">✓ 答对了（连对 +1）</button>
+              <button class="btn btn-sm btn-rose" data-wexam-grade="${q.id}:0">✗ 答错了（清零）</button>
+            </div>
+          </div>
+        </div>`;
+      }).join("")}
+    </div>
+
+    ${gradedCount === items.length && items.length > 0 ? `
+      <div class="q-card" style="margin-top:16px;text-align:center;border-color:rgba(34,211,238,0.4);">
+        <p style="font-size:14.5px;margin-bottom:12px;">
+          ${wrongQs.length > 0
+            ? `本轮已完成！错题本还剩 <strong style="color:var(--rose);">${wrongQs.length}</strong> 题，点击下方继续下一轮随机抽测，累计连续答对 3 次即可移除。`
+            : `🎉 太强了！所有错题都已连续答对 3 次并全部清空！`}
+        </p>
+        ${wrongQs.length > 0
+          ? `<button class="btn btn-primary" id="nextWrongRoundBtn">🎲 开启下一轮错题随机自测</button>`
+          : `<button class="btn btn-primary" data-nav="exam">📝 返回模拟考自测</button>`}
+      </div>
+    ` : ""}
+  `;
+}
+
+// ==================== 9. 考前速查表视图 ====================
+function renderCheatSheet() {
+  const list = state.cheatFilter === "all" ? QUESTIONS : QUESTIONS.filter(q => q.type === state.cheatFilter);
+  const rows = list.map(q => {
+    let ansText = "";
+    if (q.type === "fill") {
+      ansText = q.parts.filter((_, i) => i % 2 === 1).join(" / ");
+    } else if (q.type === "short") {
+      ansText = q.tip;
+    } else {
+      ansText = q.tip;
+    }
+    const stemPlain = q.type === "fill" ? q.parts.map((s, i) => i % 2 === 0 ? s : "____").join("") : q.stem;
+    return `<tr>
+      <td style="white-space:nowrap;font-weight:700;">${q.num}</td>
+      <td>${stemPlain}</td>
+      <td style="color:var(--red-ans);font-weight:600;">${ansText}</td>
+    </tr>`;
+  }).join("");
+
+  return `
+    <div class="level-header">
+      <div>
+        <h2>📄 考前 10 分钟速查表</h2>
+        <p>高频易混数字、协议标准与全部 65 题速览，支持一键打印。</p>
+      </div>
+      <button class="btn btn-primary no-print" id="printCheatBtn">🖨 打印这一页 (Ctrl+P)</button>
+    </div>
+
+    <div class="formula-grid">
+      <div class="formula-card">
+        <h4>📡 频段与国际标准速记</h4>
+        <ul>
+          <li><strong>LF（125 / 133 kHz）</strong>：电感耦合，&lt;1m，穿透水/木材，动物识别</li>
+          <li><strong>HF（13.56 MHz）</strong>：Mifare S50 / MF RC500；标准 <strong>ISO14443 / ISO15693 / ISO18000-3</strong></li>
+          <li><strong>UHF（860–960 MHz）</strong>：电磁反向散射，群读，标准 <strong>ISO/IEC 18000-6</strong></li>
+          <li><strong>MW（2.45 / 5.8 GHz）</strong>：18000-6 / 18000-7（2.45G 对应 18000-4）；<strong>我国 ETC = 5.8 GHz</strong></li>
+        </ul>
+      </div>
+      <div class="formula-card">
+        <h4>⚡ 串/并联谐振与负载调制</h4>
+        <ul>
+          <li><strong>阅读器·串联谐振（电压谐振）</strong>：阻抗最小、电流最大、L/C 电压 = <strong>Q 倍</strong></li>
+          <li><strong>标签·并联谐振（电流谐振）</strong>：阻抗最大、端电压最大、L/C 电流 = <strong>Q 倍</strong></li>
+          <li><strong>电阻负载调制 R<sub>mod</sub></strong>：不改变谐振频率 → 初/次级均保持谐振</li>
+          <li><strong>电容负载调制 C<sub>mod</sub></strong>：次级失谐 → 反射电抗引起初级也失谐</li>
+        </ul>
+      </div>
+      <div class="formula-card">
+        <h4>🔢 易混数字与编码公式</h4>
+        <ul>
+          <li><strong>编码长度</strong>：日本 UID ucode = <strong>128 位</strong>；EPCglobal EPC = <strong>96 位</strong></li>
+          <li><strong>曼彻斯特约定（教材 P41）</strong>：高→低 = <strong>1</strong>，低→高 = <strong>0</strong></li>
+          <li><strong>波特率公式</strong>：波特率 = <strong>2 × 数据传输率</strong>（1200 kb/s → 2400 kBaud）</li>
+          <li><strong>射频法 EAS 报警条件</strong>：读写器频率 <em>f</em><sub>G</sub> = 标签谐振频率 <em>f</em><sub>R</sub></li>
+        </ul>
+      </div>
+      <div class="formula-card">
+        <h4>🏗️ 必背大题框架速记</h4>
+        <ul>
+          <li><strong>AT89S51 + MF RC500 流程（6 步）</strong>：初始化 → 寻卡(ATQA) → 防冲突(UID) → 选卡(SAK) → 认证(Crypto1) → 读写与休眠</li>
+          <li><strong>门禁系统</strong>：图 6-13（8 个框）+ 补引出<strong>电控门锁（及声光报警）</strong></li>
+          <li><strong>中间件两层</strong>：边缘层 + 业务集成层</li>
+          <li><strong>ETC 三大件</strong>：车辆自动识别 + 自动车型分类 + 图像识别</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="q-toolbar no-print">
+      <div class="filter-group">
+        <button class="pill-btn ${state.cheatFilter === 'all' ? 'active' : ''}" data-cfilter="all">全部 65 题</button>
+        <button class="pill-btn ${state.cheatFilter === 'fill' ? 'active' : ''}" data-cfilter="fill">填空 45 题</button>
+        <button class="pill-btn ${state.cheatFilter === 'short' ? 'active' : ''}" data-cfilter="short">简答 14 题</button>
+        <button class="pill-btn ${state.cheatFilter === 'draw' ? 'active' : ''}" data-cfilter="draw">画图 6 题</button>
+      </div>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="data-table">
+        <thead><tr><th style="width:82px;">题号</th><th>题目 / 考点</th><th style="width:36%;">核心答案 / 记忆要点</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+// ==================== 10. 主渲染与事件委托 ====================
+function renderApp() {
+  renderSidebar();
+  const main = document.getElementById("mainContent");
+  if (state.view === "overview") main.innerHTML = renderOverview();
+  else if (state.view.startsWith("level-")) main.innerHTML = renderLevelView(Number(state.view.split("-")[1]));
+  else if (state.view === "exam") main.innerHTML = renderExamView();
+  else if (state.view === "wrong") main.innerHTML = renderWrongBookView();
+  else if (state.view === "cheat") main.innerHTML = renderCheatSheet();
+}
+
+function closeMobileSidebar() {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("sidebarBackdrop").classList.remove("open");
+}
+
+document.addEventListener("click", (e) => {
+  const navEl = e.target.closest("[data-nav]");
+  if (navEl) {
+    state.view = navEl.dataset.nav;
+    state.typeFilter = "all";
+    closeMobileSidebar();
+    renderApp();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  // Blank slot click reveal
+  const blankEl = e.target.closest("[data-blank-toggle]");
+  if (blankEl) {
+    blankEl.classList.toggle("hidden-ans");
+    return;
+  }
+
+  // Toggle short/draw answer
+  const ansBtn = e.target.closest("[data-toggle-ans]");
+  if (ansBtn) {
+    const box = document.getElementById("ans-" + ansBtn.dataset.toggleAns);
+    if (box) {
+      const collapsed = box.classList.toggle("collapsed");
+      ansBtn.textContent = collapsed ? "👁 查看标准答案" : "▲ 收起答案";
+    }
+    return;
+  }
+
+  // Master toggle
+  const masterBtn = e.target.closest("[data-master]");
+  if (masterBtn) {
+    const qid = masterBtn.dataset.master;
+    const q = QUESTIONS.find(x => x.id === qid);
+    const wasMastered = !!state.mastered[qid];
+    if (wasMastered) delete state.mastered[qid];
+    else state.mastered[qid] = true;
+    saveProgress();
+    renderApp();
+
+    if (!wasMastered && q) {
+      const lvQs = QUESTIONS.filter(x => x.level === q.level);
+      if (lvQs.every(x => state.mastered[x.id])) {
+        launchConfetti();
+        showToast(`🎉 恭喜！第 ${q.level} 关全部通关！`);
+      } else {
+        showToast("已标记掌握 +5 XP");
+      }
+    }
+    return;
+  }
+
+  // Question filter
+  const qf = e.target.closest("[data-qfilter]");
+  if (qf) { state.typeFilter = qf.dataset.qfilter; renderApp(); return; }
+
+  // Cheat filter
+  const cf = e.target.closest("[data-cfilter]");
+  if (cf) { state.cheatFilter = cf.dataset.cfilter; renderApp(); return; }
+
+  // Toggle blanks mode
+  if (e.target.id === "toggleBlanksBtn") {
+    state.hideBlanks = !state.hideBlanks;
+    renderApp();
+    return;
+  }
+
+  // Lab 1 controls
+  const l1b = e.target.closest("[data-lab1-band]");
+  if (l1b) { state.lab1Band = l1b.dataset.lab1Band; renderApp(); return; }
+  const l1s = e.target.closest("[data-lab1-seq]");
+  if (l1s) { state.lab1Seq = l1s.dataset.lab1Seq; renderApp(); return; }
+
+  // Lab 2 controls
+  const l2m = e.target.closest("[data-lab2-mode]");
+  if (l2m) { state.lab2Mode = l2m.dataset.lab2Mode; renderApp(); return; }
+  if (e.target.id === "lab2PresetBtn") { state.lab2Bits = "100110111"; state.lab2Rate = 1200; renderApp(); return; }
+
+  // Lab 3 controls
+  const l3t = e.target.closest("[data-lab3-type]");
+  if (l3t) { state.lab3Type = l3t.dataset.lab3Type; renderApp(); return; }
+  const l3m = e.target.closest("[data-lab3-mod]");
+  if (l3m) { state.lab3Mod = l3m.dataset.lab3Mod; renderApp(); return; }
+
+  // Lab 4 controls
+  const l4m = e.target.closest("[data-lab4-mode]");
+  if (l4m) { state.lab4Mode = l4m.dataset.lab4Mode; renderApp(); return; }
+  if (e.target.id === "lab4DeactBtn") { state.lab4Deact = !state.lab4Deact; renderApp(); return; }
+
+  // Lab 5 controls
+  const l5s = e.target.closest("[data-lab5-step]");
+  if (l5s) { state.lab5Step = Number(l5s.dataset.lab5Step); renderApp(); return; }
+  if (e.target.id === "lab5NextBtn") { state.lab5Step = (state.lab5Step + 1) % 6; renderApp(); return; }
+
+  // Lab 6 controls
+  const l6s = e.target.closest("[data-lab6-step]");
+  if (l6s) { state.lab6Step = Number(l6s.dataset.lab6Step); renderApp(); return; }
+  if (e.target.id === "lab6NextBtn") { state.lab6Step = (state.lab6Step + 1) % 5; renderApp(); return; }
+
+  // Exam controls
+  const exNew = e.target.closest("[data-exam-new]");
+  if (exNew) { startNewExam(exNew.dataset.examNew); renderApp(); showToast("已重新抽取模拟试卷"); return; }
+  const exRev = e.target.closest("[data-exam-rev]");
+  if (exRev) {
+    const id = exRev.dataset.examRev;
+    state.exam.revealed[id] = !state.exam.revealed[id];
+    renderApp();
+    return;
+  }
+  const exGrade = e.target.closest("[data-exam-grade]");
+  if (exGrade) {
+    const [id, ok] = exGrade.dataset.examGrade.split(":");
+    const isRight = ok === "1";
+    if (!state.exam.snapshots[id]) {
+      state.exam.snapshots[id] = state.wrongBook[id] ? { ...state.wrongBook[id] } : null;
+    }
+    state.exam.grades[id] = isRight;
+    state.exam.revealed[id] = true;
+    if (isRight) {
+      if (!state.mastered[id]) state.mastered[id] = true;
+      // Restore snapshot if user accidentally clicked wrong then corrected in same round
+      if (state.exam.snapshots[id]) state.wrongBook[id] = { ...state.exam.snapshots[id] };
+      else delete state.wrongBook[id];
+      saveProgress();
+    } else {
+      const prev = state.exam.snapshots[id];
+      state.wrongBook[id] = { streak: 0, wrongCount: (prev ? prev.wrongCount : 0) + 1 };
+      saveProgress();
+      showToast("📕 已加入错题本（错题自测连对 3 次移除）");
+    }
+    renderApp();
+    return;
+  }
+
+  // Wrong-book navigation, quiz & list controls
+  const wt = e.target.closest("[data-wrong-tab]");
+  if (wt) {
+    state.wrongTab = wt.dataset.wrongTab;
+    if (state.wrongTab === "quiz" && !state.wrongExam.items.length && getWrongIds().length) {
+      startWrongExam(state.wrongDrawLimit);
+    }
+    renderApp();
+    return;
+  }
+  const wl = e.target.closest("[data-wrong-limit]");
+  if (wl) {
+    state.wrongDrawLimit = Number(wl.dataset.wrongLimit);
+    startWrongExam(state.wrongDrawLimit);
+    renderApp();
+    showToast("已重新随机抽取错题");
+    return;
+  }
+  if (e.target.id === "redrawWrongBtn" || e.target.id === "nextWrongRoundBtn" || e.target.id === "goWrongQuizBtn") {
+    state.wrongTab = "quiz";
+    startWrongExam(state.wrongDrawLimit);
+    renderApp();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    showToast("🎲 已随机抽取新一轮错题");
+    return;
+  }
+  const wRemove = e.target.closest("[data-wrong-remove]");
+  if (wRemove) {
+    const id = wRemove.dataset.wrongRemove;
+    delete state.wrongBook[id];
+    state.wrongExam.items = state.wrongExam.items.filter(q => q.id !== id);
+    saveProgress();
+    renderApp();
+    showToast("已手动移出错题本");
+    return;
+  }
+  const twAns = e.target.closest("[data-toggle-wans]");
+  if (twAns) {
+    const box = document.getElementById("wans-" + twAns.dataset.toggleWans);
+    if (box) {
+      const collapsed = box.classList.toggle("collapsed");
+      twAns.textContent = collapsed ? "👁 查看标准答案" : "▲ 收起答案";
+    }
+    return;
+  }
+  const wxRev = e.target.closest("[data-wexam-rev]");
+  if (wxRev) {
+    const id = wxRev.dataset.wexamRev;
+    state.wrongExam.revealed[id] = !state.wrongExam.revealed[id];
+    renderApp();
+    return;
+  }
+  const wxGrade = e.target.closest("[data-wexam-grade]");
+  if (wxGrade) {
+    const [id, ok] = wxGrade.dataset.wexamGrade.split(":");
+    const isRight = ok === "1";
+    // Save pre-round snapshot so repeated clicks in same round don't inflate streak beyond +1
+    if (!state.wrongExam.snapshots[id]) {
+      const cur = state.wrongBook[id] || { streak: 0, wrongCount: 1 };
+      state.wrongExam.snapshots[id] = { ...cur };
+    }
+    const base = state.wrongExam.snapshots[id];
+    state.wrongExam.grades[id] = isRight;
+    state.wrongExam.revealed[id] = true;
+
+    if (isRight) {
+      const nextStreak = (base.streak || 0) + 1;
+      if (nextStreak >= 3) {
+        delete state.wrongBook[id];
+        state.wrongExam.graduated[id] = true;
+        if (!state.mastered[id]) state.mastered[id] = true;
+        saveProgress();
+        launchConfetti();
+        showToast("🎉 连续答对 3 次！已将该题移出错题本");
+      } else {
+        delete state.wrongExam.graduated[id];
+        state.wrongBook[id] = { streak: nextStreak, wrongCount: base.wrongCount || 1 };
+        saveProgress();
+        showToast(`✓ 答对了！连对进度 ${nextStreak} / 3`);
+      }
+    } else {
+      delete state.wrongExam.graduated[id];
+      state.wrongBook[id] = { streak: 0, wrongCount: (base.wrongCount || 1) + 1 };
+      saveProgress();
+      showToast("✗ 连对次数已清零 (0/3)，继续加油");
+    }
+    renderApp();
+    return;
+  }
+
+  // Account & Sync Modal controls
+  const aTab = e.target.closest("[data-auth-tab]");
+  if (aTab) { state.authTab = aTab.dataset.authTab; state.authMsg = ""; renderAuthModal(); return; }
+  const aMode = e.target.closest("[data-auth-mode]");
+  if (aMode) { state.authMode = aMode.dataset.authMode; state.authMsg = ""; renderAuthModal(); return; }
+  if (e.target.id === "openAuthBtn") {
+    state.authMsg = "";
+    state.authTab = "account";
+    document.getElementById("authModal").classList.add("open");
+    renderAuthModal();
+    return;
+  }
+  if (e.target.id === "closeAuthModalBtn") {
+    document.getElementById("authModal").classList.remove("open");
+    return;
+  }
+  if (e.target.id === "manualSyncBtn") {
+    pushCloudProgress().then(() => showToast("☁️ 已手动同步到云端"));
+    return;
+  }
+  if (e.target.id === "signOutBtn") {
+    if (IS_VPS_SERVER && state.authUser && state.authUser.mode === "vps") {
+      fetch("/api/logout", { method: "POST", headers: vpsHeaders(), credentials: "same-origin" }).catch(() => {});
+    }
+    state.authUser = null;
+    state.authToken = "";
+    state.syncStatus = "local";
+    try {
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem(LOCAL_CUR_USER_KEY);
+    } catch (err) {}
+    state.mastered = {};
+    state.wrongBook = {};
+    state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+    loadProgress();
+    renderApp();
+    renderAuthModal();
+    showToast("已退出当前账号");
+    return;
+  }
+  if (e.target.id === "exportJsonBtn") {
+    const payload = JSON.stringify({ mastered: state.mastered, wrongBook: state.wrongBook, exportedAt: new Date().toISOString() }, null, 2);
+    const blob = new Blob([payload], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "rfid-quest-backup.json";
+    a.click();
+    URL.revokeObjectURL(a.href);
+    showToast("⬇ 进度备份已导出");
+    return;
+  }
+  if (e.target.id === "triggerImportBtn") {
+    document.getElementById("importJsonInput").click();
+    return;
+  }
+
+  // Print cheat sheet
+  if (e.target.id === "printCheatBtn") { window.print(); return; }
+});
+
+document.addEventListener("submit", async (e) => {
+  if (e.target.id !== "authForm") return;
+  e.preventDefault();
+  const username = (document.getElementById("authUserInput")?.value || "").trim();
+  const password = document.getElementById("authPassInput")?.value || "";
+  if (username.length < 2 || password.length < 6) {
+    state.authMsg = "用户名至少 2 位，密码至少 6 位";
+    renderAuthModal();
+    return;
+  }
+  state.authBusy = true;
+  state.authMsg = "";
+  renderAuthModal();
+
+  if (IS_VPS_SERVER) {
+    try {
+      const endpoint = state.authMode === "signup" ? "/api/register" : "/api/login";
+      const payload = state.authMode === "signup"
+        ? { username, password, mastered: state.mastered, wrongBook: state.wrongBook }
+        : { username, password };
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || "请求失败");
+      state.authUser = { username: data.username, mode: "vps" };
+      state.authToken = data.token || "";
+      try { if (state.authToken) localStorage.setItem(TOKEN_KEY, state.authToken); } catch (err) {}
+      state.mastered = data.mastered || {};
+      state.wrongBook = data.wrongBook || {};
+      state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+      const now = new Date();
+      state.syncTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      state.syncStatus = "synced";
+      document.getElementById("authModal").classList.remove("open");
+      renderApp();
+      showToast(state.authMode === "signup" ? `🎉 欢迎 ${data.username}，已开启云端自动保存` : `✓ 已登录 ${data.username}，数据已同步`);
+    } catch (err) {
+      state.authMsg = err && err.message ? err.message : "连接服务器失败";
+    }
+  } else {
+    // Local multi-account fallback for offline / preview mode
+    const users = getLocalUsersMap();
+    if (state.authMode === "signup") {
+      if (users[username]) {
+        state.authMsg = "该本地用户名已存在，请直接登录或换一个名称";
+      } else {
+        users[username] = { password, mastered: { ...state.mastered }, wrongBook: { ...state.wrongBook }, updatedAt: Date.now() };
+        saveLocalUsersMap(users);
+        state.authUser = { username, mode: "local" };
+        try { localStorage.setItem(LOCAL_CUR_USER_KEY, username); } catch (err) {}
+        document.getElementById("authModal").classList.remove("open");
+        renderApp();
+        showToast(`🎉 已创建本地账号 ${username}`);
+      }
+    } else {
+      if (!users[username] || users[username].password !== password) {
+        state.authMsg = "用户名或密码错误（若未创建请先切到「注册新账号」）";
+      } else {
+        state.authUser = { username, mode: "local" };
+        state.mastered = users[username].mastered || {};
+        state.wrongBook = users[username].wrongBook || {};
+        state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+        try { localStorage.setItem(LOCAL_CUR_USER_KEY, username); } catch (err) {}
+        document.getElementById("authModal").classList.remove("open");
+        renderApp();
+        showToast(`✓ 已切换到本地账号 ${username}`);
+      }
+    }
+  }
+
+  state.authBusy = false;
+  updateAccountUI();
+  if (document.getElementById("authModal").classList.contains("open")) renderAuthModal();
+});
+
+document.getElementById("importJsonInput").addEventListener("change", (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const obj = JSON.parse(String(reader.result || "{}"));
+      if (obj.mastered && typeof obj.mastered === "object") state.mastered = obj.mastered;
+      if (obj.wrongBook && typeof obj.wrongBook === "object") state.wrongBook = obj.wrongBook;
+      state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+      saveProgress();
+      renderApp();
+      document.getElementById("authModal").classList.remove("open");
+      showToast("✓ 备份已成功导入恢复");
+    } catch (err) {
+      showToast("导入失败：JSON 格式无效");
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+});
+
+document.addEventListener("input", (e) => {
+  if (e.target.id === "lab2BitsInput") {
+    state.lab2Bits = e.target.value;
+    renderApp();
+    const inp = document.getElementById("lab2BitsInput");
+    if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  } else if (e.target.id === "lab2RateInput") {
+    const v = Number(e.target.value);
+    state.lab2Rate = Number.isFinite(v) && v > 0 ? v : 1200;
+    renderApp();
+    const inp = document.getElementById("lab2RateInput");
+    if (inp) inp.focus();
+  } else if (e.target.id === "lab3QSlider") {
+    state.lab3Q = Number(e.target.value);
+    renderApp();
+  } else if (e.target.id === "lab4FgSlider") {
+    state.lab4Fg = Number(e.target.value);
+    renderApp();
+  }
+});
+
+// Sidebar quick actions & mobile drawer
+document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.toggle("open");
+  document.getElementById("sidebarBackdrop").classList.toggle("open");
+});
+document.getElementById("sidebarBackdrop").addEventListener("click", closeMobileSidebar);
+document.getElementById("quickExamBtn").addEventListener("click", () => {
+  startNewExam("mix");
+  state.view = "exam";
+  closeMobileSidebar();
+  renderApp();
+});
+document.getElementById("quickWrongBtn").addEventListener("click", () => {
+  state.view = "wrong";
+  state.wrongTab = "quiz";
+  if (getWrongIds().length) startWrongExam(state.wrongDrawLimit);
+  closeMobileSidebar();
+  renderApp();
+});
+document.getElementById("quickCheatBtn").addEventListener("click", () => {
+  state.view = "cheat";
+  closeMobileSidebar();
+  renderApp();
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  document.getElementById("resetModal").classList.add("open");
+});
+document.getElementById("cancelResetBtn").addEventListener("click", () => {
+  document.getElementById("resetModal").classList.remove("open");
+});
+document.getElementById("confirmResetBtn").addEventListener("click", () => {
+  state.mastered = {};
+  state.wrongBook = {};
+  state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+  saveProgress();
+  document.getElementById("resetModal").classList.remove("open");
+  renderApp();
+  showToast("已重置全部学习进度与错题本");
+});
+
+loadProgress();
+renderApp();
+initServerSession();
+</script>
+</body>
+</html>
