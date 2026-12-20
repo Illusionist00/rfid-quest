@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>射频道场 · RFID 期末 65 题闯关</title>
+<title>射频道场 · RFID 期末 63 题闯关</title>
 <script>window.__RFID_VPS_SERVER__=true;</script>
 <style>
 :root {
@@ -939,8 +939,8 @@ button { cursor: pointer; }
 
 <div class="mobile-topbar no-print">
   <button class="menu-toggle" id="mobileMenuBtn">☰ 关卡导航</button>
-  <div style="font-weight:700;font-size:14.5px;">射频道场 · RFID 65 题</div>
-  <div class="xp-text" id="mobileXp">0/325 XP</div>
+  <div style="font-weight:700;font-size:14.5px;">射频道场 · RFID 63 题</div>
+  <div class="xp-text" id="mobileXp">0/315 XP</div>
 </div>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
 
@@ -951,7 +951,7 @@ button { cursor: pointer; }
         <div class="brand-icon">RF</div>
         <div>
           <h1>射频道场</h1>
-          <p>RFID 期末 · 65 题闯关</p>
+          <p>RFID 期末 · 63 题闯关</p>
         </div>
       </div>
     </div>
@@ -969,11 +969,11 @@ button { cursor: pointer; }
     <div class="progress-card">
       <div class="rank-row">
         <span class="rank-badge" id="rankBadge">还没出发</span>
-        <span class="xp-text" id="xpDisplay">0 / 325 XP</span>
+        <span class="xp-text" id="xpDisplay">0 / 315 XP</span>
       </div>
       <div class="progress-bar"><div class="progress-fill" id="xpFill"></div></div>
       <div class="progress-sub">
-        <span id="masteredCount">已掌握 0 / 65 题</span>
+        <span id="masteredCount">已掌握 0 / 63 题</span>
         <span id="pctDisplay">0%</span>
       </div>
     </div>
@@ -1024,7 +1024,7 @@ button { cursor: pointer; }
 <div class="toast" id="toast"></div>
 
 <script>
-// ==================== 1. 完整 65 题题库数据（严格对应 PDF 分类答案版） ====================
+// ==================== 1. 完整 63 题题库数据（对应 PDF 分类答案版，已移除填空 22/23） ====================
 const LEVELS = [
   {
     id: 1,
@@ -1072,7 +1072,7 @@ const LEVELS = [
     subtitle: "无芯片/有芯片、声表面波、整流滤波稳压、S50 卡与射频法 EAS",
     estMin: 12,
     mantras: [
-      "有芯片标签三大块：天线 + 射频前端 + 控制电路（微处理器型含：编解码 + 微处理器 + 存储器）。",
+      "标签分类速记：无芯片（一位商品防盗、声表面波电↔声）vs 有芯片（集成电路，分无源/有源）；Mifare S50 = 13.56 MHz。",
       "无源标签供能三步：交变电压 → 整流 → 滤波 → 稳压 → 芯片直流电压。",
       "射频法 EAS 防盗：标签内 L-C 谐振在 f_R，当 f_G = f_R 时谐振吸能使磁场振幅减小 → 报警。"
     ],
@@ -1106,7 +1106,7 @@ const LEVELS = [
   }
 ];
 
-// Question types: 'fill' (45), 'short' (14), 'draw' (6)
+// Question types: 'fill' (43), 'short' (14), 'draw' (6)
 const QUESTIONS = [
   // ===== LEVEL 1 (12题) =====
   {
@@ -1337,7 +1337,7 @@ const QUESTIONS = [
     answerHtml: `<p>谐振时<strong>总阻抗最大</strong>（纯阻性）、<strong>端电压最大</strong>，称<strong>电流谐振</strong>；多用于无源电子标签。</p>`
   },
 
-  // ===== LEVEL 4 (9题) =====
+  // ===== LEVEL 4 (7题) =====
   {
     id: "F18", level: 4, type: "fill", num: "填空 18", src: "习题 5-1(1)",
     parts: ["根据工作原理的不同，电子标签可以划分为两大类，一类是 ", "无芯片", " 的电子标签，一类是 ", "有芯片", " 的电子标签。"],
@@ -1357,16 +1357,6 @@ const QUESTIONS = [
     id: "F21", level: 4, type: "fill", num: "填空 21", src: "习题 5-1(5)",
     parts: ["声表面波器件可以实现 ", "电信号与声信号之间", " 的变换过程，并完成对电信号的处理过程，以获得各种用途的电子器件。"],
     tip: "SAW（声表面波）通过叉指换能器实现电信号 ↔ 声信号转换。"
-  },
-  {
-    id: "F22", level: 4, type: "fill", num: "填空 22", src: "习题 5-1(6)",
-    parts: ["含有芯片的电子标签基本由 ", "天线", " 、 ", "射频前端", " 和 ", "控制电路", " 三部分组成。"],
-    tip: "三大块：天线 + 射频前端 + 控制电路。"
-  },
-  {
-    id: "F23", level: 4, type: "fill", num: "填空 23", src: "习题 5-1(8)",
-    parts: ["含有微处理器的电子标签，控制部分主要由 ", "编解码电路", " 、 ", "微处理器", " 和 ", "存储器", " 组成。"],
-    tip: "控制部分三小块：编解码电路 + 微处理器 + 存储器。"
   },
   {
     id: "F24", level: 4, type: "fill", num: "填空 24", src: "习题 5-1(10)",
@@ -2071,7 +2061,7 @@ function renderAuthModal() {
         <div class="q-card" style="margin-bottom:12px;">
           <div style="font-size:12px;color:var(--muted);">当前已登录账号（${state.authUser.mode === "vps" ? "Cloudflare D1 云端数据库" : "本地预览多账号"}）</div>
           <div style="font-size:16px;font-weight:700;color:var(--accent);margin:4px 0;">${state.authUser.username}</div>
-          <div style="font-size:12.5px;color:var(--muted);">已掌握 ${getMasteredCount()}/65 题 · 错题本 ${getWrongIds().length} 题</div>
+          <div style="font-size:12.5px;color:var(--muted);">已掌握 ${getMasteredCount()}/${QUESTIONS.length} 题 · 错题本 ${getWrongIds().length} 题</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           ${state.authUser.mode === "vps" ? `<button class="btn btn-primary" id="manualSyncBtn" style="flex:1;">☁️ 立即同步到云端</button>` : ""}
@@ -2133,12 +2123,13 @@ function getMasteredCount(levelId) {
   return list.filter(q => state.mastered[q.id]).length;
 }
 function getRankTitle(xp) {
+  const maxXp = QUESTIONS.length * 5;
   if (xp === 0) return "还没出发";
-  if (xp < 65) return "射频新兵";
-  if (xp < 130) return "耦合学徒";
-  if (xp < 200) return "谐振技师";
-  if (xp < 260) return "协议专家";
-  if (xp < 325) return "芯片架构师";
+  if (xp < Math.round(maxXp * 0.2)) return "射频新兵";
+  if (xp < Math.round(maxXp * 0.4)) return "耦合学徒";
+  if (xp < Math.round(maxXp * 0.62)) return "谐振技师";
+  if (xp < Math.round(maxXp * 0.8)) return "协议专家";
+  if (xp < maxXp) return "芯片架构师";
   return "RFID 道场宗师";
 }
 
@@ -2193,11 +2184,12 @@ function launchConfetti() {
 function renderSidebar() {
   const totalMastered = getMasteredCount();
   const xp = totalMastered * 5;
+  const maxXp = QUESTIONS.length * 5;
   const pct = Math.round((totalMastered / QUESTIONS.length) * 100);
 
   document.getElementById("rankBadge").textContent = getRankTitle(xp);
-  document.getElementById("xpDisplay").textContent = `${xp} / 325 XP`;
-  document.getElementById("mobileXp").textContent = `${xp}/325 XP`;
+  document.getElementById("xpDisplay").textContent = `${xp} / ${maxXp} XP`;
+  document.getElementById("mobileXp").textContent = `${xp}/${maxXp} XP`;
   document.getElementById("xpFill").style.width = `${pct}%`;
   document.getElementById("masteredCount").textContent = `已掌握 ${totalMastered} / ${QUESTIONS.length} 题`;
   document.getElementById("pctDisplay").textContent = `${pct}%`;
@@ -2206,7 +2198,7 @@ function renderSidebar() {
   let html = `<li>
     <button class="nav-btn ${state.view === 'overview' ? 'active' : ''}" data-nav="overview">
       <span class="nav-btn-left"><span class="nav-num">总</span><span class="nav-title">总览与复习攻略</span></span>
-      <span class="nav-count">${totalMastered}/65</span>
+      <span class="nav-count">${totalMastered}/${QUESTIONS.length}</span>
     </button>
   </li>`;
 
@@ -2242,7 +2234,7 @@ function renderSidebar() {
     <li>
       <button class="nav-btn ${state.view === 'cheat' ? 'active' : ''}" data-nav="cheat">
         <span class="nav-btn-left"><span class="nav-num">速</span><span class="nav-title">考前速查表</span></span>
-        <span class="nav-count">65题</span>
+        <span class="nav-count">${QUESTIONS.length}题</span>
       </button>
     </li>
   `;
@@ -2278,8 +2270,8 @@ function renderOverview() {
   return `
     <div class="hero">
       <span class="hero-tag">配套《RFID 原理与应用（第 2 版）》· 严格 1:1 题号对应</span>
-      <h2>射频道场 · RFID 期末 65 题闯关</h2>
-      <p>把 45 道填空 + 14 道简答 + 6 道画图拆成 6 个闯关主题。每关先玩互动实验室建立直觉，再切「遮罩背诵模式」逐题刷真题，点亮掌握攒满 325 XP。</p>
+      <h2>射频道场 · RFID 期末 ${QUESTIONS.length} 题闯关</h2>
+      <p>把 ${fillCount} 道填空 + ${shortCount} 道简答 + ${drawCount} 道画图拆成 6 个闯关主题。每关先玩互动实验室建立直觉，再切「遮罩背诵模式」逐题刷真题，点亮掌握攒满 ${QUESTIONS.length * 5} XP。</p>
       <div class="hero-actions">
         <button class="btn btn-primary" data-nav="level-1">▶ 从第 1 关开始闯关</button>
         <button class="btn" data-nav="exam">📝 抽 10 题模拟考</button>
@@ -2289,10 +2281,10 @@ function renderOverview() {
     </div>
 
     <div class="stats-grid">
-      <div class="stat-card"><div class="stat-val">65</div><div class="stat-lbl">真题总数（${fillCount}填/${shortCount}简/${drawCount}画）</div></div>
+      <div class="stat-card"><div class="stat-val">${QUESTIONS.length}</div><div class="stat-lbl">真题总数（${fillCount}填/${shortCount}简/${drawCount}画）</div></div>
       <div class="stat-card"><div class="stat-val">6</div><div class="stat-lbl">专题闯关 + 互动实验室</div></div>
       <div class="stat-card"><div class="stat-val">6</div><div class="stat-lbl">高清矢量画图题解答</div></div>
-      <div class="stat-card"><div class="stat-val">325 XP</div><div class="stat-lbl">每掌握 1 题 +5 XP</div></div>
+      <div class="stat-card"><div class="stat-val">${QUESTIONS.length * 5} XP</div><div class="stat-lbl">每掌握 1 题 +5 XP</div></div>
     </div>
 
     <h3 class="section-title">🗺️ 6 关学习路线</h3>
@@ -2993,7 +2985,7 @@ function renderCheatSheet() {
     <div class="level-header">
       <div>
         <h2>📄 考前 10 分钟速查表</h2>
-        <p>高频易混数字、协议标准与全部 65 题速览，支持一键打印。</p>
+        <p>高频易混数字、协议标准与全部 ${QUESTIONS.length} 题速览，支持一键打印。</p>
       </div>
       <button class="btn btn-primary no-print" id="printCheatBtn">🖨 打印这一页 (Ctrl+P)</button>
     </div>
@@ -3039,10 +3031,10 @@ function renderCheatSheet() {
 
     <div class="q-toolbar no-print">
       <div class="filter-group">
-        <button class="pill-btn ${state.cheatFilter === 'all' ? 'active' : ''}" data-cfilter="all">全部 65 题</button>
-        <button class="pill-btn ${state.cheatFilter === 'fill' ? 'active' : ''}" data-cfilter="fill">填空 45 题</button>
-        <button class="pill-btn ${state.cheatFilter === 'short' ? 'active' : ''}" data-cfilter="short">简答 14 题</button>
-        <button class="pill-btn ${state.cheatFilter === 'draw' ? 'active' : ''}" data-cfilter="draw">画图 6 题</button>
+        <button class="pill-btn ${state.cheatFilter === 'all' ? 'active' : ''}" data-cfilter="all">全部 ${QUESTIONS.length} 题</button>
+        <button class="pill-btn ${state.cheatFilter === 'fill' ? 'active' : ''}" data-cfilter="fill">填空 ${QUESTIONS.filter(q => q.type === 'fill').length} 题</button>
+        <button class="pill-btn ${state.cheatFilter === 'short' ? 'active' : ''}" data-cfilter="short">简答 ${QUESTIONS.filter(q => q.type === 'short').length} 题</button>
+        <button class="pill-btn ${state.cheatFilter === 'draw' ? 'active' : ''}" data-cfilter="draw">画图 ${QUESTIONS.filter(q => q.type === 'draw').length} 题</button>
       </div>
     </div>
 
