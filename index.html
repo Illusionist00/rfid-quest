@@ -1886,7 +1886,7 @@ let state = {
   wrongBook: {}, // { [qid]: { streak: 0..2, wrongCount: number } }
   hideBlanks: false,
   typeFilter: "all",
-  exam: { items: [], revealed: {}, grades: {}, snapshots: {} },
+  exam: { mode: "mix", items: [], revealed: {}, grades: {}, snapshots: {}, originTags: {} },
   wrongTab: "quiz", // 'quiz' | 'list'
   wrongDrawLimit: 5, // 0 = all, 5, 10
   wrongExam: { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} },
@@ -2051,6 +2051,9 @@ async function initServerSession() {
       state.mastered = data.mastered || {};
       state.wrongBook = data.wrongBook || {};
       state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+      if (!Object.keys(state.exam.grades || {}).length) {
+        state.exam = { mode: state.exam.mode || "mix", items: [], revealed: {}, grades: {}, snapshots: {}, originTags: {} };
+      }
       const now = new Date();
       state.syncTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       state.syncStatus = "synced";
@@ -2685,41 +2688,107 @@ function renderLevelView(levelId) {
 }
 
 // ==================== 8. 模拟考视图 ====================
-function startNewExam(mode) {
-  let pool = [...QUESTIONS];
-  if (mode === "fill") pool = QUESTIONS.filter(q => q.type === "fill");
-  else if (mode === "big") pool = QUESTIONS.filter(q => q.type !== "fill");
-  // Shuffle
-  for (let i = pool.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [pool[i], pool[j]] = [pool[j], pool[i]];
+function getExamQuestionCategory(q) {
+  if (state.wrongBook[q.id]) return "wrong";
+  if (state.mastered[q.id]) return "mastered";
+  return "unseen";
+}
+
+function getExamQuestionWeight(q, prevIds) {
+  const wrongRec = state.wrongBook[q.id];
+  let weight;
+  if (wrongRec) {
+    // 错题本内题目保持较高复习概率，按连对进度微调
+    const streak = Math.max(0, Math.min(2, wrongRec.streak || 0));
+    weight = streak === 0 ? 3.2 : (streak === 1 ? 2.6 : 2.0);
+  } else if (state.mastered[q.id]) {
+    // 已答对且不在错题本内：适当降低下次出题概率，保留少量巩固机会
+    weight = 0.75;
+  } else {
+    // 未作答过的题目：提高出题概率，优先覆盖新题
+    weight = 3.0;
   }
-  const count = mode === "big" ? Math.min(6, pool.length) : 10;
-  state.exam = { items: pool.slice(0, count), revealed: {}, grades: {}, snapshots: {} };
+  // 防连抽微调：上一轮刚出现过且不在错题本内的题适当降低连续重复概率
+  if (!wrongRec && prevIds && prevIds.has(q.id)) {
+    weight *= 0.65;
+  }
+  return weight;
+}
+
+function weightedSampleWithoutReplacement(pool, count, weightFn) {
+  const candidates = pool.map(item => ({
+    item,
+    weight: Math.max(0.01, Number(weightFn(item)) || 1)
+  }));
+  const picked = [];
+  const target = Math.min(count, candidates.length);
+  for (let k = 0; k < target; k++) {
+    let totalWeight = 0;
+    for (let i = 0; i < candidates.length; i++) totalWeight += candidates[i].weight;
+    let r = Math.random() * totalWeight;
+    let chosenIdx = candidates.length - 1;
+    for (let i = 0; i < candidates.length; i++) {
+      r -= candidates[i].weight;
+      if (r <= 0) {
+        chosenIdx = i;
+        break;
+      }
+    }
+    picked.push(candidates[chosenIdx].item);
+    candidates.splice(chosenIdx, 1);
+  }
+  // 打乱选中题目的最终顺序，避免高权重题集中在试卷前部
+  for (let i = picked.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [picked[i], picked[j]] = [picked[j], picked[i]];
+  }
+  return picked;
+}
+
+function startNewExam(mode) {
+  const useMode = mode || "mix";
+  let pool = [...QUESTIONS];
+  if (useMode === "fill") pool = QUESTIONS.filter(q => q.type === "fill");
+  else if (useMode === "big") pool = QUESTIONS.filter(q => q.type !== "fill");
+  const prevIds = new Set((state.exam && state.exam.items ? state.exam.items : []).map(q => q.id));
+  const count = useMode === "fill"
+    ? Math.min(20, pool.length)
+    : (useMode === "big" ? Math.min(6, pool.length) : Math.min(10, pool.length));
+  const items = weightedSampleWithoutReplacement(pool, count, q => getExamQuestionWeight(q, prevIds));
+  const originTags = {};
+  for (const q of items) originTags[q.id] = getExamQuestionCategory(q);
+  state.exam = { mode: useMode, items, revealed: {}, grades: {}, snapshots: {}, originTags };
 }
 
 function renderExamView() {
-  if (!state.exam.items.length) startNewExam("mix");
-  const { items, revealed, grades } = state.exam;
+  if (!state.exam.items.length) startNewExam(state.exam.mode || "mix");
+  const { items, revealed, grades, originTags = {} } = state.exam;
+  const activeMode = state.exam.mode || "mix";
   const gradedCount = Object.keys(grades).length;
   const rightCount = Object.values(grades).filter(v => v === true).length;
   const score = items.length ? Math.round((rightCount / items.length) * 100) : 0;
+  const unseenCnt = items.filter(q => (originTags[q.id] || getExamQuestionCategory(q)) === "unseen").length;
+  const wrongCnt = items.filter(q => (originTags[q.id] || getExamQuestionCategory(q)) === "wrong").length;
+  const masteredCnt = items.filter(q => (originTags[q.id] || getExamQuestionCategory(q)) === "mastered").length;
 
   return `
     <div class="level-header">
       <div>
         <h2>📝 模拟考自测</h2>
-        <p>先在脑中或纸上作答，点击“核对答案”后自评对错；<strong>点「✗ 答错了」将自动收录至错题本</strong>（错题本内连续答对 3 次后移除）。</p>
+        <p>先在脑中或纸上作答，点击“核对答案”后自评对错；<strong>点「✗ 答错了」将自动收录至错题本</strong>（连对 3 次移除）。智能抽题会提高未作答题与错题本概率，适当降低已答对题的出现频率。</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-sm btn-primary" data-exam-new="mix">🎲 随机 10 题（混合）</button>
-        <button class="btn btn-sm" data-exam-new="fill">⚡ 10 题填空速刷</button>
-        <button class="btn btn-sm" data-exam-new="big">🔥 6 题简答/画图专练</button>
+        <button class="btn btn-sm ${activeMode === 'mix' ? 'btn-primary' : ''}" data-exam-new="mix">🎲 随机 10 题（混合）</button>
+        <button class="btn btn-sm ${activeMode === 'fill' ? 'btn-primary' : ''}" data-exam-new="fill">⚡ 20 题填空速刷</button>
+        <button class="btn btn-sm ${activeMode === 'big' ? 'btn-primary' : ''}" data-exam-new="big">🔥 6 题简答/画图专练</button>
       </div>
     </div>
 
     <div class="exam-bar">
-      <div>已自评：<strong>${gradedCount} / ${items.length}</strong> 题 · 答对 <strong style="color:var(--green);">${rightCount}</strong> 题</div>
+      <div>
+        <div>已自评：<strong>${gradedCount} / ${items.length}</strong> 题 · 答对 <strong style="color:var(--green);">${rightCount}</strong> 题</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:3px;">智能组卷构成：未作答 <strong style="color:var(--accent);">${unseenCnt}</strong> · 错题本 <strong style="color:var(--rose);">${wrongCnt}</strong> · 已答对巩固 <strong style="color:var(--green);">${masteredCnt}</strong></div>
+      </div>
       <div class="exam-score">当前估分：${gradedCount ? score + " 分" : "待自评"}</div>
     </div>
 
@@ -3111,7 +3180,7 @@ document.addEventListener("click", (e) => {
 
   // Exam controls
   const exNew = e.target.closest("[data-exam-new]");
-  if (exNew) { startNewExam(exNew.dataset.examNew); renderApp(); showToast("已重新抽取模拟试卷"); return; }
+  if (exNew) { startNewExam(exNew.dataset.examNew); renderApp(); showToast("已按智能权重重新抽取模拟试卷"); return; }
   const exRev = e.target.closest("[data-exam-rev]");
   if (exRev) {
     const id = exRev.dataset.examRev;
@@ -3267,6 +3336,7 @@ document.addEventListener("click", (e) => {
     } catch (err) {}
     state.mastered = {};
     state.wrongBook = {};
+    state.exam = { mode: "mix", items: [], revealed: {}, grades: {}, snapshots: {}, originTags: {} };
     state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
     loadProgress();
     renderApp();
@@ -3327,6 +3397,7 @@ document.addEventListener("submit", async (e) => {
       try { if (state.authToken) localStorage.setItem(TOKEN_KEY, state.authToken); } catch (err) {}
       state.mastered = data.mastered || {};
       state.wrongBook = data.wrongBook || {};
+      state.exam = { mode: "mix", items: [], revealed: {}, grades: {}, snapshots: {}, originTags: {} };
       state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
       const now = new Date();
       state.syncTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
@@ -3359,6 +3430,7 @@ document.addEventListener("submit", async (e) => {
         state.authUser = { username, mode: "local" };
         state.mastered = users[username].mastered || {};
         state.wrongBook = users[username].wrongBook || {};
+        state.exam = { mode: "mix", items: [], revealed: {}, grades: {}, snapshots: {}, originTags: {} };
         state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
         try { localStorage.setItem(LOCAL_CUR_USER_KEY, username); } catch (err) {}
         document.getElementById("authModal").classList.remove("open");
@@ -3382,6 +3454,7 @@ document.getElementById("importJsonInput").addEventListener("change", (e) => {
       const obj = JSON.parse(String(reader.result || "{}"));
       if (obj.mastered && typeof obj.mastered === "object") state.mastered = obj.mastered;
       if (obj.wrongBook && typeof obj.wrongBook === "object") state.wrongBook = obj.wrongBook;
+      state.exam = { mode: "mix", items: [], revealed: {}, grades: {}, snapshots: {}, originTags: {} };
       state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
       saveProgress();
       renderApp();
@@ -3449,6 +3522,7 @@ document.getElementById("cancelResetBtn").addEventListener("click", () => {
 document.getElementById("confirmResetBtn").addEventListener("click", () => {
   state.mastered = {};
   state.wrongBook = {};
+  state.exam = { mode: "mix", items: [], revealed: {}, grades: {}, snapshots: {}, originTags: {} };
   state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
   saveProgress();
   document.getElementById("resetModal").classList.remove("open");
