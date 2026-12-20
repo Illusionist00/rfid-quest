@@ -1047,7 +1047,7 @@ const LEVELS = [
     estMin: 18,
     mantras: [
       "本教材曼彻斯特约定（必记！）：高→低跳变 = 1，低→高跳变 = 0；波特率 = 2 × 数据传输率。",
-      "反向不归零（NRZ-I）：1 翻转、0 不变 → 抗极性反转，但连 0 丢同步、有直流分量。",
+      "反向不归零编码（简答 3）：高1低0无空隙、简单直观成本低；三大缺点：存在直流分量、判决门槛不稳定、无同步信号。",
       "副载波调制 5 步速画：(a)数字 → (b)副载波 → (c)=a切b → (d)高频载波 → (e)=c切d。"
     ],
     labId: "lab2"
@@ -1098,7 +1098,7 @@ const LEVELS = [
     subtitle: "企业三类架构、中间件两层/特点/功能、设备接入技术与 5.8 GHz ETC",
     estMin: 10,
     mantras: [
-      "中间件两层：边缘层 + 业务集成层；四大功能：设备管理、采集过滤清洗、聚合事件转换、路由集成。",
+      "中间件两层：边缘层 + 业务集成层；特点记「两性、两处理、一集成」；三大功能：设备管理与适配、数据采集/过滤/清洗、事件处理。",
       "ETC 三大件（子系统/关键技术通用）：车辆自动识别 + 自动车型分类 + 图像识别；我国频段 5.8 GHz。",
       "设备接入三大功能：发现与重配、新设备自动免手工接入、简单故障动态重配与自动恢复。"
     ],
@@ -1152,47 +1152,39 @@ const QUESTIONS = [
   {
     id: "S01", level: 1, type: "short", num: "简答 1", src: "专题第 2 题 / 习题 1-3 · P6",
     stem: "简要说明 RFID 读写器的组成部分及各部分的功能。",
-    tip: "背诵四块：射频模块、天线、控制模块、接口。",
-    answerHtml: `<ol>
-      <li><strong>射频模块</strong>：负责射频信号的产生、调制、放大与解调。</li>
-      <li><strong>天线</strong>：负责射频信号的发射和接收。</li>
-      <li><strong>控制模块</strong>：负责逻辑控制、协议处理、防冲突和数据处理。</li>
-      <li><strong>接口</strong>：负责读写器与外部系统之间的数据通信。</li>
-    </ol>`
+    tip: "天线、射频模块、控制模块、接口：天线收发；射频模块载波与调制解调；控制模块协议/防碰撞/数据；接口连上位机。",
+    answerHtml: `<p><strong>天线、射频模块、控制模块、接口。</strong><strong>天线</strong>负责收发；<strong>射频模块</strong>产生载波并完成调制解调；<strong>控制模块</strong>处理协议、防碰撞和数据；<strong>接口</strong>连接上位机。</p>`
   },
   {
     id: "S02", level: 1, type: "short", num: "简答 2", src: "专题第 3 题 / 习题 1-4 · P6",
     stem: "简述电子标签内部各模块的功能。",
     tip: "按信号流向记 6 个模块：天线 → 电压调节器 / 调制器 / 解调器 → 逻辑控制单元 → 存储单元。",
     answerHtml: `<ol>
-      <li><strong>天线</strong>：用来接收阅读器送来的信号，并把要求的数据送回阅读器。</li>
-      <li><strong>电压调节器</strong>：把阅读器送来的射频信号转换为直流电源。</li>
-      <li><strong>调制器</strong>：逻辑控制电路送出的数据经调制电路调制后加载到天线送给阅读器。</li>
-      <li><strong>解调器</strong>：把载波去除以取出真正的调制信号。</li>
-      <li><strong>逻辑控制单元</strong>：用来译码阅读器送来的信号，并依其要求回送数据给阅读器。</li>
+      <li><strong>天线</strong>：接收读写器信号，回传标签数据。</li>
+      <li><strong>电压调节器</strong>：将射频信号转换为直流稳压，给标签供电。</li>
+      <li><strong>调制器</strong>：把标签数据加载到天线上发送出去。</li>
+      <li><strong>解调器</strong>：从射频信号中提取读写器发来的指令。</li>
+      <li><strong>逻辑控制单元</strong>：对指令进行解码，控制数据收发。</li>
       <li><strong>存储单元</strong>：运行及存放识别数据的位置。</li>
     </ol>`
   },
   {
     id: "S10", level: 1, type: "short", num: "简答 10", src: "专题第 10 题 · P5",
     stem: "读写器的核心模块的主要任务是什么？",
-    tip: "分“射频接口”和“逻辑控制单元”两大核心模块作答。",
-    answerHtml: `<ol>
-      <li><strong>射频接口</strong>：产生高频能量激活并给电子标签供电；调制发射信号并发送数据给电子标签；接收并解调标签返回的射频信号。</li>
-      <li><strong>逻辑控制单元</strong>：与应用软件通信并执行指令；控制与标签的通信过程；完成信号编解码、数据加解密、防碰撞及身份验证。</li>
-    </ol>`
+    tip: "控制模块是读写器的核心：协调读写器各部分工作，执行读写算法，处理标签返回的数据。",
+    answerHtml: `<p><strong>控制模块</strong>是读写器的核心，主要负责<strong>协调读写器各部分工作，执行读写算法，并对标签返回的数据进行处理。</strong></p>`
   },
   {
     id: "S12", level: 1, type: "short", num: "简答 12", src: "专题第 12 题 / 习题 9-2 · P265–266",
     stem: "RFID 标签分哪 4 种频段、典型频率及相应的应用场景（应用场合）？",
-    tip: "必背大表！用上方「频段探索仪」配合记忆。",
+    tip: "LF(125/133kHz·动物识别)、HF(13.56MHz·电子车票)、UHF(433.92/862(902)–928MHz·航空行李追踪)、MW(2.45/5.8GHz·ETC)。",
     answerHtml: `<table class="data-table">
-      <thead><tr><th>频段分类</th><th>典型工作频率</th><th>主要工作特点</th><th>典型应用场景</th></tr></thead>
+      <thead><tr><th>频段分类</th><th>典型工作频率</th><th>典型应用场景</th></tr></thead>
       <tbody>
-        <tr><td><strong>低频（LF）</strong><br>30–300 kHz</td><td>125 kHz、133 kHz<br>（135 kHz 以下）</td><td>电感耦合（近场区）；阅读距离一般 &lt;1 m；可穿透水、有机组织、木材等；低速近距离。</td><td>动物识别</td></tr>
-        <tr><td><strong>高频（HF / 中高频）</strong><br>3–30 MHz</td><td>13.56 MHz</td><td>电感耦合（近场区）；阅读距离一般 &lt;1 m（最大 1.5 m）；易制成标准卡片、标准成熟。</td><td>电子车票</td></tr>
-        <tr><td><strong>超高频（UHF）</strong><br>300 MHz–3 GHz</td><td>433.92 MHz<br>862(902)–928 MHz</td><td>电磁耦合（远场区）；阅读距离一般 &gt;1 m（典型 4–7 m，最大 100 m）；读取快、适合群读。</td><td>航空行李追踪</td></tr>
-        <tr><td><strong>微波（MW）</strong><br>&gt;1 GHz</td><td>2.45 GHz<br>5.8 GHz</td><td>电磁耦合（远场区，分有源/无源）；通信速率高、方向性强、距离远，适于高速移动目标。</td><td>ETC</td></tr>
+        <tr><td><strong>低频（LF）</strong><br>30–300 kHz</td><td><strong>125 kHz</strong><br><strong>133 kHz</strong><br>（135 kHz 以下）</td><td>动物识别</td></tr>
+        <tr><td><strong>高频（HF / 中高频）</strong><br>3–30 MHz</td><td><strong>13.56 MHz</strong></td><td>电子车票</td></tr>
+        <tr><td><strong>超高频（UHF）</strong><br>300 MHz–3 GHz</td><td><strong>433.92 MHz</strong><br><strong>862(902)–928 MHz</strong></td><td>航空行李追踪</td></tr>
+        <tr><td><strong>微波（MW）</strong><br>&gt;1 GHz</td><td><strong>2.45 GHz</strong><br><strong>5.8 GHz</strong></td><td>ETC</td></tr>
       </tbody>
     </table>`
   },
@@ -1226,25 +1218,23 @@ const QUESTIONS = [
   {
     id: "S03", level: 2, type: "short", num: "简答 3", src: "专题第 4 题 · P41",
     stem: "说说反向不归零编码的特点和不足。",
-    tip: "特点 2 点（抗极性反转 + 连1有同步带宽小），不足 2 点（连0丢同步 + 直流分量漂移）。",
-    answerHtml: `<p><strong>特点（2 点）：</strong></p>
+    tip: "高1低0无空隙，简单直观成本低；三大缺点：存在直流分量、判决门槛不稳定、无同步信号。",
+    answerHtml: `<p><strong>基本定义：</strong><strong>高电平代表 1，低电平代表 0，码元之间没有空隙。</strong></p>
+    <p style="margin-top:6px;"><strong>优势：</strong><strong>编码方式简单直观，实现成本低。</strong></p>
+    <p style="margin-top:6px;"><strong>三大缺点：</strong></p>
     <ol>
-      <li><strong>差分编码、抗极性反转</strong>：靠相邻电平是否跳变表示数据（1 翻转、0 不变），信号线极性接反也不影响解码。</li>
-      <li><strong>连续“1”有同步能力且频带效率较高</strong>：每个“1”都产生跳变沿，便于提取时钟；不归零两电平，占用带宽相对小。</li>
-    </ol>
-    <p style="margin-top:8px;"><strong>不足（2 点）：</strong></p>
-    <ol>
-      <li><strong>连续“0”丢失同步</strong>：连续 0 时电平不变，无跳变沿，接收端难以直接提取位同步时钟。</li>
-      <li><strong>有直流分量和基线漂移</strong>：长串不变电平会积累低频/直流分量，不适合交流耦合信道，需位填充、扰码等额外措施。</li>
+      <li>存在直流分量</li>
+      <li>判决门槛不稳定</li>
+      <li>无同步信号</li>
     </ol>`
   },
   {
     id: "S04", level: 2, type: "short", num: "简答 4", src: "专题第 5 题 · P41",
     stem: "简述曼彻斯特编码的特点。",
-    tip: "三大关键词：自同步编码、标签到读写器利于检错、归零码。",
+    tip: "3 点：自带同步时钟（无需额外同步信号）、便于检测传输错误、是一种归零码。",
     answerHtml: `<ol>
-      <li>曼彻斯特编码由于跳变都发生在每个码元的中间，接收端可以方便地利用它作为<strong>位同步时钟</strong>，因此这种编码也称<strong>自同步编码</strong>。</li>
-      <li>曼彻斯特编码在采用副载波的负载调制或反向散射调制时，通常用于从电子标签到读写器的数据传输，因为这<strong>有利于发现数据传输的错误</strong>。</li>
+      <li><strong>自带同步时钟，无需额外同步信号</strong></li>
+      <li><strong>便于检测传输错误</strong></li>
       <li>曼彻斯特编码是一种<strong>归零码</strong>。</li>
     </ol>`
   },
@@ -1325,24 +1315,26 @@ const QUESTIONS = [
   {
     id: "S05", level: 3, type: "short", num: "简答 5", src: "专题第 6 题 / 习题 3-6 · P78",
     stem: "简述低频和高频 RFID 天线有何特点。",
-    tip: "三句话：线圈形式、圆形或矩形、尺寸远大于芯片并决定标签尺寸。",
+    tip: "5 点：线圈形式、形式多样、尺寸远大于芯片、超小体积（比拇指还小）、量产便捷（条带批量生产）。",
     answerHtml: `<ol>
-      <li>天线都采用<strong>线圈</strong>的形式。</li>
-      <li>线圈的形式多样，可以是<strong>圆形环</strong>，也可以是<strong>矩形环</strong>。</li>
-      <li>天线的尺寸比芯片的尺寸大很多，<strong>电子标签的尺寸主要由天线决定</strong>。</li>
+      <li>天线都采用线圈的形式。</li>
+      <li>线圈的形式多样。</li>
+      <li>天线的尺寸比芯片的尺寸大很多。</li>
+      <li>超小体积：整体可以做到比拇指还小。</li>
+      <li>量产便捷：支持条带批量规模化生产。</li>
     </ol>`
   },
   {
     id: "S13", level: 3, type: "short", num: "简答 13", src: "习题 4-2 · P145",
     stem: "简述串联谐振回路的特性。",
-    tip: "背诵 4 个关键词：总阻抗最小、电流最大、Q 倍电压（电压谐振）、用于阅读器天线。",
-    answerHtml: `<p>谐振时<strong>总阻抗最小</strong>（纯阻性）、<strong>电流最大</strong>；电感与电容电压相等反相，为外加电压的 <strong>Q 倍</strong>（称<strong>电压谐振</strong>）；多用于阅读器天线。</p>`
+    tip: "谐振时总阻抗最小（纯阻性）、电流最大，称电压谐振；多用于阅读器天线。",
+    answerHtml: `<p>谐振时<strong>总阻抗最小</strong>（纯阻性）、<strong>电流最大</strong>，称<strong>电压谐振</strong>；多用于阅读器天线。</p>`
   },
   {
     id: "S14", level: 3, type: "short", num: "简答 14", src: "习题 4-3 · P145",
     stem: "简述并联谐振回路的特性。",
-    tip: "背诵 4 个关键词：总阻抗最大、端电压最大、Q 倍电流（电流谐振）、用于无源电子标签。",
-    answerHtml: `<p>谐振时<strong>总阻抗最大</strong>（纯阻性）、<strong>端电压最大</strong>；电感与电容支路电流最大，为外加电流源的 <strong>Q 倍</strong>（称<strong>电流谐振</strong>）；多用于无源电子标签。</p>`
+    tip: "谐振时总阻抗最大（纯阻性）、端电压最大，称电流谐振；多用于无源电子标签。",
+    answerHtml: `<p>谐振时<strong>总阻抗最大</strong>（纯阻性）、<strong>端电压最大</strong>，称<strong>电流谐振</strong>；多用于无源电子标签。</p>`
   },
 
   // ===== LEVEL 4 (9题) =====
@@ -1389,10 +1381,10 @@ const QUESTIONS = [
   {
     id: "S09", level: 4, type: "short", num: "简答 9", src: "专题第 9 题 · P147–148",
     stem: "简述射频法的电子标签的工作原理。",
-    tip: "三步：组成（读写器/标签/去激活器）→ f_G = f_R 谐振振幅减小报警 → 去激活器破坏 L-C。",
+    tip: "三步：读写器/电子标签/去激活器（内部 f_R 的 L-C 振荡回路）→ f_G = f_R 谐振报警 → 去激活器使 L-C 失效。",
     answerHtml: `<ol>
-      <li>系统由<strong>读写器（检测器）、电子标签、去激活器</strong>组成，标签内部是调谐在 <em>f</em><sub>R</sub> 的 L-C 振荡回路；</li>
-      <li>读写器发射频率为 <em>f</em><sub>G</sub> 的交变磁场，当 <strong><em>f</em><sub>G</sub> = <em>f</em><sub>R</sub></strong> 时标签谐振，使<strong>磁场振幅减小</strong>，读写器检测到即报警；</li>
+      <li>系统由<strong>读写器、电子标签、去激活器</strong>组成，标签内部为 <em>f</em><sub>R</sub> 的 <strong>L-C 振荡回路</strong>；</li>
+      <li>读写器发射频率为 <em>f</em><sub>G</sub> 的交变磁场，当 <strong><em>f</em><sub>G</sub> = <em>f</em><sub>R</sub></strong> 时标签<strong>谐振</strong>，读写器检测到即<strong>报警</strong>；</li>
       <li><strong>去激活器</strong>可使 L-C 结构失效。</li>
     </ol>`
   },
@@ -1441,11 +1433,11 @@ const QUESTIONS = [
   {
     id: "S08", level: 5, type: "short", num: "简答 8", src: "专题第 8 题 · P187",
     stem: "说明学生考勤系统的工作原理。",
-    tip: "按三阶段背：待机状态 → 唤醒供能（U2270B）→ 读卡显示（MCU+液晶屏）。",
+    tip: "三步：待机（MCU 休眠/标签关机）→ 启动（按键唤醒 MCU、激活 U2270B 发能）→ 考勤（获能回传、U2270B 转 MCU 显示）。",
     answerHtml: `<ol>
-      <li><strong>待机状态</strong>：平时 MCU 处于低功耗状态，电子标签因无能量而处于休眠状态；</li>
-      <li><strong>唤醒供能</strong>：按下工作按钮后，MCU 被唤醒并激活基站芯片 <strong>U2270B</strong>，通过天线线圈向外发射能量；</li>
-      <li><strong>读卡显示</strong>：标签靠近线圈后获能工作，将内部信息发给 <strong>U2270B</strong>，经转换送入 <strong>MCU</strong> 解析为可识别数据，并在液晶屏显示。</li>
+      <li><strong>待机</strong>：<strong>MCU</strong> 低功耗休眠，标签无能量关机。</li>
+      <li><strong>启动</strong>：按下按键唤醒 <strong>MCU</strong>，激活 <strong>U2270B</strong> 发射能量。</li>
+      <li><strong>考勤</strong>：学生卡靠近获取能量，回传数据；<strong>U2270B</strong> 转发给 <strong>MCU</strong> 处理后显示结果。</li>
     </ol>`
   },
   {
@@ -1526,24 +1518,24 @@ const QUESTIONS = [
   {
     id: "S06", level: 6, type: "short", num: "简答 6", src: "专题第 7 题",
     stem: "说说 RFID 中间件的一般特点。",
-    tip: "5 个关键词：松耦合、过滤清洗聚合、路由共享、标准可扩展、分布式高可靠。",
-    answerHtml: `<ol>
-      <li><strong>独立于架构（松耦合性）</strong></li>
-      <li><strong>数据过滤、清洗与聚合</strong></li>
-      <li><strong>数据流路由与多应用共享</strong></li>
-      <li><strong>标准化与可扩展性</strong></li>
-      <li><strong>分布式处理与高可靠性</strong></li>
+    tip: "口诀「两性、两处理、一集成」：兼容性、数据处理、事件处理、系统集成、安全性。",
+    answerHtml: `<p><strong>RFID 中间件的特点：（两性、两处理、一集成）</strong></p>
+    <ol>
+      <li><strong>兼容性</strong>：兼容不同厂商读写器。</li>
+      <li><strong>数据处理</strong>：过滤、聚合 RFID 数据。</li>
+      <li><strong>事件处理</strong>：定义规则，响应特定事件。</li>
+      <li><strong>系统集成</strong>：对接上层 ERP、WMS 等系统。</li>
+      <li><strong>安全性</strong>：设备认证与数据加密。</li>
     </ol>`
   },
   {
     id: "S07", level: 6, type: "short", num: "简答 7", src: "习题 1-5 · P30",
     stem: "RFID 中间件的主要功能是什么？",
-    tip: "4 步流水线：管设备 → 采/滤/洗 → 聚合转换 → 路由集成。",
+    tip: "3 大功能：设备管理与适配、数据采集/过滤与清洗、事件处理。",
     answerHtml: `<ol>
       <li><strong>设备管理与适配</strong></li>
       <li><strong>数据采集、过滤与清洗</strong></li>
-      <li><strong>数据聚合与事件转换</strong></li>
-      <li><strong>数据路由与系统集成</strong></li>
+      <li><strong>事件处理</strong></li>
     </ol>`
   },
   {
