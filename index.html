@@ -1231,11 +1231,13 @@ const QUESTIONS = [
   {
     id: "S04", level: 2, type: "short", num: "简答 4", src: "专题第 5 题 · P41",
     stem: "简述曼彻斯特编码的特点。",
-    tip: "3 点：自带同步时钟（无需额外同步信号）、便于检测传输错误、是一种归零码。",
+    tip: "5 点：自带同步时钟（无需额外同步信号）、便于检测传输错误、是一种归零码、无直流分量、抗干扰能力较强。",
     answerHtml: `<ol>
       <li><strong>自带同步时钟，无需额外同步信号</strong></li>
       <li><strong>便于检测传输错误</strong></li>
-      <li>曼彻斯特编码是一种<strong>归零码</strong>。</li>
+      <li>曼彻斯特编码是一种<strong>归零码</strong></li>
+      <li><strong>无直流分量</strong></li>
+      <li><strong>抗干扰能力较强</strong>。</li>
     </ol>`
   },
   {
@@ -1423,11 +1425,12 @@ const QUESTIONS = [
   {
     id: "S08", level: 5, type: "short", num: "简答 8", src: "专题第 8 题 · P187",
     stem: "说明学生考勤系统的工作原理。",
-    tip: "三步：待机（MCU 休眠/标签关机）→ 启动（按键唤醒 MCU、激活 U2270B 发能）→ 考勤（获能回传、U2270B 转 MCU 显示）。",
+    tip: "4 步：带 13.56 MHz 校园卡（ISO14443/15693）→ 读写器读卡号（寻卡/防碰撞/选卡）→ 送控制器/上位机比对学籍名单 → 记录时间、显示姓名、生成缺勤统计。",
     answerHtml: `<ol>
-      <li><strong>待机</strong>：<strong>MCU</strong> 低功耗休眠，标签无能量关机。</li>
-      <li><strong>启动</strong>：按下按键唤醒 <strong>MCU</strong>，激活 <strong>U2270B</strong> 发射能量。</li>
-      <li><strong>考勤</strong>：学生卡靠近获取能量，回传数据；<strong>U2270B</strong> 转发给 <strong>MCU</strong> 处理后显示结果。</li>
+      <li>学生携带 <strong>13.56 MHz 校园卡</strong>（<strong>ISO14443/15693</strong>）。</li>
+      <li>经过/靠近读写器 → 读写器读卡号（<strong>寻卡、防碰撞、选卡</strong>）。</li>
+      <li>卡号送<strong>控制器/上位机</strong> → 与<strong>学籍名单比对</strong> → 判定是否本班学生。</li>
+      <li><strong>记录考勤时间、显示姓名</strong>，生成<strong>缺勤统计</strong>（可短信/家长通知）。</li>
     </ol>`
   },
   {
