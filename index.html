@@ -900,6 +900,184 @@ button { cursor: pointer; }
   z-index: 95;
 }
 
+/* Subject Switcher */
+.subject-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 10px 14px 4px;
+}
+.subj-btn {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 7px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-align: center;
+  transition: all 0.16s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.subj-btn:hover { color: #fff; border-color: rgba(34,211,238,0.45); }
+.subj-btn.active {
+  background: rgba(34,211,238,0.14);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 2px 10px rgba(34,211,238,0.15);
+}
+.overview-subject-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.overview-subject-bar .subj-btn {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+/* Objective Question (Judge / Choice) & Code Block */
+.tag-judge { background: rgba(52,211,153,0.16); color: var(--green); }
+.tag-choice { background: rgba(56,189,248,0.16); color: #38bdf8; }
+.tag-multi { background: rgba(251,191,36,0.16); color: var(--amber); }
+.tag-doubt { background: rgba(251,191,36,0.14); color: var(--amber); border: 1px solid rgba(251,191,36,0.35); }
+
+.q-code {
+  background: #090e18;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 14px;
+  margin: 8px 0 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #e2e8f0;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.judge-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 10px 0 6px;
+}
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0 6px;
+}
+.choice-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  transition: all 0.15s;
+}
+.choice-opt:hover:not(:disabled) {
+  border-color: rgba(34,211,238,0.55);
+  background: rgba(34,211,238,0.06);
+}
+.choice-opt:disabled { cursor: default; }
+.choice-opt.judge-opt {
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  padding: 11px 14px;
+}
+.choice-key {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-top: 1px;
+}
+.choice-opt.selected {
+  border-color: var(--accent);
+  background: rgba(34,211,238,0.12);
+}
+.choice-opt.selected .choice-key {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b101b;
+}
+.choice-opt.correct {
+  border-color: rgba(52,211,153,0.75);
+  background: rgba(52,211,153,0.14);
+  color: #ecfdf5;
+}
+.choice-opt.correct .choice-key {
+  background: var(--green);
+  border-color: var(--green);
+  color: #06281e;
+}
+.choice-opt.wrong {
+  border-color: rgba(251,113,133,0.75);
+  background: rgba(251,113,133,0.14);
+  color: #fff1f2;
+}
+.choice-opt.wrong .choice-key {
+  background: var(--rose);
+  border-color: var(--rose);
+  color: #fff;
+}
+.choice-opt.missed {
+  border-color: rgba(52,211,153,0.65);
+  border-style: dashed;
+  background: rgba(52,211,153,0.08);
+}
+.choice-opt.missed .choice-key {
+  border-color: var(--green);
+  color: var(--green);
+}
+
+.explain-box {
+  margin-top: 10px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  background: #0d1424;
+  border: 1px solid var(--border);
+}
+.explain-box.ok { border-color: rgba(52,211,153,0.45); background: rgba(52,211,153,0.07); }
+.explain-box.bad { border-color: rgba(251,113,133,0.45); background: rgba(251,113,133,0.07); }
+.explain-head {
+  font-weight: 800;
+  margin-bottom: 4px;
+  font-size: 13.5px;
+}
+.explain-box.ok .explain-head { color: var(--green); }
+.explain-box.bad .explain-head { color: var(--rose); }
+.doubt-note {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(251,191,36,0.1);
+  border: 1px solid rgba(251,191,36,0.32);
+  color: #fde68a;
+  font-size: 12.5px;
+}
+
 /* Responsive */
 @media (max-width: 900px) {
   .mobile-topbar { display: flex; }
@@ -939,7 +1117,7 @@ button { cursor: pointer; }
 
 <div class="mobile-topbar no-print">
   <button class="menu-toggle" id="mobileMenuBtn">☰ 关卡导航</button>
-  <div style="font-weight:700;font-size:14.5px;">射频道场 · RFID 63 题</div>
+  <div id="mobileTitle" style="font-weight:700;font-size:14.5px;">射频道场 · RFID 63 题</div>
   <div class="xp-text" id="mobileXp">0/315 XP</div>
 </div>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
@@ -948,13 +1126,15 @@ button { cursor: pointer; }
   <aside class="sidebar no-print" id="sidebar">
     <div class="brand">
       <div class="brand-row">
-        <div class="brand-icon">RF</div>
+        <div class="brand-icon" id="brandIcon">RF</div>
         <div>
-          <h1>射频道场</h1>
-          <p>RFID 期末 · 63 题闯关</p>
+          <h1 id="brandTitle">射频道场</h1>
+          <p id="brandSub">RFID 期末 · 63 题闯关</p>
         </div>
       </div>
     </div>
+
+    <div class="subject-switcher" id="subjectSwitcher"></div>
 
     <div class="account-card" id="accountCard">
       <div class="account-row">
@@ -997,8 +1177,8 @@ button { cursor: pointer; }
 
 <div class="modal-overlay" id="resetModal">
   <div class="modal-box">
-    <h3>确认重置进度？</h3>
-    <p>将清空所有已点亮的题目掌握状态、XP 经验值与错题本记录，无法撤销。</p>
+    <h3 id="resetModalTitle">确认重置当前科目进度？</h3>
+    <p id="resetModalDesc">将清空当前科目已点亮的题目掌握状态、XP 经验值与错题本记录（不影响其他科目），无法撤销。</p>
     <div class="modal-actions">
       <button class="btn btn-sm" id="cancelResetBtn">取消</button>
       <button class="btn btn-sm btn-rose" id="confirmResetBtn">确认清空</button>
@@ -1023,9 +1203,11 @@ button { cursor: pointer; }
 <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;">
 <div class="toast" id="toast"></div>
 
+<script src="subjects/java.js"></script>
+<script src="subjects/iot.js"></script>
 <script>
 // ==================== 1. 完整 63 题题库数据（对应 PDF 分类答案版，已移除填空 22/23） ====================
-const LEVELS = [
+const RFID_LEVELS = [
   {
     id: 1,
     short: "基础与系统架构",
@@ -1107,7 +1289,7 @@ const LEVELS = [
 ];
 
 // Question types: 'fill' (43), 'short' (14), 'draw' (6)
-const QUESTIONS = [
+const RFID_QUESTIONS = [
   // ===== LEVEL 1 (12题) =====
   {
     id: "F01", level: 1, type: "fill", num: "填空 1", src: "习题 1-1(2)",
@@ -1543,8 +1725,80 @@ const QUESTIONS = [
   }
 ];
 
-// ==================== 2. 高清矢量图（对应 6 道画图题） ====================
+const SUBJECT_RFID = {
+  id: "rfid",
+  shortName: "RFID",
+  icon: "RF",
+  iconBg: "linear-gradient(135deg, #06b6d4, #6366f1)",
+  brandTitle: "射频道场",
+  brandSub: "RFID 期末",
+  heroTag: "配套《RFID 原理与应用（第 2 版）》· 严格 1:1 题号对应",
+  heroTitle: "射频道场 · RFID 期末",
+  heroDesc: (summary, xp) => `把 ${summary} 拆成 6 个闯关主题。每关先玩互动实验室建立直觉，再切「遮罩背诵模式」逐题刷真题，点亮掌握攒满 ${xp} XP。`,
+  stat3: (qs) => ({ val: qs.filter(q => q.type === "draw").length, lbl: "高清矢量画图题解答" }),
+  ranks: ["还没出发", "射频新兵", "耦合学徒", "谐振技师", "协议专家", "芯片架构师", "RFID 道场宗师"],
+  examModes: [
+    { id: "mix", label: "🎲 随机 10 题（混合）", count: 10 },
+    { id: "fill", label: "⚡ 20 题填空速刷", count: 20, types: ["fill"] },
+    { id: "big", label: "🔥 6 题简答/画图专练", count: 6, types: ["short", "draw"] }
+  ],
+  strategies: [
+    { h: "🎯 保及格突击路线（约 45 分钟）", p: "优先拿下 <strong>第 2 关（画图 1–3）</strong> 和 <strong>第 5 关（AT89S51 / P89C58BP 框图与 6 步工作流）</strong>，画图与大题分值占比最高；再过一遍第 1 关 4 大频段表。" },
+    { h: "🔥 冲高分完整路线（约 90 分钟）", p: "按 1→6 关顺序通关，开启每关的<strong>「背诵模式（隐藏红字填空）」</strong>点击逐空默背，重点区分第 3 关串/并联谐振与 R<sub>mod</sub>/C<sub>mod</sub> 失谐规律。" },
+    { h: "🖨️ 考前 10 分钟速查", p: "直接打开左侧<strong>「考前速查表」</strong>，集中核对 13.56 MHz / 860–960 MHz / 5.8 GHz 频段与 ISO 标准、UID 128 位 vs EPC 96 位等易混数字。" }
+  ],
+  cheatHtml: `
+    <div class="formula-grid">
+      <div class="formula-card">
+        <h4>📡 频段与国际标准速记</h4>
+        <ul>
+          <li><strong>LF（125 / 133 kHz）</strong>：电感耦合，&lt;1m，穿透水/木材，动物识别</li>
+          <li><strong>HF（13.56 MHz）</strong>：Mifare S50 / MF RC500；标准 <strong>ISO14443 / ISO15693 / ISO18000-3</strong></li>
+          <li><strong>UHF（860–960 MHz）</strong>：电磁反向散射，群读，标准 <strong>ISO/IEC 18000-6</strong></li>
+          <li><strong>MW（2.45 / 5.8 GHz）</strong>：18000-6 / 18000-7（2.45G 对应 18000-4）；<strong>我国 ETC = 5.8 GHz</strong></li>
+        </ul>
+      </div>
+      <div class="formula-card">
+        <h4>⚡ 串/并联谐振与负载调制</h4>
+        <ul>
+          <li><strong>阅读器·串联谐振（电压谐振）</strong>：阻抗最小、电流最大、L/C 电压 = <strong>Q 倍</strong></li>
+          <li><strong>标签·并联谐振（电流谐振）</strong>：阻抗最大、端电压最大、L/C 电流 = <strong>Q 倍</strong></li>
+          <li><strong>电阻负载调制 R<sub>mod</sub></strong>：不改变谐振频率 → 初/次级均保持谐振</li>
+          <li><strong>电容负载调制 C<sub>mod</sub></strong>：次级失谐 → 反射电抗引起初级也失谐</li>
+        </ul>
+      </div>
+      <div class="formula-card">
+        <h4>🔢 易混数字与编码公式</h4>
+        <ul>
+          <li><strong>编码长度</strong>：日本 UID ucode = <strong>128 位</strong>；EPCglobal EPC = <strong>96 位</strong></li>
+          <li><strong>曼彻斯特约定（教材 P41）</strong>：高→低 = <strong>1</strong>，低→高 = <strong>0</strong></li>
+          <li><strong>波特率公式</strong>：波特率 = <strong>2 × 数据传输率</strong>（1200 kb/s → 2400 kBaud）</li>
+          <li><strong>射频法 EAS 报警条件</strong>：读写器频率 <em>f</em><sub>G</sub> = 标签谐振频率 <em>f</em><sub>R</sub></li>
+        </ul>
+      </div>
+      <div class="formula-card">
+        <h4>🏗️ 必背大题框架速记</h4>
+        <ul>
+          <li><strong>AT89S51 + MF RC500 流程（6 步）</strong>：初始化 → 寻卡(ATQA) → 防冲突(UID) → 选卡(SAK) → 认证(Crypto1) → 读写与休眠</li>
+          <li><strong>门禁系统</strong>：图 6-13（8 个框）+ 补引出<strong>电控门锁（及声光报警）</strong></li>
+          <li><strong>中间件两层</strong>：边缘层 + 业务集成层</li>
+          <li><strong>ETC 三大件</strong>：车辆自动识别 + 自动车型分类 + 图像识别</li>
+        </ul>
+      </div>
+    </div>`,
+  levels: RFID_LEVELS,
+  questions: RFID_QUESTIONS
+};
+
+const SUBJECTS = { rfid: SUBJECT_RFID };
+if (window.SUBJECT_JAVA) SUBJECTS.java = window.SUBJECT_JAVA;
+if (window.SUBJECT_IOT) SUBJECTS.iot = window.SUBJECT_IOT;
+const SUBJECT_ORDER = ["rfid", "java", "iot"].filter(id => !!SUBJECTS[id]);
+
+// ==================== 2. 高清矢量图（对应各科画图题） ====================
 function getDiagramSVG(id) {
+  const subj = typeof getSubject === "function" ? getSubject() : null;
+  if (subj && subj.diagrams && subj.diagrams[id]) return subj.diagrams[id];
   if (id === "svg_comm_model") {
     return `<svg viewBox="0 0 820 220" xmlns="http://www.w3.org/2000/svg">
       <defs>
@@ -1862,19 +2116,23 @@ const WRONG_STORAGE_KEY = "rfid_quest_v1_wrong";
 const TOKEN_KEY = "rfid_quest_v1_token";
 const LOCAL_USERS_KEY = "rfid_quest_v1_local_users";
 const LOCAL_CUR_USER_KEY = "rfid_quest_v1_local_cur";
+const SUBJECT_STORAGE_KEY = "rfid_quest_v1_subject";
 
 let syncTimer = null;
 
 let state = {
-  view: "overview", // 'overview' | 'level-1'..'level-6' | 'exam' | 'wrong' | 'cheat'
+  subjectId: "rfid",
+  view: "overview", // 'overview' | 'level-1'..'level-N' | 'exam' | 'wrong' | 'cheat'
   mastered: {},
   wrongBook: {}, // { [qid]: { streak: 0..2, wrongCount: number } }
   hideBlanks: false,
   typeFilter: "all",
-  exam: { mode: "mix", items: [], revealed: {}, grades: {}, snapshots: {}, originTags: {} },
+  quizDrafts: {}, // { [qid]: number[] } for multi-choice in level view
+  quizResults: {}, // { [qid]: { picked: any, ok: boolean } } in level view
+  exam: { mode: "mix", items: [], revealed: {}, grades: {}, drafts: {}, picks: {}, snapshots: {}, originTags: {} },
   wrongTab: "quiz", // 'quiz' | 'list'
   wrongDrawLimit: 5, // 0 = all, 5, 10
-  wrongExam: { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} },
+  wrongExam: { items: [], revealed: {}, grades: {}, drafts: {}, picks: {}, snapshots: {}, graduated: {} },
   cheatFilter: "all",
   // Account & sync state
   authTab: "account",
@@ -1901,6 +2159,64 @@ let state = {
   lab6Step: 0
 };
 
+function getSubject() {
+  return SUBJECTS[state.subjectId] || SUBJECT_RFID;
+}
+function getLevels() {
+  return getSubject().levels;
+}
+function getQuestions() {
+  return getSubject().questions;
+}
+function escapeHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+function isObjectiveQuestion(q) {
+  return q && (q.type === "judge" || q.type === "choice");
+}
+function choiceLetter(idx) {
+  return String.fromCharCode(65 + idx);
+}
+function formatChoiceLetters(arr) {
+  return [...arr].sort((a, b) => a - b).map(choiceLetter).join("、");
+}
+function formatCorrectAnswerText(q) {
+  if (q.type === "judge") return q.answer ? "✓ 正确" : "✗ 错误";
+  if (q.type === "choice") return formatChoiceLetters(q.answer);
+  return "";
+}
+function arraysEqualSorted(a, b) {
+  if (!Array.isArray(a) || !Array.isArray(b) || a.length !== b.length) return false;
+  const sa = [...a].sort((x, y) => x - y);
+  const sb = [...b].sort((x, y) => x - y);
+  return sa.every((v, i) => v === sb[i]);
+}
+function emptyExamState(mode) {
+  return { mode: mode || "mix", items: [], revealed: {}, grades: {}, drafts: {}, picks: {}, snapshots: {}, originTags: {} };
+}
+function emptyWrongExamState() {
+  return { items: [], revealed: {}, grades: {}, drafts: {}, picks: {}, snapshots: {}, graduated: {} };
+}
+function switchSubject(nextId) {
+  if (!SUBJECTS[nextId] || state.subjectId === nextId) return;
+  state.subjectId = nextId;
+  try { localStorage.setItem(SUBJECT_STORAGE_KEY, nextId); } catch (e) {}
+  state.view = "overview";
+  state.typeFilter = "all";
+  state.cheatFilter = "all";
+  state.quizDrafts = {};
+  state.quizResults = {};
+  state.exam = emptyExamState("mix");
+  state.wrongExam = emptyWrongExamState();
+  closeMobileSidebar();
+  renderApp();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  showToast(`已切换至「${getSubject().brandTitle}」`);
+}
+
 function getLocalUsersMap() {
   try { return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || "{}") || {}; }
   catch (e) { return {}; }
@@ -1911,6 +2227,8 @@ function saveLocalUsersMap(map) {
 
 function loadProgress() {
   try {
+    const savedSubj = localStorage.getItem(SUBJECT_STORAGE_KEY);
+    if (savedSubj && SUBJECTS[savedSubj]) state.subjectId = savedSubj;
     state.authToken = localStorage.getItem(TOKEN_KEY) || "";
     if (!IS_VPS_SERVER) {
       const curLocal = localStorage.getItem(LOCAL_CUR_USER_KEY);
@@ -2035,9 +2353,9 @@ async function initServerSession() {
       state.authUser = { username: data.username, mode: "vps" };
       state.mastered = data.mastered || {};
       state.wrongBook = data.wrongBook || {};
-      state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+      state.wrongExam = emptyWrongExamState();
       if (!Object.keys(state.exam.grades || {}).length) {
-        state.exam = { mode: state.exam.mode || "mix", items: [], revealed: {}, grades: {}, snapshots: {}, originTags: {} };
+        state.exam = emptyExamState(state.exam.mode || "mix");
       }
       const now = new Date();
       state.syncTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
@@ -2060,11 +2378,20 @@ function renderAuthModal() {
 
   if (state.authTab === "account") {
     if (state.authUser) {
+      const subj = getSubject();
+      const qs = getQuestions();
+      const allSubjSummary = SUBJECT_ORDER.map(id => {
+        const s = SUBJECTS[id];
+        const m = s.questions.filter(q => state.mastered[q.id]).length;
+        const w = Object.keys(state.wrongBook).filter(qid => s.questions.some(q => q.id === qid)).length;
+        return `${s.shortName} ${m}/${s.questions.length}（错${w}）`;
+      }).join(" · ");
       body.innerHTML = `
         <div class="q-card" style="margin-bottom:12px;">
           <div style="font-size:12px;color:var(--muted);">当前已登录账号（${state.authUser.mode === "vps" ? "Cloudflare D1 云端数据库" : "本地预览多账号"}）</div>
           <div style="font-size:16px;font-weight:700;color:var(--accent);margin:4px 0;">${state.authUser.username}</div>
-          <div style="font-size:12.5px;color:var(--muted);">已掌握 ${getMasteredCount()}/${QUESTIONS.length} 题 · 错题本 ${getWrongIds().length} 题</div>
+          <div style="font-size:12.5px;color:var(--muted);">当前科目（${subj.shortName}）：已掌握 ${getMasteredCount()}/${qs.length} 题 · 错题本 ${getWrongIds().length} 题</div>
+          <div style="font-size:11.5px;color:var(--dim);margin-top:4px;">全科进度：${allSubjSummary}</div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           ${state.authUser.mode === "vps" ? `<button class="btn btn-primary" id="manualSyncBtn" style="flex:1;">☁️ 立即同步到云端</button>` : ""}
@@ -2114,7 +2441,8 @@ function renderAuthModal() {
 }
 
 function getWrongIds() {
-  return Object.keys(state.wrongBook).filter(id => QUESTIONS.some(q => q.id === id));
+  const qs = getQuestions();
+  return Object.keys(state.wrongBook).filter(id => qs.some(q => q.id === id));
 }
 function renderStreakDots(streak) {
   const s = Math.max(0, Math.min(3, streak || 0));
@@ -2122,18 +2450,21 @@ function renderStreakDots(streak) {
 }
 
 function getMasteredCount(levelId) {
-  const list = levelId ? QUESTIONS.filter(q => q.level === levelId) : QUESTIONS;
+  const qs = getQuestions();
+  const list = levelId ? qs.filter(q => q.level === levelId) : qs;
   return list.filter(q => state.mastered[q.id]).length;
 }
 function getRankTitle(xp) {
-  const maxXp = QUESTIONS.length * 5;
-  if (xp === 0) return "还没出发";
-  if (xp < Math.round(maxXp * 0.2)) return "射频新兵";
-  if (xp < Math.round(maxXp * 0.4)) return "耦合学徒";
-  if (xp < Math.round(maxXp * 0.62)) return "谐振技师";
-  if (xp < Math.round(maxXp * 0.8)) return "协议专家";
-  if (xp < maxXp) return "芯片架构师";
-  return "RFID 道场宗师";
+  const qs = getQuestions();
+  const ranks = getSubject().ranks || ["还没出发", "新兵", "学徒", "技师", "专家", "架构师", "道场宗师"];
+  const maxXp = qs.length * 5;
+  if (xp === 0) return ranks[0];
+  if (xp < Math.round(maxXp * 0.2)) return ranks[1];
+  if (xp < Math.round(maxXp * 0.4)) return ranks[2];
+  if (xp < Math.round(maxXp * 0.62)) return ranks[3];
+  if (xp < Math.round(maxXp * 0.8)) return ranks[4];
+  if (xp < maxXp) return ranks[5];
+  return ranks[6];
 }
 
 function showToast(msg) {
@@ -2185,30 +2516,58 @@ function launchConfetti() {
 
 // ==================== 4. 侧边栏渲染 ====================
 function renderSidebar() {
+  const subj = getSubject();
+  const levels = getLevels();
+  const qs = getQuestions();
   const totalMastered = getMasteredCount();
   const xp = totalMastered * 5;
-  const maxXp = QUESTIONS.length * 5;
-  const pct = Math.round((totalMastered / QUESTIONS.length) * 100);
+  const maxXp = qs.length * 5;
+  const pct = qs.length ? Math.round((totalMastered / qs.length) * 100) : 0;
+
+  document.title = `${subj.brandTitle} · ${subj.brandSub} ${qs.length} 题闯关`;
+  const bIcon = document.getElementById("brandIcon");
+  if (bIcon) { bIcon.textContent = subj.icon; bIcon.style.background = subj.iconBg; }
+  const bTitle = document.getElementById("brandTitle");
+  if (bTitle) bTitle.textContent = subj.brandTitle;
+  const bSub = document.getElementById("brandSub");
+  if (bSub) bSub.textContent = `${subj.brandSub} · ${qs.length} 题闯关`;
+  const mTitle = document.getElementById("mobileTitle");
+  if (mTitle) mTitle.textContent = `${subj.brandTitle} · ${qs.length} 题`;
+
+  const sw = document.getElementById("subjectSwitcher");
+  if (sw) {
+    sw.innerHTML = SUBJECT_ORDER.map(id => {
+      const s = SUBJECTS[id];
+      return `<button class="subj-btn ${id === state.subjectId ? 'active' : ''}" data-subject="${id}" title="${s.brandTitle}">${s.shortName}</button>`;
+    }).join("");
+  }
 
   document.getElementById("rankBadge").textContent = getRankTitle(xp);
   document.getElementById("xpDisplay").textContent = `${xp} / ${maxXp} XP`;
   document.getElementById("mobileXp").textContent = `${xp}/${maxXp} XP`;
   document.getElementById("xpFill").style.width = `${pct}%`;
-  document.getElementById("masteredCount").textContent = `已掌握 ${totalMastered} / ${QUESTIONS.length} 题`;
+  document.getElementById("masteredCount").textContent = `已掌握 ${totalMastered} / ${qs.length} 题`;
   document.getElementById("pctDisplay").textContent = `${pct}%`;
+
+  const quickExamBtn = document.getElementById("quickExamBtn");
+  if (quickExamBtn && subj.examModes && subj.examModes[0]) {
+    quickExamBtn.textContent = `📝 模拟考（随机 ${subj.examModes[0].count} 题）`;
+  }
+  const resetModalTitle = document.getElementById("resetModalTitle");
+  if (resetModalTitle) resetModalTitle.textContent = `确认重置「${subj.shortName}」进度？`;
 
   const navMain = document.getElementById("navMain");
   let html = `<li>
     <button class="nav-btn ${state.view === 'overview' ? 'active' : ''}" data-nav="overview">
       <span class="nav-btn-left"><span class="nav-num">总</span><span class="nav-title">总览与复习攻略</span></span>
-      <span class="nav-count">${totalMastered}/${QUESTIONS.length}</span>
+      <span class="nav-count">${totalMastered}/${qs.length}</span>
     </button>
   </li>`;
 
-  for (const lv of LEVELS) {
-    const lvTotal = QUESTIONS.filter(q => q.level === lv.id).length;
+  for (const lv of levels) {
+    const lvTotal = qs.filter(q => q.level === lv.id).length;
     const lvDone = getMasteredCount(lv.id);
-    const isAll = lvDone === lvTotal;
+    const isAll = lvDone === lvTotal && lvTotal > 0;
     html += `<li>
       <button class="nav-btn ${state.view === 'level-' + lv.id ? 'active' : ''}" data-nav="level-${lv.id}">
         <span class="nav-btn-left"><span class="nav-num">${lv.id}</span><span class="nav-title">${lv.short}</span></span>
@@ -2237,76 +2596,93 @@ function renderSidebar() {
     <li>
       <button class="nav-btn ${state.view === 'cheat' ? 'active' : ''}" data-nav="cheat">
         <span class="nav-btn-left"><span class="nav-num">速</span><span class="nav-title">考前速查表</span></span>
-        <span class="nav-count">${QUESTIONS.length}题</span>
+        <span class="nav-count">${qs.length}题</span>
       </button>
     </li>
   `;
 }
 
 // ==================== 5. 视图渲染：总览 ====================
-function renderOverview() {
-  const fillCount = QUESTIONS.filter(q => q.type === "fill").length;
-  const shortCount = QUESTIONS.filter(q => q.type === "short").length;
-  const drawCount = QUESTIONS.filter(q => q.type === "draw").length;
+const TYPE_META = {
+  fill: { label: "填空", short: "填", cls: "tag-fill" },
+  short: { label: "简答", short: "简", cls: "tag-short" },
+  draw: { label: "画图", short: "画", cls: "tag-draw" },
+  judge: { label: "判断", short: "判", cls: "tag-judge" },
+  choice: { label: "选择", short: "选", cls: "tag-choice" }
+};
+const TYPE_ORDER = ["judge", "choice", "fill", "short", "draw"];
 
-  let cardsHtml = LEVELS.map(lv => {
-    const qs = QUESTIONS.filter(q => q.level === lv.id);
+function buildTypeSummary(qs, compact) {
+  const parts = [];
+  for (const t of TYPE_ORDER) {
+    const c = qs.filter(q => q.type === t).length;
+    if (c > 0) parts.push(compact ? `${c}${TYPE_META[t].short}` : `${c} 道${TYPE_META[t].label}`);
+  }
+  return parts.join(compact ? "/" : " + ");
+}
+
+function renderOverview() {
+  const subj = getSubject();
+  const levels = getLevels();
+  const qs = getQuestions();
+  const maxXp = qs.length * 5;
+  const firstExamCount = (subj.examModes && subj.examModes[0] && subj.examModes[0].count) || 10;
+  const stat3 = subj.stat3 ? subj.stat3(qs) : { val: qs.filter(q => q.type === "draw").length, lbl: "高清矢量图解答" };
+  const hasLabs = levels.some(lv => !!lv.labId);
+
+  let cardsHtml = levels.map(lv => {
+    const lvQs = qs.filter(q => q.level === lv.id);
     const done = getMasteredCount(lv.id);
-    const fC = qs.filter(q => q.type === "fill").length;
-    const sC = qs.filter(q => q.type === "short").length;
-    const dC = qs.filter(q => q.type === "draw").length;
+    const tagsHtml = TYPE_ORDER.map(t => {
+      const c = lvQs.filter(q => q.type === t).length;
+      return c ? `<span class="tag ${TYPE_META[t].cls}">${TYPE_META[t].label} ${c}</span>` : "";
+    }).join("");
     return `<div class="level-card" data-nav="level-${lv.id}">
       <div class="level-card-head">
         <span class="level-badge">第 ${lv.id} 关</span>
-        <span class="level-meta">${done}/${qs.length} 已掌握 · 约 ${lv.estMin} 分钟</span>
+        <span class="level-meta">${done}/${lvQs.length} 已掌握 · 约 ${lv.estMin} 分钟</span>
       </div>
       <h3>${lv.short}</h3>
       <p>${lv.subtitle}</p>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
-        <span class="tag tag-fill">填空 ${fC}</span>
-        ${sC ? `<span class="tag tag-short">简答 ${sC}</span>` : ""}
-        ${dC ? `<span class="tag tag-draw">画图 ${dC}</span>` : ""}
-      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">${tagsHtml}</div>
     </div>`;
   }).join("");
 
+  const subjectBar = `<div class="overview-subject-bar">
+    ${SUBJECT_ORDER.map(id => {
+      const s = SUBJECTS[id];
+      const m = s.questions.filter(q => state.mastered[q.id]).length;
+      return `<button class="subj-btn ${id === state.subjectId ? 'active' : ''}" data-subject="${id}">${s.shortName}（${m}/${s.questions.length}）</button>`;
+    }).join("")}
+  </div>`;
+
   return `
+    ${subjectBar}
     <div class="hero">
-      <span class="hero-tag">配套《RFID 原理与应用（第 2 版）》· 严格 1:1 题号对应</span>
-      <h2>射频道场 · RFID 期末 ${QUESTIONS.length} 题闯关</h2>
-      <p>把 ${fillCount} 道填空 + ${shortCount} 道简答 + ${drawCount} 道画图拆成 6 个闯关主题。每关先玩互动实验室建立直觉，再切「遮罩背诵模式」逐题刷真题，点亮掌握攒满 ${QUESTIONS.length * 5} XP。</p>
+      <span class="hero-tag">${subj.heroTag}</span>
+      <h2>${subj.heroTitle} ${qs.length} 题闯关</h2>
+      <p>${subj.heroDesc(buildTypeSummary(qs, false), maxXp)}</p>
       <div class="hero-actions">
         <button class="btn btn-primary" data-nav="level-1">▶ 从第 1 关开始闯关</button>
-        <button class="btn" data-nav="exam">📝 抽 10 题模拟考</button>
+        <button class="btn" data-nav="exam">📝 抽 ${firstExamCount} 题模拟考</button>
         <button class="btn ${getWrongIds().length ? 'btn-rose' : ''}" data-nav="wrong">📕 错题本 (${getWrongIds().length})</button>
         <button class="btn" data-nav="cheat">📄 打开考前速查表</button>
       </div>
     </div>
 
     <div class="stats-grid">
-      <div class="stat-card"><div class="stat-val">${QUESTIONS.length}</div><div class="stat-lbl">真题总数（${fillCount}填/${shortCount}简/${drawCount}画）</div></div>
-      <div class="stat-card"><div class="stat-val">6</div><div class="stat-lbl">专题闯关 + 互动实验室</div></div>
-      <div class="stat-card"><div class="stat-val">6</div><div class="stat-lbl">高清矢量画图题解答</div></div>
-      <div class="stat-card"><div class="stat-val">${QUESTIONS.length * 5} XP</div><div class="stat-lbl">每掌握 1 题 +5 XP</div></div>
+      <div class="stat-card"><div class="stat-val">${qs.length}</div><div class="stat-lbl">真题总数（${buildTypeSummary(qs, true)}）</div></div>
+      <div class="stat-card"><div class="stat-val">${levels.length}</div><div class="stat-lbl">${hasLabs ? '专题闯关 + 互动实验室' : '章节闯关主题'}</div></div>
+      <div class="stat-card"><div class="stat-val">${stat3.val}</div><div class="stat-lbl">${stat3.lbl}</div></div>
+      <div class="stat-card"><div class="stat-val">${maxXp} XP</div><div class="stat-lbl">每掌握 1 题 +5 XP</div></div>
     </div>
 
-    <h3 class="section-title">🗺️ 6 关学习路线</h3>
+    <h3 class="section-title">🗺️ ${levels.length} 关学习路线</h3>
     <div class="level-grid">${cardsHtml}</div>
 
     <h3 class="section-title">⚡ 如果只剩一个晚上：分层复习攻略</h3>
     <div class="strategy-grid">
-      <div class="strategy-card">
-        <h4>🎯 保及格突击路线（约 45 分钟）</h4>
-        <p>优先拿下 <strong>第 2 关（画图 1–3）</strong> 和 <strong>第 5 关（AT89S51 / P89C58BP 框图与 6 步工作流）</strong>，画图与大题分值占比最高；再过一遍第 1 关 4 大频段表。</p>
-      </div>
-      <div class="strategy-card">
-        <h4>🔥 冲高分完整路线（约 90 分钟）</h4>
-        <p>按 1→6 关顺序通关，开启每关的<strong>「背诵模式（隐藏红字填空）」</strong>点击逐空默背，重点区分第 3 关串/并联谐振与 R<sub>mod</sub>/C<sub>mod</sub> 失谐规律。</p>
-      </div>
-      <div class="strategy-card">
-        <h4>🖨️ 考前 10 分钟速查</h4>
-        <p>直接打开左侧<strong>「考前速查表」</strong>，集中核对 13.56 MHz / 860–960 MHz / 5.8 GHz 频段与 ISO 标准、UID 128 位 vs EPC 96 位等易混数字。</p>
-      </div>
+      ${(subj.strategies || []).map(st => `<div class="strategy-card"><h4>${st.h}</h4><p>${st.p}</p></div>`).join("")}
     </div>
   `;
 }
@@ -2590,15 +2966,110 @@ function renderFillText(q, forceShow) {
   }).join("");
 }
 
+function getTypeBadgeHtml(q, prefix) {
+  const meta = TYPE_META[q.type] || { cls: "tag-fill" };
+  return `<span class="tag ${meta.cls}">${prefix ? prefix + " · " : ""}${q.num}</span>` +
+    (q.multi ? `<span class="tag tag-multi">多选</span>` : "");
+}
+
+function renderObjectiveBody(q, ctx) {
+  let result = null;
+  let draft = [];
+  if (ctx === "level") {
+    result = state.quizResults[q.id] || null;
+    draft = state.quizDrafts[q.id] || [];
+  } else if (ctx === "exam") {
+    if (q.id in state.exam.grades) {
+      result = { picked: state.exam.picks[q.id], ok: state.exam.grades[q.id] };
+    }
+    draft = state.exam.drafts[q.id] || [];
+  } else if (ctx === "wrong") {
+    if (q.id in state.wrongExam.grades) {
+      result = { picked: state.wrongExam.picks[q.id], ok: state.wrongExam.grades[q.id] };
+    }
+    draft = state.wrongExam.drafts[q.id] || [];
+  }
+
+  const codeHtml = q.code ? `<pre class="q-code"><code>${escapeHtml(q.code)}</code></pre>` : "";
+  let optsHtml = "";
+
+  if (q.type === "judge") {
+    const items = [
+      { val: true, key: "✓", label: "正确" },
+      { val: false, key: "✗", label: "错误" }
+    ];
+    optsHtml = `<div class="judge-row">
+      ${items.map(it => {
+        let cls = "choice-opt judge-opt";
+        if (result) {
+          const isPicked = result.picked === it.val;
+          const isAns = q.answer === it.val;
+          if (isPicked && isAns) cls += " correct";
+          else if (isPicked && !isAns) cls += " wrong";
+          else if (!isPicked && isAns) cls += " missed";
+        }
+        return `<button class="${cls}" data-obj-pick="${ctx}:${q.id}:${it.val ? '1' : '0'}" ${result ? "disabled" : ""}>
+          <span class="choice-key">${it.key}</span><span>${it.label}</span>
+        </button>`;
+      }).join("")}
+    </div>`;
+  } else if (q.type === "choice") {
+    const pickedArr = result && Array.isArray(result.picked) ? result.picked : [];
+    const ansSet = new Set(q.answer || []);
+    optsHtml = `<div class="choice-list">
+      ${q.options.map((opt, idx) => {
+        let cls = "choice-opt";
+        if (result) {
+          const isPicked = pickedArr.includes(idx);
+          const isAns = ansSet.has(idx);
+          if (isPicked && isAns) cls += " correct";
+          else if (isPicked && !isAns) cls += " wrong";
+          else if (!isPicked && isAns) cls += " missed";
+        } else if (draft.includes(idx)) {
+          cls += " selected";
+        }
+        return `<button class="${cls}" data-obj-pick="${ctx}:${q.id}:${idx}" ${result ? "disabled" : ""}>
+          <span class="choice-key">${choiceLetter(idx)}</span><span>${escapeHtml(opt)}</span>
+        </button>`;
+      }).join("")}
+    </div>`;
+    if (q.multi && !result) {
+      optsHtml += `<div class="q-actions">
+        <span style="font-size:12px;color:var(--muted);">多选题：可勾选多个选项后提交</span>
+        <button class="btn btn-sm btn-primary" data-obj-submit="${ctx}:${q.id}" ${draft.length ? "" : "disabled"}>✓ 提交答案（已选 ${draft.length} 项）</button>
+      </div>`;
+    }
+  }
+
+  let feedbackHtml = "";
+  if (result) {
+    const ansText = formatCorrectAnswerText(q);
+    feedbackHtml = `<div class="explain-box ${result.ok ? "ok" : "bad"}">
+      <div class="explain-head">${result.ok ? "✓ 回答正确" : `✗ 回答错误 · 正确答案：${ansText}`}</div>
+      <div>${q.explain || ""}</div>
+      ${q.doubt ? `<div class="doubt-note">⚠ 待核对：${q.doubt}</div>` : ""}
+    </div>`;
+    if (ctx === "level") {
+      feedbackHtml += `<div class="q-actions">
+        <button class="btn btn-sm" data-obj-retry="${q.id}">↻ 重做本题</button>
+      </div>`;
+    }
+  }
+
+  return `<div class="q-stem">${escapeHtml(q.stem)}</div>${codeHtml}${optsHtml}${feedbackHtml}`;
+}
+
 function renderQuestionCard(q) {
   const isM = !!state.mastered[q.id];
-  const typeTag = q.type === "fill"
-    ? `<span class="tag tag-fill">${q.num}</span>`
-    : (q.type === "short" ? `<span class="tag tag-short">${q.num}</span>` : `<span class="tag tag-draw">${q.num}</span>`);
+  const typeTag = getTypeBadgeHtml(q);
+  const doubtTag = q.doubt ? `<span class="tag tag-doubt" title="${escapeHtml(q.doubt)}">⚠ 待核对</span>` : "";
 
   let bodyHtml = "";
-  if (q.type === "fill") {
-    bodyHtml = `<div class="q-stem">${renderFillText(q, false)}</div>`;
+  if (isObjectiveQuestion(q)) {
+    bodyHtml = renderObjectiveBody(q, "level");
+  } else if (q.type === "fill") {
+    bodyHtml = `<div class="q-stem">${renderFillText(q, false)}</div>` +
+      (q.doubt ? `<div class="doubt-note" style="margin-bottom:8px;">⚠ 待核对：${q.doubt}</div>` : "");
   } else {
     const svgHtml = q.diagramId ? `<div class="svg-wrap">${getDiagramSVG(q.diagramId)}</div>` : "";
     bodyHtml = `
@@ -2606,6 +3077,7 @@ function renderQuestionCard(q) {
       <div class="q-ans-box collapsed" id="ans-${q.id}">
         ${svgHtml}
         ${q.answerHtml}
+        ${q.doubt ? `<div class="doubt-note">⚠ 待核对：${q.doubt}</div>` : ""}
       </div>
     `;
   }
@@ -2615,6 +3087,7 @@ function renderQuestionCard(q) {
       <div class="q-badges">
         ${typeTag}
         <span class="tag tag-src">${q.src}</span>
+        ${doubtTag}
         ${state.wrongBook[q.id] ? `<span class="tag tag-wrong">错题本 · 连对 ${state.wrongBook[q.id].streak || 0}/3</span>` : ""}
       </div>
       <button class="btn btn-sm btn-green ${isM ? 'mastered' : ''}" data-master="${q.id}">
@@ -2622,8 +3095,8 @@ function renderQuestionCard(q) {
       </button>
     </div>
     ${bodyHtml}
-    <div class="q-tip">💡 一句话记忆：${q.tip}</div>
-    ${q.type !== "fill" ? `
+    ${q.tip ? `<div class="q-tip">💡 一句话记忆：${q.tip}</div>` : ""}
+    ${(q.type === "short" || q.type === "draw") ? `
       <div class="q-actions">
         <button class="btn btn-sm" data-toggle-ans="${q.id}">👁 查看标准答案${q.type === 'draw' ? '与矢量图' : ''}</button>
       </div>
@@ -2632,10 +3105,19 @@ function renderQuestionCard(q) {
 }
 
 function renderLevelView(levelId) {
-  const lv = LEVELS.find(l => l.id === levelId);
-  const allQs = QUESTIONS.filter(q => q.level === levelId);
+  const levels = getLevels();
+  const qs = getQuestions();
+  const lv = levels.find(l => l.id === levelId) || levels[0];
+  const allQs = qs.filter(q => q.level === lv.id);
   const filtered = state.typeFilter === "all" ? allQs : allQs.filter(q => q.type === state.typeFilter);
-  const done = getMasteredCount(levelId);
+  const done = getMasteredCount(lv.id);
+  const hasFill = allQs.some(q => q.type === "fill");
+
+  const filterBtns = TYPE_ORDER.map(t => {
+    const c = allQs.filter(q => q.type === t).length;
+    if (!c) return "";
+    return `<button class="pill-btn ${state.typeFilter === t ? 'active' : ''}" data-qfilter="${t}">${TYPE_META[t].label} (${c})</button>`;
+  }).join("");
 
   return `
     <div class="level-header">
@@ -2644,8 +3126,8 @@ function renderLevelView(levelId) {
         <p>${lv.subtitle} · 本关进度 ${done}/${allQs.length}</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        ${levelId > 1 ? `<button class="btn btn-sm" data-nav="level-${levelId - 1}">← 上一关</button>` : ""}
-        ${levelId < 6 ? `<button class="btn btn-sm btn-primary" data-nav="level-${levelId + 1}">下一关 →</button>` : `<button class="btn btn-sm btn-primary" data-nav="exam">去模拟考 →</button>`}
+        ${lv.id > 1 ? `<button class="btn btn-sm" data-nav="level-${lv.id - 1}">← 上一关</button>` : ""}
+        ${lv.id < levels.length ? `<button class="btn btn-sm btn-primary" data-nav="level-${lv.id + 1}">下一关 →</button>` : `<button class="btn btn-sm btn-primary" data-nav="exam">去模拟考 →</button>`}
       </div>
     </div>
 
@@ -2654,18 +3136,16 @@ function renderLevelView(levelId) {
       <ul>${lv.mantras.map(m => `<li>${m}</li>`).join("")}</ul>
     </div>
 
-    ${renderLabHTML(lv.labId)}
+    ${lv.labId ? renderLabHTML(lv.labId) : ""}
 
     <div class="q-toolbar">
       <div class="filter-group">
         <button class="pill-btn ${state.typeFilter === 'all' ? 'active' : ''}" data-qfilter="all">全部 (${allQs.length})</button>
-        <button class="pill-btn ${state.typeFilter === 'fill' ? 'active' : ''}" data-qfilter="fill">填空 (${allQs.filter(q => q.type === 'fill').length})</button>
-        <button class="pill-btn ${state.typeFilter === 'short' ? 'active' : ''}" data-qfilter="short">简答 (${allQs.filter(q => q.type === 'short').length})</button>
-        <button class="pill-btn ${state.typeFilter === 'draw' ? 'active' : ''}" data-qfilter="draw">画图 (${allQs.filter(q => q.type === 'draw').length})</button>
+        ${filterBtns}
       </div>
-      <button class="btn btn-sm ${state.hideBlanks ? 'btn-amber' : ''}" id="toggleBlanksBtn">
+      ${hasFill ? `<button class="btn btn-sm ${state.hideBlanks ? 'btn-amber' : ''}" id="toggleBlanksBtn">
         ${state.hideBlanks ? '🙈 背诵模式中（点击填空显示）' : '👁 核对模式（点击切换遮罩背诵）'}
-      </button>
+      </button>` : ""}
     </div>
 
     <div class="q-list">
@@ -2685,17 +3165,13 @@ function getExamQuestionWeight(q, prevIds) {
   const wrongRec = state.wrongBook[q.id];
   let weight;
   if (wrongRec) {
-    // 错题本内题目保持较高复习概率，按连对进度微调
     const streak = Math.max(0, Math.min(2, wrongRec.streak || 0));
     weight = streak === 0 ? 3.2 : (streak === 1 ? 2.6 : 2.0);
   } else if (state.mastered[q.id]) {
-    // 已答对且不在错题本内：适当降低下次出题概率，保留少量巩固机会
     weight = 0.75;
   } else {
-    // 未作答过的题目：提高出题概率，优先覆盖新题
     weight = 3.0;
   }
-  // 防连抽微调：上一轮刚出现过且不在错题本内的题适当降低连续重复概率
   if (!wrongRec && prevIds && prevIds.has(q.id)) {
     weight *= 0.65;
   }
@@ -2724,7 +3200,6 @@ function weightedSampleWithoutReplacement(pool, count, weightFn) {
     picked.push(candidates[chosenIdx].item);
     candidates.splice(chosenIdx, 1);
   }
-  // 打乱选中题目的最终顺序，避免高权重题集中在试卷前部
   for (let i = picked.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [picked[i], picked[j]] = [picked[j], picked[i]];
@@ -2733,50 +3208,54 @@ function weightedSampleWithoutReplacement(pool, count, weightFn) {
 }
 
 function startNewExam(mode) {
-  const useMode = mode || "mix";
-  let pool = [...QUESTIONS];
-  if (useMode === "fill") pool = QUESTIONS.filter(q => q.type === "fill");
-  else if (useMode === "big") pool = QUESTIONS.filter(q => q.type !== "fill");
+  const subj = getSubject();
+  const qs = getQuestions();
+  const modes = subj.examModes || [{ id: "mix", label: "🎲 随机 10 题", count: 10 }];
+  const modeObj = modes.find(m => m.id === mode) || modes[0];
+  let pool = modeObj.types && modeObj.types.length
+    ? qs.filter(q => modeObj.types.includes(q.type))
+    : [...qs];
   const prevIds = new Set((state.exam && state.exam.items ? state.exam.items : []).map(q => q.id));
-  const count = useMode === "fill"
-    ? Math.min(20, pool.length)
-    : (useMode === "big" ? Math.min(6, pool.length) : Math.min(10, pool.length));
+  const count = Math.min(modeObj.count || 10, pool.length);
   const items = weightedSampleWithoutReplacement(pool, count, q => getExamQuestionWeight(q, prevIds));
   const originTags = {};
   for (const q of items) originTags[q.id] = getExamQuestionCategory(q);
-  state.exam = { mode: useMode, items, revealed: {}, grades: {}, snapshots: {}, originTags };
+  state.exam = { mode: modeObj.id, items, revealed: {}, grades: {}, drafts: {}, picks: {}, snapshots: {}, originTags };
 }
 
 function renderExamView() {
-  if (!state.exam.items.length) startNewExam(state.exam.mode || "mix");
+  const subj = getSubject();
+  const modes = subj.examModes || [{ id: "mix", label: "🎲 随机 10 题", count: 10 }];
+  if (!state.exam.items.length) startNewExam(state.exam.mode || modes[0].id);
   const { items, revealed, grades, originTags = {} } = state.exam;
-  const activeMode = state.exam.mode || "mix";
+  const activeMode = state.exam.mode || modes[0].id;
   const gradedCount = Object.keys(grades).length;
   const rightCount = Object.values(grades).filter(v => v === true).length;
   const score = items.length ? Math.round((rightCount / items.length) * 100) : 0;
   const unseenCnt = items.filter(q => (originTags[q.id] || getExamQuestionCategory(q)) === "unseen").length;
   const wrongCnt = items.filter(q => (originTags[q.id] || getExamQuestionCategory(q)) === "wrong").length;
   const masteredCnt = items.filter(q => (originTags[q.id] || getExamQuestionCategory(q)) === "mastered").length;
+  const hasObjOnly = items.length > 0 && items.every(isObjectiveQuestion);
 
   return `
     <div class="level-header">
       <div>
         <h2>📝 模拟考自测</h2>
-        <p>先在脑中或纸上作答，点击“核对答案”后自评对错；<strong>点「✗ 答错了」将自动收录至错题本</strong>（连对 3 次移除）。智能抽题会提高未作答题与错题本概率，适当降低已答对题的出现频率。</p>
+        <p>${hasObjOnly
+          ? '直接点选选项自动判分；<strong>答错将自动收录至错题本</strong>（连对 3 次移除）。智能抽题会提高未作答题与错题本概率，适当降低已答对题的出现频率。'
+          : '先在脑中或纸上作答，点击“核对答案”后自评对错；<strong>点「✗ 答错了」将自动收录至错题本</strong>（连对 3 次移除）。智能抽题会提高未作答题与错题本概率，适当降低已答对题的出现频率。'}</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-sm ${activeMode === 'mix' ? 'btn-primary' : ''}" data-exam-new="mix">🎲 随机 10 题（混合）</button>
-        <button class="btn btn-sm ${activeMode === 'fill' ? 'btn-primary' : ''}" data-exam-new="fill">⚡ 20 题填空速刷</button>
-        <button class="btn btn-sm ${activeMode === 'big' ? 'btn-primary' : ''}" data-exam-new="big">🔥 6 题简答/画图专练</button>
+        ${modes.map(m => `<button class="btn btn-sm ${activeMode === m.id ? 'btn-primary' : ''}" data-exam-new="${m.id}">${m.label}</button>`).join("")}
       </div>
     </div>
 
     <div class="exam-bar">
       <div>
-        <div>已自评：<strong>${gradedCount} / ${items.length}</strong> 题 · 答对 <strong style="color:var(--green);">${rightCount}</strong> 题</div>
+        <div>${hasObjOnly ? "已作答" : "已自评"}：<strong>${gradedCount} / ${items.length}</strong> 题 · 答对 <strong style="color:var(--green);">${rightCount}</strong> 题</div>
         <div style="font-size:12px;color:var(--muted);margin-top:3px;">智能组卷构成：未作答 <strong style="color:var(--accent);">${unseenCnt}</strong> · 错题本 <strong style="color:var(--rose);">${wrongCnt}</strong> · 已答对巩固 <strong style="color:var(--green);">${masteredCnt}</strong></div>
       </div>
-      <div class="exam-score">当前估分：${gradedCount ? score + " 分" : "待自评"}</div>
+      <div class="exam-score">当前${hasObjOnly ? "得分" : "估分"}：${gradedCount ? score + " 分" : (hasObjOnly ? "待作答" : "待自评")}</div>
     </div>
 
     <div class="q-list">
@@ -2784,27 +3263,33 @@ function renderExamView() {
         const isRev = !!revealed[q.id];
         const g = grades[q.id];
         const svgHtml = q.diagramId ? `<div class="svg-wrap">${getDiagramSVG(q.diagramId)}</div>` : "";
+        const doubtTag = q.doubt ? `<span class="tag tag-doubt" title="${escapeHtml(q.doubt)}">⚠ 待核对</span>` : "";
+        const isObj = isObjectiveQuestion(q);
         return `<div class="q-card" style="${g === true ? 'border-color:rgba(52,211,153,0.5);' : (g === false ? 'border-color:rgba(251,113,133,0.5);' : '')}">
           <div class="q-top">
             <div class="q-badges">
-              <span class="tag ${q.type === 'fill' ? 'tag-fill' : (q.type === 'short' ? 'tag-short' : 'tag-draw')}">第 ${idx + 1} 题 · ${q.num}</span>
+              ${getTypeBadgeHtml(q, `第 ${idx + 1} 题`)}
               <span class="tag tag-src">${q.src}</span>
+              ${doubtTag}
             </div>
             ${g === true ? `<span style="color:var(--green);font-weight:700;font-size:13px;">✓ 已答对</span>` : (g === false ? `<span style="color:var(--rose);font-weight:700;font-size:13px;">✗ 已加入错题本</span>` : (state.wrongBook[q.id] ? renderStreakDots(state.wrongBook[q.id].streak) : ""))}
           </div>
-          <div class="q-stem">
-            ${q.type === "fill"
-              ? q.parts.map((seg, i) => i % 2 === 0 ? seg : (isRev ? `<span class="blank-slot">${seg}</span>` : `<span class="blank-slot hidden-ans">${seg}</span>`)).join("")
-              : q.stem}
-          </div>
-          ${isRev && q.type !== "fill" ? `<div class="q-ans-box">${svgHtml}${q.answerHtml}</div>` : ""}
-          <div class="q-actions">
-            <button class="btn btn-sm" data-exam-rev="${q.id}">${isRev ? '隐藏答案' : '👁 核对答案'}</button>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-sm btn-green ${g === true ? 'mastered' : ''}" data-exam-grade="${q.id}:1">✓ 答对了</button>
-              <button class="btn btn-sm btn-rose" data-exam-grade="${q.id}:0">✗ 答错了</button>
+          ${isObj ? renderObjectiveBody(q, "exam") : `
+            <div class="q-stem">
+              ${q.type === "fill"
+                ? q.parts.map((seg, i) => i % 2 === 0 ? seg : (isRev ? `<span class="blank-slot">${seg}</span>` : `<span class="blank-slot hidden-ans">${seg}</span>`)).join("")
+                : q.stem}
             </div>
-          </div>
+            ${isRev && q.type !== "fill" ? `<div class="q-ans-box">${svgHtml}${q.answerHtml}</div>` : ""}
+            ${isRev && q.doubt ? `<div class="doubt-note">⚠ 待核对：${q.doubt}</div>` : ""}
+            <div class="q-actions">
+              <button class="btn btn-sm" data-exam-rev="${q.id}">${isRev ? '隐藏答案' : '👁 核对答案'}</button>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm btn-green ${g === true ? 'mastered' : ''}" data-exam-grade="${q.id}:1">✓ 答对了</button>
+                <button class="btn btn-sm btn-rose" data-exam-grade="${q.id}:0">✗ 答错了</button>
+              </div>
+            </div>
+          `}
         </div>`;
       }).join("")}
     </div>
@@ -2813,22 +3298,23 @@ function renderExamView() {
 
 // ==================== 8.5 错题本与错题随机自测视图 ====================
 function startWrongExam(limit) {
+  const qs = getQuestions();
   const wrongIds = getWrongIds();
-  let pool = wrongIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  let pool = wrongIds.map(id => qs.find(q => q.id === id)).filter(Boolean);
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
   const useLimit = typeof limit === "number" ? limit : state.wrongDrawLimit;
   const items = useLimit > 0 ? pool.slice(0, Math.min(useLimit, pool.length)) : pool;
-  state.wrongExam = { items, revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+  state.wrongExam = { items, revealed: {}, grades: {}, drafts: {}, picks: {}, snapshots: {}, graduated: {} };
 }
 
 function renderWrongBookView() {
+  const qs = getQuestions();
   const wrongIds = getWrongIds();
-  const wrongQs = wrongIds.map(id => QUESTIONS.find(q => q.id === id)).filter(Boolean);
+  const wrongQs = wrongIds.map(id => qs.find(q => q.id === id)).filter(Boolean);
 
-  // If currently on quiz tab and no active items but wrong book has items, auto-draw
   if (state.wrongTab === "quiz" && !state.wrongExam.items.length && wrongQs.length) {
     startWrongExam(state.wrongDrawLimit);
   }
@@ -2852,7 +3338,7 @@ function renderWrongBookView() {
         <div style="font-size:36px;margin-bottom:8px;">✨</div>
         <h3 style="font-size:18px;margin-bottom:8px;">错题本目前空空如也！</h3>
         <p style="color:var(--muted);font-size:14px;max-width:480px;margin:0 auto 18px;">
-          去「模拟考自测」刷题时，凡是点击 <strong>✗ 答错了</strong> 的题目都会自动加入这里；之后就可以在这里专门随机抽取错题，连续答对 3 次即可消灭错题。
+          去闯关或「模拟考自测」刷题时，凡是答错的题目都会自动加入这里；之后就可以在这里专门随机抽取错题，连续答对 3 次即可消灭错题。
         </p>
         <button class="btn btn-primary" data-nav="exam">📝 前往模拟考自测</button>
       </div>
@@ -2869,10 +3355,17 @@ function renderWrongBookView() {
         ${wrongQs.length ? wrongQs.map(q => {
           const rec = state.wrongBook[q.id] || { streak: 0, wrongCount: 1 };
           const svgHtml = q.diagramId ? `<div class="svg-wrap">${getDiagramSVG(q.diagramId)}</div>` : "";
+          const isObj = isObjectiveQuestion(q);
+          const objOptsHtml = q.type === "choice"
+            ? `<div style="margin:6px 0 8px;font-size:13.5px;color:var(--muted);">${q.options.map((o, i) => `<div><strong>${choiceLetter(i)}.</strong> ${escapeHtml(o)}</div>`).join("")}</div>`
+            : "";
+          const objAnsHtml = isObj
+            ? `<p><strong>正确答案：${formatCorrectAnswerText(q)}</strong></p><p style="margin-top:4px;">${q.explain || ""}</p>${q.doubt ? `<div class="doubt-note">⚠ 待核对：${q.doubt}</div>` : ""}`
+            : `${svgHtml}${q.answerHtml}${q.doubt ? `<div class="doubt-note">⚠ 待核对：${q.doubt}</div>` : ""}`;
           return `<div class="q-card" style="border-color:rgba(251,113,133,0.38);">
             <div class="q-top">
               <div class="q-badges">
-                <span class="tag ${q.type === 'fill' ? 'tag-fill' : (q.type === 'short' ? 'tag-short' : 'tag-draw')}">${q.num}</span>
+                ${getTypeBadgeHtml(q)}
                 <span class="tag tag-src">${q.src}</span>
                 <span class="tag tag-wrong">累计错 ${rec.wrongCount || 1} 次</span>
               </div>
@@ -2881,9 +3374,11 @@ function renderWrongBookView() {
                 <button class="btn btn-sm" data-wrong-remove="${q.id}" title="手动移出错题本">移出</button>
               </div>
             </div>
-            <div class="q-stem">${q.type === "fill" ? renderFillText(q, false) : q.stem}</div>
-            ${q.type !== "fill" ? `<div class="q-ans-box collapsed" id="wans-${q.id}">${svgHtml}${q.answerHtml}</div>` : ""}
-            <div class="q-tip">💡 一句话记忆：${q.tip}</div>
+            <div class="q-stem">${q.type === "fill" ? renderFillText(q, false) : escapeHtml(q.stem)}</div>
+            ${q.code ? `<pre class="q-code"><code>${escapeHtml(q.code)}</code></pre>` : ""}
+            ${objOptsHtml}
+            ${q.type !== "fill" ? `<div class="q-ans-box collapsed" id="wans-${q.id}">${objAnsHtml}</div>` : ""}
+            ${q.tip ? `<div class="q-tip">💡 一句话记忆：${q.tip}</div>` : ""}
             ${q.type !== "fill" ? `<div class="q-actions"><button class="btn btn-sm" data-toggle-wans="${q.id}">👁 查看标准答案</button></div>` : ""}
           </div>`;
         }).join("") : `<div class="q-card" style="text-align:center;color:var(--green);font-weight:700;">🎉 全部错题已清空！</div>`}
@@ -2920,10 +3415,11 @@ function renderWrongBookView() {
         const curRec = state.wrongBook[q.id];
         const curStreak = isGrad ? 3 : (curRec ? curRec.streak : 0);
         const svgHtml = q.diagramId ? `<div class="svg-wrap">${getDiagramSVG(q.diagramId)}</div>` : "";
+        const isObj = isObjectiveQuestion(q);
         return `<div class="q-card" style="${isGrad ? 'border-color:rgba(52,211,153,0.7);background:linear-gradient(180deg,rgba(52,211,153,0.08),var(--card));' : (g === true ? 'border-color:rgba(52,211,153,0.45);' : (g === false ? 'border-color:rgba(251,113,133,0.55);' : ''))}">
           <div class="q-top">
             <div class="q-badges">
-              <span class="tag ${q.type === 'fill' ? 'tag-fill' : (q.type === 'short' ? 'tag-short' : 'tag-draw')}">错题 ${idx + 1} · ${q.num}</span>
+              ${getTypeBadgeHtml(q, `错题 ${idx + 1}`)}
               <span class="tag tag-src">${q.src}</span>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -2932,19 +3428,21 @@ function renderWrongBookView() {
                 : renderStreakDots(curStreak)}
             </div>
           </div>
-          <div class="q-stem">
-            ${q.type === "fill"
-              ? q.parts.map((seg, i) => i % 2 === 0 ? seg : (isRev ? `<span class="blank-slot">${seg}</span>` : `<span class="blank-slot hidden-ans">${seg}</span>`)).join("")
-              : q.stem}
-          </div>
-          ${isRev && q.type !== "fill" ? `<div class="q-ans-box">${svgHtml}${q.answerHtml}</div>` : ""}
-          <div class="q-actions">
-            <button class="btn btn-sm" data-wexam-rev="${q.id}">${isRev ? '隐藏答案' : '👁 核对答案'}</button>
-            <div style="display:flex;gap:6px;">
-              <button class="btn btn-sm btn-green ${g === true ? 'mastered' : ''}" data-wexam-grade="${q.id}:1">✓ 答对了（连对 +1）</button>
-              <button class="btn btn-sm btn-rose" data-wexam-grade="${q.id}:0">✗ 答错了（清零）</button>
+          ${isObj ? renderObjectiveBody(q, "wrong") : `
+            <div class="q-stem">
+              ${q.type === "fill"
+                ? q.parts.map((seg, i) => i % 2 === 0 ? seg : (isRev ? `<span class="blank-slot">${seg}</span>` : `<span class="blank-slot hidden-ans">${seg}</span>`)).join("")
+                : q.stem}
             </div>
-          </div>
+            ${isRev && q.type !== "fill" ? `<div class="q-ans-box">${svgHtml}${q.answerHtml}</div>` : ""}
+            <div class="q-actions">
+              <button class="btn btn-sm" data-wexam-rev="${q.id}">${isRev ? '隐藏答案' : '👁 核对答案'}</button>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm btn-green ${g === true ? 'mastered' : ''}" data-wexam-grade="${q.id}:1">✓ 答对了（连对 +1）</button>
+                <button class="btn btn-sm btn-rose" data-wexam-grade="${q.id}:0">✗ 答错了（清零）</button>
+              </div>
+            </div>
+          `}
         </div>`;
       }).join("")}
     </div>
@@ -2966,84 +3464,55 @@ function renderWrongBookView() {
 
 // ==================== 9. 考前速查表视图 ====================
 function renderCheatSheet() {
-  const list = state.cheatFilter === "all" ? QUESTIONS : QUESTIONS.filter(q => q.type === state.cheatFilter);
+  const subj = getSubject();
+  const qs = getQuestions();
+  const list = state.cheatFilter === "all" ? qs : qs.filter(q => q.type === state.cheatFilter);
   const rows = list.map(q => {
     let ansText = "";
     if (q.type === "fill") {
       ansText = q.parts.filter((_, i) => i % 2 === 1).join(" / ");
-    } else if (q.type === "short") {
-      ansText = q.tip;
+    } else if (isObjectiveQuestion(q)) {
+      ansText = `<strong>${formatCorrectAnswerText(q)}</strong>` + (q.explain ? `<div style="font-weight:400;color:var(--muted);margin-top:3px;font-size:12px;">${q.explain}</div>` : "");
     } else {
       ansText = q.tip;
     }
-    const stemPlain = q.type === "fill" ? q.parts.map((s, i) => i % 2 === 0 ? s : "____").join("") : q.stem;
+    const stemPlain = q.type === "fill"
+      ? q.parts.map((s, i) => i % 2 === 0 ? s : "____").join("")
+      : escapeHtml(q.stem) + (q.type === "choice" ? `<div style="font-size:12px;color:var(--muted);margin-top:3px;">${q.options.map((o, i) => `${choiceLetter(i)}. ${escapeHtml(o)}`).join(" &nbsp;|&nbsp; ")}</div>` : "");
     return `<tr>
-      <td style="white-space:nowrap;font-weight:700;">${q.num}</td>
+      <td style="white-space:nowrap;font-weight:700;">${q.num}${q.doubt ? `<div style="font-size:11px;color:var(--amber);">⚠ 待核对</div>` : ""}</td>
       <td>${stemPlain}</td>
       <td style="color:var(--red-ans);font-weight:600;">${ansText}</td>
     </tr>`;
   }).join("");
 
+  const filterBtns = TYPE_ORDER.map(t => {
+    const c = qs.filter(q => q.type === t).length;
+    if (!c) return "";
+    return `<button class="pill-btn ${state.cheatFilter === t ? 'active' : ''}" data-cfilter="${t}">${TYPE_META[t].label} ${c} 题</button>`;
+  }).join("");
+
   return `
     <div class="level-header">
       <div>
-        <h2>📄 考前 10 分钟速查表</h2>
-        <p>高频易混数字、协议标准与全部 ${QUESTIONS.length} 题速览，支持一键打印。</p>
+        <h2>📄 考前 10 分钟速查表（${subj.shortName}）</h2>
+        <p>高频易混知识点与全部 ${qs.length} 题速览，支持一键打印。</p>
       </div>
       <button class="btn btn-primary no-print" id="printCheatBtn">🖨 打印这一页 (Ctrl+P)</button>
     </div>
 
-    <div class="formula-grid">
-      <div class="formula-card">
-        <h4>📡 频段与国际标准速记</h4>
-        <ul>
-          <li><strong>LF（125 / 133 kHz）</strong>：电感耦合，&lt;1m，穿透水/木材，动物识别</li>
-          <li><strong>HF（13.56 MHz）</strong>：Mifare S50 / MF RC500；标准 <strong>ISO14443 / ISO15693 / ISO18000-3</strong></li>
-          <li><strong>UHF（860–960 MHz）</strong>：电磁反向散射，群读，标准 <strong>ISO/IEC 18000-6</strong></li>
-          <li><strong>MW（2.45 / 5.8 GHz）</strong>：18000-6 / 18000-7（2.45G 对应 18000-4）；<strong>我国 ETC = 5.8 GHz</strong></li>
-        </ul>
-      </div>
-      <div class="formula-card">
-        <h4>⚡ 串/并联谐振与负载调制</h4>
-        <ul>
-          <li><strong>阅读器·串联谐振（电压谐振）</strong>：阻抗最小、电流最大、L/C 电压 = <strong>Q 倍</strong></li>
-          <li><strong>标签·并联谐振（电流谐振）</strong>：阻抗最大、端电压最大、L/C 电流 = <strong>Q 倍</strong></li>
-          <li><strong>电阻负载调制 R<sub>mod</sub></strong>：不改变谐振频率 → 初/次级均保持谐振</li>
-          <li><strong>电容负载调制 C<sub>mod</sub></strong>：次级失谐 → 反射电抗引起初级也失谐</li>
-        </ul>
-      </div>
-      <div class="formula-card">
-        <h4>🔢 易混数字与编码公式</h4>
-        <ul>
-          <li><strong>编码长度</strong>：日本 UID ucode = <strong>128 位</strong>；EPCglobal EPC = <strong>96 位</strong></li>
-          <li><strong>曼彻斯特约定（教材 P41）</strong>：高→低 = <strong>1</strong>，低→高 = <strong>0</strong></li>
-          <li><strong>波特率公式</strong>：波特率 = <strong>2 × 数据传输率</strong>（1200 kb/s → 2400 kBaud）</li>
-          <li><strong>射频法 EAS 报警条件</strong>：读写器频率 <em>f</em><sub>G</sub> = 标签谐振频率 <em>f</em><sub>R</sub></li>
-        </ul>
-      </div>
-      <div class="formula-card">
-        <h4>🏗️ 必背大题框架速记</h4>
-        <ul>
-          <li><strong>AT89S51 + MF RC500 流程（6 步）</strong>：初始化 → 寻卡(ATQA) → 防冲突(UID) → 选卡(SAK) → 认证(Crypto1) → 读写与休眠</li>
-          <li><strong>门禁系统</strong>：图 6-13（8 个框）+ 补引出<strong>电控门锁（及声光报警）</strong></li>
-          <li><strong>中间件两层</strong>：边缘层 + 业务集成层</li>
-          <li><strong>ETC 三大件</strong>：车辆自动识别 + 自动车型分类 + 图像识别</li>
-        </ul>
-      </div>
-    </div>
+    ${subj.cheatHtml || ""}
 
     <div class="q-toolbar no-print">
       <div class="filter-group">
-        <button class="pill-btn ${state.cheatFilter === 'all' ? 'active' : ''}" data-cfilter="all">全部 ${QUESTIONS.length} 题</button>
-        <button class="pill-btn ${state.cheatFilter === 'fill' ? 'active' : ''}" data-cfilter="fill">填空 ${QUESTIONS.filter(q => q.type === 'fill').length} 题</button>
-        <button class="pill-btn ${state.cheatFilter === 'short' ? 'active' : ''}" data-cfilter="short">简答 ${QUESTIONS.filter(q => q.type === 'short').length} 题</button>
-        <button class="pill-btn ${state.cheatFilter === 'draw' ? 'active' : ''}" data-cfilter="draw">画图 ${QUESTIONS.filter(q => q.type === 'draw').length} 题</button>
+        <button class="pill-btn ${state.cheatFilter === 'all' ? 'active' : ''}" data-cfilter="all">全部 ${qs.length} 题</button>
+        ${filterBtns}
       </div>
     </div>
 
     <div style="overflow-x:auto;">
       <table class="data-table">
-        <thead><tr><th style="width:82px;">题号</th><th>题目 / 考点</th><th style="width:36%;">核心答案 / 记忆要点</th></tr></thead>
+        <thead><tr><th style="width:90px;">题号</th><th>题目 / 考点</th><th style="width:38%;">核心答案 / 记忆要点</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </div>
@@ -3066,7 +3535,101 @@ function closeMobileSidebar() {
   document.getElementById("sidebarBackdrop").classList.remove("open");
 }
 
+function applyObjectiveGrade(ctx, q, picked, isRight) {
+  const id = q.id;
+  if (ctx === "level") {
+    state.quizResults[id] = { picked, ok: isRight };
+    delete state.quizDrafts[id];
+    const wasMastered = !!state.mastered[id];
+    if (isRight) {
+      if (!wasMastered) {
+        state.mastered[id] = true;
+        saveProgress();
+        const lvQs = getQuestions().filter(x => x.level === q.level);
+        if (lvQs.every(x => state.mastered[x.id])) {
+          launchConfetti();
+          showToast(`🎉 恭喜！第 ${q.level} 关全部通关！`);
+        } else {
+          showToast("✓ 回答正确！已自动标记掌握 +5 XP");
+        }
+      } else {
+        showToast("✓ 回答正确！");
+      }
+    } else {
+      const prev = state.wrongBook[id];
+      state.wrongBook[id] = { streak: 0, wrongCount: (prev ? prev.wrongCount : 0) + 1 };
+      saveProgress();
+      showToast("✗ 答错了，已自动收录进错题本");
+    }
+    renderApp();
+    return;
+  }
+
+  if (ctx === "exam") {
+    if (!state.exam.snapshots[id]) {
+      state.exam.snapshots[id] = state.wrongBook[id] ? { ...state.wrongBook[id] } : null;
+    }
+    state.exam.picks[id] = picked;
+    state.exam.grades[id] = isRight;
+    state.exam.revealed[id] = true;
+    delete state.exam.drafts[id];
+    if (isRight) {
+      if (!state.mastered[id]) state.mastered[id] = true;
+      if (state.exam.snapshots[id]) state.wrongBook[id] = { ...state.exam.snapshots[id] };
+      else delete state.wrongBook[id];
+      saveProgress();
+    } else {
+      const prev = state.exam.snapshots[id];
+      state.wrongBook[id] = { streak: 0, wrongCount: (prev ? prev.wrongCount : 0) + 1 };
+      saveProgress();
+      showToast("📕 答错了，已加入错题本（错题自测连对 3 次移除）");
+    }
+    renderApp();
+    return;
+  }
+
+  if (ctx === "wrong") {
+    if (!state.wrongExam.snapshots[id]) {
+      const cur = state.wrongBook[id] || { streak: 0, wrongCount: 1 };
+      state.wrongExam.snapshots[id] = { ...cur };
+    }
+    const base = state.wrongExam.snapshots[id];
+    state.wrongExam.picks[id] = picked;
+    state.wrongExam.grades[id] = isRight;
+    state.wrongExam.revealed[id] = true;
+    delete state.wrongExam.drafts[id];
+    if (isRight) {
+      const nextStreak = (base.streak || 0) + 1;
+      if (nextStreak >= 3) {
+        delete state.wrongBook[id];
+        state.wrongExam.graduated[id] = true;
+        if (!state.mastered[id]) state.mastered[id] = true;
+        saveProgress();
+        launchConfetti();
+        showToast("🎉 连续答对 3 次！已将该题移出错题本");
+      } else {
+        delete state.wrongExam.graduated[id];
+        state.wrongBook[id] = { streak: nextStreak, wrongCount: base.wrongCount || 1 };
+        saveProgress();
+        showToast(`✓ 答对了！连对进度 ${nextStreak} / 3`);
+      }
+    } else {
+      delete state.wrongExam.graduated[id];
+      state.wrongBook[id] = { streak: 0, wrongCount: (base.wrongCount || 1) + 1 };
+      saveProgress();
+      showToast("✗ 答错了，连对次数已清零 (0/3)");
+    }
+    renderApp();
+  }
+}
+
 document.addEventListener("click", (e) => {
+  const subjBtn = e.target.closest("[data-subject]");
+  if (subjBtn) {
+    switchSubject(subjBtn.dataset.subject);
+    return;
+  }
+
   const navEl = e.target.closest("[data-nav]");
   if (navEl) {
     state.view = navEl.dataset.nav;
@@ -3074,6 +3637,58 @@ document.addEventListener("click", (e) => {
     closeMobileSidebar();
     renderApp();
     window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  // Objective question pick (judge / single choice / multi choice toggle)
+  const objPick = e.target.closest("[data-obj-pick]");
+  if (objPick) {
+    const [ctx, qid, rawVal] = objPick.dataset.objPick.split(":");
+    const q = getQuestions().find(x => x.id === qid);
+    if (!q) return;
+    if (q.type === "judge") {
+      const picked = rawVal === "1";
+      applyObjectiveGrade(ctx, q, picked, picked === q.answer);
+      return;
+    }
+    if (q.type === "choice") {
+      const idx = Number(rawVal);
+      if (!q.multi) {
+        const picked = [idx];
+        applyObjectiveGrade(ctx, q, picked, arraysEqualSorted(picked, q.answer));
+        return;
+      }
+      const draftsMap = ctx === "level" ? state.quizDrafts : (ctx === "exam" ? state.exam.drafts : state.wrongExam.drafts);
+      const cur = Array.isArray(draftsMap[qid]) ? [...draftsMap[qid]] : [];
+      const pos = cur.indexOf(idx);
+      if (pos >= 0) cur.splice(pos, 1);
+      else cur.push(idx);
+      draftsMap[qid] = cur;
+      renderApp();
+      return;
+    }
+  }
+
+  // Multi-choice submit
+  const objSub = e.target.closest("[data-obj-submit]");
+  if (objSub) {
+    const [ctx, qid] = objSub.dataset.objSubmit.split(":");
+    const q = getQuestions().find(x => x.id === qid);
+    if (!q) return;
+    const draftsMap = ctx === "level" ? state.quizDrafts : (ctx === "exam" ? state.exam.drafts : state.wrongExam.drafts);
+    const picked = Array.isArray(draftsMap[qid]) ? [...draftsMap[qid]] : [];
+    if (!picked.length) return;
+    applyObjectiveGrade(ctx, q, picked, arraysEqualSorted(picked, q.answer));
+    return;
+  }
+
+  // Retry objective question in level view
+  const objRetry = e.target.closest("[data-obj-retry]");
+  if (objRetry) {
+    const qid = objRetry.dataset.objRetry;
+    delete state.quizResults[qid];
+    delete state.quizDrafts[qid];
+    renderApp();
     return;
   }
 
@@ -3099,7 +3714,8 @@ document.addEventListener("click", (e) => {
   const masterBtn = e.target.closest("[data-master]");
   if (masterBtn) {
     const qid = masterBtn.dataset.master;
-    const q = QUESTIONS.find(x => x.id === qid);
+    const qs = getQuestions();
+    const q = qs.find(x => x.id === qid);
     const wasMastered = !!state.mastered[qid];
     if (wasMastered) delete state.mastered[qid];
     else state.mastered[qid] = true;
@@ -3107,7 +3723,7 @@ document.addEventListener("click", (e) => {
     renderApp();
 
     if (!wasMastered && q) {
-      const lvQs = QUESTIONS.filter(x => x.level === q.level);
+      const lvQs = qs.filter(x => x.level === q.level);
       if (lvQs.every(x => state.mastered[x.id])) {
         launchConfetti();
         showToast(`🎉 恭喜！第 ${q.level} 关全部通关！`);
@@ -3323,8 +3939,10 @@ document.addEventListener("click", (e) => {
     } catch (err) {}
     state.mastered = {};
     state.wrongBook = {};
-    state.exam = { mode: "mix", items: [], revealed: {}, grades: {}, snapshots: {}, originTags: {} };
-    state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+    state.quizDrafts = {};
+    state.quizResults = {};
+    state.exam = emptyExamState("mix");
+    state.wrongExam = emptyWrongExamState();
     loadProgress();
     renderApp();
     renderAuthModal();
@@ -3384,8 +4002,10 @@ document.addEventListener("submit", async (e) => {
       try { if (state.authToken) localStorage.setItem(TOKEN_KEY, state.authToken); } catch (err) {}
       state.mastered = data.mastered || {};
       state.wrongBook = data.wrongBook || {};
-      state.exam = { mode: "mix", items: [], revealed: {}, grades: {}, snapshots: {}, originTags: {} };
-      state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+      state.quizDrafts = {};
+      state.quizResults = {};
+      state.exam = emptyExamState("mix");
+      state.wrongExam = emptyWrongExamState();
       const now = new Date();
       state.syncTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       state.syncStatus = "synced";
@@ -3417,8 +4037,10 @@ document.addEventListener("submit", async (e) => {
         state.authUser = { username, mode: "local" };
         state.mastered = users[username].mastered || {};
         state.wrongBook = users[username].wrongBook || {};
-        state.exam = { mode: "mix", items: [], revealed: {}, grades: {}, snapshots: {}, originTags: {} };
-        state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+        state.quizDrafts = {};
+        state.quizResults = {};
+        state.exam = emptyExamState("mix");
+        state.wrongExam = emptyWrongExamState();
         try { localStorage.setItem(LOCAL_CUR_USER_KEY, username); } catch (err) {}
         document.getElementById("authModal").classList.remove("open");
         renderApp();
@@ -3441,8 +4063,10 @@ document.getElementById("importJsonInput").addEventListener("change", (e) => {
       const obj = JSON.parse(String(reader.result || "{}"));
       if (obj.mastered && typeof obj.mastered === "object") state.mastered = obj.mastered;
       if (obj.wrongBook && typeof obj.wrongBook === "object") state.wrongBook = obj.wrongBook;
-      state.exam = { mode: "mix", items: [], revealed: {}, grades: {}, snapshots: {}, originTags: {} };
-      state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+      state.quizDrafts = {};
+      state.quizResults = {};
+      state.exam = emptyExamState("mix");
+      state.wrongExam = emptyWrongExamState();
       saveProgress();
       renderApp();
       document.getElementById("authModal").classList.remove("open");
@@ -3507,14 +4131,19 @@ document.getElementById("cancelResetBtn").addEventListener("click", () => {
   document.getElementById("resetModal").classList.remove("open");
 });
 document.getElementById("confirmResetBtn").addEventListener("click", () => {
-  state.mastered = {};
-  state.wrongBook = {};
-  state.exam = { mode: "mix", items: [], revealed: {}, grades: {}, snapshots: {}, originTags: {} };
-  state.wrongExam = { items: [], revealed: {}, grades: {}, snapshots: {}, graduated: {} };
+  const subj = getSubject();
+  for (const q of getQuestions()) {
+    delete state.mastered[q.id];
+    delete state.wrongBook[q.id];
+  }
+  state.quizDrafts = {};
+  state.quizResults = {};
+  state.exam = emptyExamState("mix");
+  state.wrongExam = emptyWrongExamState();
   saveProgress();
   document.getElementById("resetModal").classList.remove("open");
   renderApp();
-  showToast("已重置全部学习进度与错题本");
+  showToast(`已重置「${subj.shortName}」学习进度与错题本`);
 });
 
 loadProgress();
