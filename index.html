@@ -1203,7 +1203,7 @@ button { cursor: pointer; }
 <input type="file" id="importJsonInput" accept="application/json,.json" style="display:none;">
 <div class="toast" id="toast"></div>
 
-<script src="subjects/java.js"></script>
+<script src="subjects/os.js"></script>
 <script src="subjects/iot.js"></script>
 <script>
 // ==================== 1. 完整 63 题题库数据（对应 PDF 分类答案版，已移除填空 22/23） ====================
@@ -1791,9 +1791,9 @@ const SUBJECT_RFID = {
 };
 
 const SUBJECTS = { rfid: SUBJECT_RFID };
-if (window.SUBJECT_JAVA) SUBJECTS.java = window.SUBJECT_JAVA;
+if (window.SUBJECT_OS) SUBJECTS.os = window.SUBJECT_OS;
 if (window.SUBJECT_IOT) SUBJECTS.iot = window.SUBJECT_IOT;
-const SUBJECT_ORDER = ["rfid", "java", "iot"].filter(id => !!SUBJECTS[id]);
+const SUBJECT_ORDER = ["rfid", "os", "iot"].filter(id => !!SUBJECTS[id]);
 
 // ==================== 2. 高清矢量图（对应各科画图题） ====================
 function getDiagramSVG(id) {
