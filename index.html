@@ -1119,6 +1119,86 @@ button { cursor: pointer; }
 }
 .memo-box strong { color: #6ee7b7; }
 
+/* Unified Study Mode Switch & Objective Recite Mode */
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(15,23,42,0.85);
+  border: 1px solid var(--border);
+}
+.mode-seg {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s;
+  white-space: nowrap;
+}
+.mode-seg:hover:not(.active) {
+  color: var(--text);
+  background: rgba(255,255,255,0.04);
+}
+.mode-seg.active.recite {
+  background: rgba(52,211,153,0.16);
+  border-color: rgba(52,211,153,0.5);
+  color: var(--green);
+}
+.mode-seg.active.quiz {
+  background: rgba(251,191,36,0.16);
+  border-color: rgba(251,191,36,0.52);
+  color: var(--amber);
+}
+.choice-opt.recite-dim {
+  opacity: 0.46;
+}
+.recite-ans-badge {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--green);
+  background: rgba(52,211,153,0.14);
+  border: 1px solid rgba(52,211,153,0.4);
+  border-radius: 999px;
+  padding: 1px 8px;
+}
+.explain-box.recite {
+  border-color: rgba(52,211,153,0.38);
+  background: rgba(16,185,129,0.06);
+}
+.explain-box.recite .explain-head {
+  color: var(--green);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.recite-steps-btn {
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.04);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.recite-steps-btn:hover {
+  border-color: var(--accent);
+  background: rgba(34,211,238,0.1);
+}
+.explain-steps.collapsed { display: none; }
+
 /* Responsive */
 @media (max-width: 900px) {
   .mobile-topbar { display: flex; }
@@ -2158,6 +2238,7 @@ const TOKEN_KEY = "rfid_quest_v1_token";
 const LOCAL_USERS_KEY = "rfid_quest_v1_local_users";
 const LOCAL_CUR_USER_KEY = "rfid_quest_v1_local_cur";
 const SUBJECT_STORAGE_KEY = "rfid_quest_v1_subject";
+const STUDY_MODE_STORAGE_KEY = "rfid_quest_v1_hide_blanks";
 
 let syncTimer = null;
 
@@ -2166,7 +2247,8 @@ let state = {
   view: "overview", // 'overview' | 'level-1'..'level-N' | 'exam' | 'wrong' | 'cheat'
   mastered: {},
   wrongBook: {}, // { [qid]: { streak: 0..2, wrongCount: number } }
-  hideBlanks: false,
+  hideBlanks: false, // false = 背题/核对模式, true = 自测/遮罩模式
+  reciteStepsOpen: {}, // { [qid]: true } for expanded step-by-step details in recite mode
   typeFilter: "all",
   quizDrafts: {}, // { [qid]: number[] } for multi-choice in level view
   quizResults: {}, // { [qid]: { picked: any, ok: boolean } } in level view
@@ -2250,6 +2332,7 @@ function switchSubject(nextId) {
   state.cheatFilter = "all";
   state.quizDrafts = {};
   state.quizResults = {};
+  state.reciteStepsOpen = {};
   state.exam = emptyExamState("mix");
   state.wrongExam = emptyWrongExamState();
   closeMobileSidebar();
@@ -2270,6 +2353,8 @@ function loadProgress() {
   try {
     const savedSubj = localStorage.getItem(SUBJECT_STORAGE_KEY);
     if (savedSubj && SUBJECTS[savedSubj]) state.subjectId = savedSubj;
+    const savedMode = localStorage.getItem(STUDY_MODE_STORAGE_KEY);
+    if (savedMode === "1" || savedMode === "0") state.hideBlanks = savedMode === "1";
     state.authToken = localStorage.getItem(TOKEN_KEY) || "";
     if (!IS_VPS_SERVER) {
       const curLocal = localStorage.getItem(LOCAL_CUR_USER_KEY);
@@ -3015,6 +3100,7 @@ function getTypeBadgeHtml(q, prefix) {
 }
 
 function renderObjectiveBody(q, ctx) {
+  const isRecite = ctx === "level" && !state.hideBlanks;
   let result = null;
   let draft = [];
   if (ctx === "level") {
@@ -3043,14 +3129,16 @@ function renderObjectiveBody(q, ctx) {
     optsHtml = `<div class="judge-row">
       ${items.map(it => {
         let cls = "choice-opt judge-opt";
-        if (result) {
+        const isAns = q.answer === it.val;
+        if (isRecite) {
+          cls += isAns ? " correct" : " recite-dim";
+        } else if (result) {
           const isPicked = result.picked === it.val;
-          const isAns = q.answer === it.val;
           if (isPicked && isAns) cls += " correct";
           else if (isPicked && !isAns) cls += " wrong";
           else if (!isPicked && isAns) cls += " missed";
         }
-        return `<button class="${cls}" data-obj-pick="${ctx}:${q.id}:${it.val ? '1' : '0'}" ${result ? "disabled" : ""}>
+        return `<button class="${cls}" data-obj-pick="${ctx}:${q.id}:${it.val ? '1' : '0'}" ${(isRecite || result) ? "disabled" : ""}>
           <span class="choice-key">${it.key}</span><span>${it.label}</span>
         </button>`;
       }).join("")}
@@ -3061,21 +3149,23 @@ function renderObjectiveBody(q, ctx) {
     optsHtml = `<div class="choice-list">
       ${q.options.map((opt, idx) => {
         let cls = "choice-opt";
-        if (result) {
+        const isAns = ansSet.has(idx);
+        if (isRecite) {
+          cls += isAns ? " correct" : " recite-dim";
+        } else if (result) {
           const isPicked = pickedArr.includes(idx);
-          const isAns = ansSet.has(idx);
           if (isPicked && isAns) cls += " correct";
           else if (isPicked && !isAns) cls += " wrong";
           else if (!isPicked && isAns) cls += " missed";
         } else if (draft.includes(idx)) {
           cls += " selected";
         }
-        return `<button class="${cls}" data-obj-pick="${ctx}:${q.id}:${idx}" ${result ? "disabled" : ""}>
-          <span class="choice-key">${choiceLetter(idx)}</span><span>${escapeHtml(opt)}</span>
+        return `<button class="${cls}" data-obj-pick="${ctx}:${q.id}:${idx}" ${(isRecite || result) ? "disabled" : ""}>
+          <span class="choice-key">${choiceLetter(idx)}</span><span>${escapeHtml(opt)}</span>${isRecite && isAns ? `<span class="recite-ans-badge">✓ 正确答案</span>` : ""}
         </button>`;
       }).join("")}
     </div>`;
-    if (q.multi && !result) {
+    if (q.multi && !isRecite && !result) {
       optsHtml += `<div class="q-actions">
         <span style="font-size:12px;color:var(--muted);">多选题：可勾选多个选项后提交</span>
         <button class="btn btn-sm btn-primary" data-obj-submit="${ctx}:${q.id}" ${draft.length ? "" : "disabled"}>✓ 提交答案（已选 ${draft.length} 项）</button>
@@ -3084,12 +3174,29 @@ function renderObjectiveBody(q, ctx) {
   }
 
   let feedbackHtml = "";
-  if (result) {
-    const ansText = formatCorrectAnswerText(q);
-    const stepsHtml = Array.isArray(q.steps) && q.steps.length
+  const ansText = formatCorrectAnswerText(q);
+  const hasSteps = Array.isArray(q.steps) && q.steps.length > 0;
+  const errHtml = q.err ? `<div class="explain-err">⚠ 易错点：${escapeHtml(q.err)}</div>` : "";
+  if (isRecite) {
+    const stepsOpen = !!state.reciteStepsOpen[q.id];
+    const stepsBlock = hasSteps
+      ? `<button class="recite-steps-btn" data-toggle-steps="${q.id}" data-count="${q.steps.length}">${stepsOpen ? "▲ 收起分步详解" : `👁 展开分步详解（${q.steps.length} 步）`}</button>
+         <ul class="explain-steps ${stepsOpen ? "" : "collapsed"}" id="steps-${q.id}">${q.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`
+      : "";
+    feedbackHtml = `<div class="explain-box recite">
+      <div class="explain-head">
+        <span>📖 正确答案：${ansText}</span>
+        <span style="font-size:11.5px;font-weight:600;color:var(--muted);">背题模式 · 不计错题</span>
+      </div>
+      <div>${q.explain || ""}</div>
+      ${errHtml}
+      ${stepsBlock}
+      ${q.doubt ? `<div class="doubt-note">⚠ 待核对：${q.doubt}</div>` : ""}
+    </div>`;
+  } else if (result) {
+    const stepsHtml = hasSteps
       ? `<ul class="explain-steps">${q.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`
       : "";
-    const errHtml = q.err ? `<div class="explain-err">⚠ 易错点：${escapeHtml(q.err)}</div>` : "";
     feedbackHtml = `<div class="explain-box ${result.ok ? "ok" : "bad"}">
       <div class="explain-head">${result.ok ? "✓ 回答正确" : `✗ 回答错误 · 正确答案：${ansText}`}</div>
       <div>${q.explain || ""}</div>
@@ -3163,7 +3270,7 @@ function renderLevelView(levelId) {
   const allQs = qs.filter(q => q.level === lv.id);
   const filtered = state.typeFilter === "all" ? allQs : allQs.filter(q => q.type === state.typeFilter);
   const done = getMasteredCount(lv.id);
-  const hasFill = allQs.some(q => q.type === "fill");
+  const hasRecite = allQs.some(q => q.type === "fill" || isObjectiveQuestion(q));
 
   const filterBtns = TYPE_ORDER.map(t => {
     const c = allQs.filter(q => q.type === t).length;
@@ -3195,9 +3302,10 @@ function renderLevelView(levelId) {
         <button class="pill-btn ${state.typeFilter === 'all' ? 'active' : ''}" data-qfilter="all">全部 (${allQs.length})</button>
         ${filterBtns}
       </div>
-      ${hasFill ? `<button class="btn btn-sm ${state.hideBlanks ? 'btn-amber' : ''}" id="toggleBlanksBtn">
-        ${state.hideBlanks ? '🙈 背诵模式中（点击填空显示）' : '👁 核对模式（点击切换遮罩背诵）'}
-      </button>` : ""}
+      ${hasRecite ? `<div class="mode-switch" role="group" aria-label="学习模式切换">
+        <button class="mode-seg ${!state.hideBlanks ? 'active recite' : ''}" data-study-mode="recite" title="填空直接显示红字答案，选择判断直接标绿答案与核心解析">📖 背题/核对模式</button>
+        <button class="mode-seg ${state.hideBlanks ? 'active quiz' : ''}" data-study-mode="quiz" title="填空遮罩点击翻开，选择判断点选自动判分并记录错题">🎯 自测/遮罩模式</button>
+      </div>` : ""}
     </div>
 
     <div class="q-list">
@@ -3800,10 +3908,33 @@ document.addEventListener("click", (e) => {
   const cf = e.target.closest("[data-cfilter]");
   if (cf) { state.cheatFilter = cf.dataset.cfilter; renderApp(); return; }
 
-  // Toggle blanks mode
-  if (e.target.id === "toggleBlanksBtn") {
-    state.hideBlanks = !state.hideBlanks;
-    renderApp();
+  // Toggle objective step-by-step details in recite mode
+  const stepsBtn = e.target.closest("[data-toggle-steps]");
+  if (stepsBtn) {
+    const qid = stepsBtn.dataset.toggleSteps;
+    const listEl = document.getElementById("steps-" + qid);
+    if (listEl) {
+      const collapsed = listEl.classList.toggle("collapsed");
+      if (collapsed) delete state.reciteStepsOpen[qid];
+      else state.reciteStepsOpen[qid] = true;
+      const cnt = stepsBtn.dataset.count || "";
+      stepsBtn.textContent = collapsed ? `👁 展开分步详解（${cnt} 步）` : "▲ 收起分步详解";
+    }
+    return;
+  }
+
+  // Unified study mode toggle (recite vs quiz/mask)
+  const modeBtn = e.target.closest("[data-study-mode]");
+  if (modeBtn) {
+    const nextHide = modeBtn.dataset.studyMode === "quiz";
+    if (state.hideBlanks !== nextHide) {
+      state.hideBlanks = nextHide;
+      try { localStorage.setItem(STUDY_MODE_STORAGE_KEY, nextHide ? "1" : "0"); } catch (err) {}
+      renderApp();
+      showToast(nextHide
+        ? "🎯 已切换至自测/遮罩模式：填空遮罩翻开，选择判断点选判分"
+        : "📖 已切换至背题/核对模式：填空亮红字，选择判断直接标绿答案与解析");
+    }
     return;
   }
 
