@@ -1077,6 +1077,47 @@ button { cursor: pointer; }
   color: #fde68a;
   font-size: 12.5px;
 }
+.explain-steps {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: #cbd5e1;
+  font-size: 13px;
+}
+.explain-steps li { margin-bottom: 4px; }
+.explain-err {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(251,113,133,0.09);
+  border: 1px solid rgba(251,113,133,0.3);
+  color: #fecdd3;
+  font-size: 12.5px;
+}
+.pts-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.pt-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #fde68a;
+  background: rgba(251,191,36,0.12);
+  border: 1px solid rgba(251,191,36,0.34);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+.memo-box {
+  margin-top: 9px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: rgba(52,211,153,0.1);
+  border: 1px solid rgba(52,211,153,0.32);
+  color: #d1fae5;
+  font-size: 13px;
+}
+.memo-box strong { color: #6ee7b7; }
 
 /* Responsive */
 @media (max-width: 900px) {
@@ -2606,11 +2647,12 @@ function renderSidebar() {
 const TYPE_META = {
   fill: { label: "填空", short: "填", cls: "tag-fill" },
   short: { label: "简答", short: "简", cls: "tag-short" },
+  calc: { label: "计算", short: "算", cls: "tag-draw" },
   draw: { label: "画图", short: "画", cls: "tag-draw" },
   judge: { label: "判断", short: "判", cls: "tag-judge" },
   choice: { label: "选择", short: "选", cls: "tag-choice" }
 };
-const TYPE_ORDER = ["judge", "choice", "fill", "short", "draw"];
+const TYPE_ORDER = ["judge", "choice", "fill", "short", "calc", "draw"];
 
 function buildTypeSummary(qs, compact) {
   const parts = [];
@@ -3044,9 +3086,15 @@ function renderObjectiveBody(q, ctx) {
   let feedbackHtml = "";
   if (result) {
     const ansText = formatCorrectAnswerText(q);
+    const stepsHtml = Array.isArray(q.steps) && q.steps.length
+      ? `<ul class="explain-steps">${q.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`
+      : "";
+    const errHtml = q.err ? `<div class="explain-err">⚠ 易错点：${escapeHtml(q.err)}</div>` : "";
     feedbackHtml = `<div class="explain-box ${result.ok ? "ok" : "bad"}">
       <div class="explain-head">${result.ok ? "✓ 回答正确" : `✗ 回答错误 · 正确答案：${ansText}`}</div>
       <div>${q.explain || ""}</div>
+      ${stepsHtml}
+      ${errHtml}
       ${q.doubt ? `<div class="doubt-note">⚠ 待核对：${q.doubt}</div>` : ""}
     </div>`;
     if (ctx === "level") {
@@ -3065,11 +3113,14 @@ function renderQuestionCard(q) {
   const doubtTag = q.doubt ? `<span class="tag tag-doubt" title="${escapeHtml(q.doubt)}">⚠ 待核对</span>` : "";
 
   let bodyHtml = "";
+  let toggleLabel = "";
   if (isObjectiveQuestion(q)) {
     bodyHtml = renderObjectiveBody(q, "level");
   } else if (q.type === "fill") {
     bodyHtml = `<div class="q-stem">${renderFillText(q, false)}</div>` +
+      (q.answerHtml ? `<div class="q-ans-box collapsed" id="ans-${q.id}">${q.answerHtml}</div>` : "") +
       (q.doubt ? `<div class="doubt-note" style="margin-bottom:8px;">⚠ 待核对：${q.doubt}</div>` : "");
+    if (q.answerHtml) toggleLabel = "👁 查看解析与易错点";
   } else {
     const svgHtml = q.diagramId ? `<div class="svg-wrap">${getDiagramSVG(q.diagramId)}</div>` : "";
     bodyHtml = `
@@ -3080,6 +3131,7 @@ function renderQuestionCard(q) {
         ${q.doubt ? `<div class="doubt-note">⚠ 待核对：${q.doubt}</div>` : ""}
       </div>
     `;
+    toggleLabel = `👁 查看标准答案${q.diagramId ? "与矢量图" : ""}`;
   }
 
   return `<div class="q-card ${isM ? 'is-mastered' : ''}" data-qid="${q.id}">
@@ -3096,9 +3148,9 @@ function renderQuestionCard(q) {
     </div>
     ${bodyHtml}
     ${q.tip ? `<div class="q-tip">💡 一句话记忆：${q.tip}</div>` : ""}
-    ${(q.type === "short" || q.type === "draw") ? `
+    ${toggleLabel ? `
       <div class="q-actions">
-        <button class="btn btn-sm" data-toggle-ans="${q.id}">👁 查看标准答案${q.type === 'draw' ? '与矢量图' : ''}</button>
+        <button class="btn btn-sm" data-toggle-ans="${q.id}" data-open-label="${toggleLabel}">${toggleLabel}</button>
       </div>
     ` : ""}
   </div>`;
@@ -3280,7 +3332,7 @@ function renderExamView() {
                 ? q.parts.map((seg, i) => i % 2 === 0 ? seg : (isRev ? `<span class="blank-slot">${seg}</span>` : `<span class="blank-slot hidden-ans">${seg}</span>`)).join("")
                 : q.stem}
             </div>
-            ${isRev && q.type !== "fill" ? `<div class="q-ans-box">${svgHtml}${q.answerHtml}</div>` : ""}
+            ${isRev && (q.type !== "fill" || q.answerHtml) ? `<div class="q-ans-box">${svgHtml}${q.answerHtml || ""}</div>` : ""}
             ${isRev && q.doubt ? `<div class="doubt-note">⚠ 待核对：${q.doubt}</div>` : ""}
             <div class="q-actions">
               <button class="btn btn-sm" data-exam-rev="${q.id}">${isRev ? '隐藏答案' : '👁 核对答案'}</button>
@@ -3359,9 +3411,15 @@ function renderWrongBookView() {
           const objOptsHtml = q.type === "choice"
             ? `<div style="margin:6px 0 8px;font-size:13.5px;color:var(--muted);">${q.options.map((o, i) => `<div><strong>${choiceLetter(i)}.</strong> ${escapeHtml(o)}</div>`).join("")}</div>`
             : "";
+          const objStepsHtml = isObj && Array.isArray(q.steps) && q.steps.length
+            ? `<ul class="explain-steps">${q.steps.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ul>`
+            : "";
+          const objErrHtml = isObj && q.err ? `<div class="explain-err">⚠ 易错点：${escapeHtml(q.err)}</div>` : "";
           const objAnsHtml = isObj
-            ? `<p><strong>正确答案：${formatCorrectAnswerText(q)}</strong></p><p style="margin-top:4px;">${q.explain || ""}</p>${q.doubt ? `<div class="doubt-note">⚠ 待核对：${q.doubt}</div>` : ""}`
-            : `${svgHtml}${q.answerHtml}${q.doubt ? `<div class="doubt-note">⚠ 待核对：${q.doubt}</div>` : ""}`;
+            ? `<p><strong>正确答案：${formatCorrectAnswerText(q)}</strong></p><p style="margin-top:4px;">${q.explain || ""}</p>${objStepsHtml}${objErrHtml}${q.doubt ? `<div class="doubt-note">⚠ 待核对：${q.doubt}</div>` : ""}`
+            : `${svgHtml}${q.answerHtml || ""}${q.doubt ? `<div class="doubt-note">⚠ 待核对：${q.doubt}</div>` : ""}`;
+          const hasWans = q.type !== "fill" || !!q.answerHtml;
+          const wansLabel = q.type === "fill" ? "👁 查看解析与易错点" : "👁 查看标准答案";
           return `<div class="q-card" style="border-color:rgba(251,113,133,0.38);">
             <div class="q-top">
               <div class="q-badges">
@@ -3377,9 +3435,9 @@ function renderWrongBookView() {
             <div class="q-stem">${q.type === "fill" ? renderFillText(q, false) : escapeHtml(q.stem)}</div>
             ${q.code ? `<pre class="q-code"><code>${escapeHtml(q.code)}</code></pre>` : ""}
             ${objOptsHtml}
-            ${q.type !== "fill" ? `<div class="q-ans-box collapsed" id="wans-${q.id}">${objAnsHtml}</div>` : ""}
+            ${hasWans ? `<div class="q-ans-box collapsed" id="wans-${q.id}">${objAnsHtml}</div>` : ""}
             ${q.tip ? `<div class="q-tip">💡 一句话记忆：${q.tip}</div>` : ""}
-            ${q.type !== "fill" ? `<div class="q-actions"><button class="btn btn-sm" data-toggle-wans="${q.id}">👁 查看标准答案</button></div>` : ""}
+            ${hasWans ? `<div class="q-actions"><button class="btn btn-sm" data-toggle-wans="${q.id}" data-open-label="${wansLabel}">${wansLabel}</button></div>` : ""}
           </div>`;
         }).join("") : `<div class="q-card" style="text-align:center;color:var(--green);font-weight:700;">🎉 全部错题已清空！</div>`}
       </div>
@@ -3434,7 +3492,7 @@ function renderWrongBookView() {
                 ? q.parts.map((seg, i) => i % 2 === 0 ? seg : (isRev ? `<span class="blank-slot">${seg}</span>` : `<span class="blank-slot hidden-ans">${seg}</span>`)).join("")
                 : q.stem}
             </div>
-            ${isRev && q.type !== "fill" ? `<div class="q-ans-box">${svgHtml}${q.answerHtml}</div>` : ""}
+            ${isRev && (q.type !== "fill" || q.answerHtml) ? `<div class="q-ans-box">${svgHtml}${q.answerHtml || ""}</div>` : ""}
             <div class="q-actions">
               <button class="btn btn-sm" data-wexam-rev="${q.id}">${isRev ? '隐藏答案' : '👁 核对答案'}</button>
               <div style="display:flex;gap:6px;">
@@ -3699,13 +3757,13 @@ document.addEventListener("click", (e) => {
     return;
   }
 
-  // Toggle short/draw answer
+  // Toggle short/calc/draw/fill answer
   const ansBtn = e.target.closest("[data-toggle-ans]");
   if (ansBtn) {
     const box = document.getElementById("ans-" + ansBtn.dataset.toggleAns);
     if (box) {
       const collapsed = box.classList.toggle("collapsed");
-      ansBtn.textContent = collapsed ? "👁 查看标准答案" : "▲ 收起答案";
+      ansBtn.textContent = collapsed ? (ansBtn.dataset.openLabel || "👁 查看标准答案") : "▲ 收起解析";
     }
     return;
   }
@@ -3857,7 +3915,7 @@ document.addEventListener("click", (e) => {
     const box = document.getElementById("wans-" + twAns.dataset.toggleWans);
     if (box) {
       const collapsed = box.classList.toggle("collapsed");
-      twAns.textContent = collapsed ? "👁 查看标准答案" : "▲ 收起答案";
+      twAns.textContent = collapsed ? (twAns.dataset.openLabel || "👁 查看标准答案") : "▲ 收起解析";
     }
     return;
   }
