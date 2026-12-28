@@ -1,4 +1,4 @@
-// ==================== 物联网通信技术复习题库（同步自 iot-quest：6 关 28 题） ====================
+// ==================== 物联网通信技术复习题库（iot-quest 28 题 + 教材蓝笔填空新增 23 题 = 6 关 51 题） ====================
 (function () {
   // ---------- 矢量参考图 ----------
   const box = (x, y, w, h, lines, stroke, fill) => {
@@ -121,72 +121,70 @@
     "id": 2,
     "short": "短距三兄弟",
     "title": "第 2 关：短距离无线：蓝牙、ZigBee、WiFi 三兄弟",
-    "subtitle": "蓝牙 / ZigBee / WiFi 对比、Ad-Hoc 七特点、蓝牙跳频与 WiFi 拓扑/AP",
-    "estMin": 12,
+    "subtitle": "蓝牙/ZigBee/WiFi 对比、蓝牙频道与跳频、Ad-Hoc 特点与对等关系、无线路由器与 AP",
+    "estMin": 15,
     "mantras": [
-      "距离：WiFi&gt;ZigBee&gt;蓝牙",
-      "功耗：WiFi&gt;蓝牙&gt;ZigBee",
-      "速率：WiFi&gt;ZigBee&gt;蓝牙",
-      "标准：802.15.1 / 802.15.4 / 802.11",
-      "Ad-Hoc 七条特点",
-      "<strong>总口诀：</strong>距离、速率都是 WiFi 第一；功耗 ZigBee 最低（蓝牙中、WiFi 最高）；蓝牙 802.15.1、ZigBee 802.15.4、WiFi 802.11。Ad-Hoc：无中心、动态拓扑、带宽/能量受限、多跳、自主性、安全差、单向信道。"
+      "距离：WiFi&gt;ZigBee&gt;蓝牙；功耗：WiFi&gt;蓝牙&gt;ZigBee；速率：WiFi&gt;ZigBee&gt;蓝牙",
+      "标准：802.15.1 / 802.15.4 / 802.11；无线路由器内置无线 AP 功能",
+      "蓝牙：跳频 79 频道 × 1MHz；蓝牙 4.0：40 频道 × 2MHz 间距",
+      "Ad-Hoc：临时快速自组网、节点平等（既是终端又是路由），七条特点",
+      "<strong>总口诀：</strong>距离、速率都是 WiFi 第一；功耗 ZigBee 最低（蓝牙中、WiFi 最高）；蓝牙 79×1MHz / 4.0 用 40×2MHz；Ad-Hoc 节点平等、无中心、动态拓扑、带宽/能量受限、多跳、自主性、安全差、单向信道。"
     ]
   },
   {
     "id": 3,
     "short": "蜂窝移动通信",
-    "title": "第 3 关：蜂窝移动通信：为什么小区长成六边形",
-    "subtitle": "六边形小区原理、大区制 vs 小区制对比",
-    "estMin": 8,
+    "title": "第 3 关：蜂窝移动通信：小区制、CDMA 与 4G 制式",
+    "subtitle": "六边形小区原理、大区制 vs 小区制、CDMA 扩频多址与 4G（TD-LTE / FDD-LTE）",
+    "estMin": 10,
     "mantras": [
       "六边形：面积最大、无缝、基站最少、便于复用",
-      "大区制：1 基站、容量小（集群）",
-      "小区制：每小格 1 基站、容量大（蜂窝）",
-      "小区制功率小、干扰小",
-      "<strong>总口诀：</strong>六边形=最接近圆的「能拼接」图形：面积最大、无缝覆盖、基站最少、便于频率复用。大区制一基站长天线大功率容量小（集群）；小区制多基站小功率大容量（蜂窝）。"
+      "小区制：将整个服务区划为若干小无线区，负责本区移动通信联络与控制",
+      "CDMA = 扩频多址数字式通信技术（可用于 2G/3G 任意协议）",
+      "4G 两种制式：TD-LTE 和 FDD-LTE",
+      "<strong>总口诀：</strong>六边形最接近圆且无缝拼接；大区制 1 基站大功率小容量（集群），小区制划整个服务区、多基站小功率大容量（蜂窝）；CDMA=扩频多址；4G=TD-LTE + FDD-LTE。"
     ]
   },
   {
     "id": 4,
     "short": "RFID 技术",
-    "title": "第 4 关：RFID：隔空认人认货的射频身份证",
-    "subtitle": "电磁反向散射耦合、RFID 组成与原理、耦合方式、天线谐振与二代证",
-    "estMin": 12,
+    "title": "第 4 关：RFID：系统组成、频段距离与耦合原理",
+    "subtitle": "RFID 三组成、低/高频典型频率、超高频距离、变压器模型、谐振电路与二代证",
+    "estMin": 16,
     "mantras": [
-      "标签 + 读写器 + 后端系统",
-      "电感耦合（近场）/ 反向散射（远场）",
-      "负载调制：改阻抗→改反射",
-      "读串标并（天线谐振）",
-      "<strong>总口诀：</strong>标签（天线+芯片）、读写器（射频+控制+天线）、后端系统；读写器发场→标签取能→负载调制回传→读写器解调→后台处理。电感耦合=低频高频近场，反向散射=UHF微波远场；读串标并。"
+      "三组成（教材填空）：电子标签 + 读写器 + 系统高层",
+      "典型频段与距离：低频 125KHz；高频 6.75 / 13.56 / 27.125MHz；超高频距离 3~5m",
+      "电感耦合 = 变压器模型：初级=读写器一方天线，次级=射频标签一方天线",
+      "读串标并（天线谐振）；反向散射=负载调制改反射波",
+      "<strong>总口诀：</strong>组成=电子标签+读写器+系统高层；频段记 125KHz / 6.75·13.56·27.125MHz / UHF 3~5m；变压器初级读写器、次级标签；读串标并；二代证 13.56MHz / ISO 14443。"
     ]
   },
   {
     "id": 5,
-    "short": "组网与 NB-IoT",
-    "title": "第 5 关：蓝牙组网与 NB-IoT：一主七从、多网互连、三种借房",
-    "subtitle": "微微网与散射网、FFD vs RFD、NB-IoT 三种部署模式",
-    "estMin": 10,
+    "short": "组网与 LPWAN",
+    "title": "第 5 关：蓝牙组网、LoRa 与 NB-IoT 核心考点",
+    "subtitle": "微微网/散射网、FFD vs RFD、LoRa 线性扩频与循环纠错、NB-IoT 特点/部署/MME",
+    "estMin": 15,
     "mantras": [
-      "微微网：1 主 + 7 活动从",
-      "散射网：多个微微网互连",
-      "FFD 能组网，RFD 只能当终端",
-      "NB-IoT：独立/保护带/带内，180kHz",
-      "<strong>总口诀：</strong>微微网 1 主 7 从（主设备给时钟与跳频），多网互连成散射网；FFD 可做协调器/路由器、和谁都能通信，RFD 只能作终端且只能找 FFD；NB-IoT 三模式：独立（重耕 GSM）、保护带（用 LTE 保护带）、带内（占 LTE 一个 PRB），均 180kHz。"
+      "微微网：1 主 + 7 从（教材填空官方答案 8 台活动设备）；多网互连 = 散射网",
+      "FFD 能组网，RFD 只能当终端；LoRa = 线性扩频 + 循环纠错编码",
+      "NB-IoT 四大特点：广覆盖、低功耗、低成本、大连接；MME 负责信令处理",
+      "NB-IoT 三种部署（180kHz）：独立部署、保护频段部署、频段带内部署",
+      "<strong>总口诀：</strong>微微网 1 主 7 从共 8 台活动设备；LoRa 线性扩频 + 循环纠错编码；NB-IoT 广覆盖/低功耗/低成本/大连接，三部署（独立/保护频段/频段带内），MME 管信令。"
     ]
   },
   {
     "id": 6,
     "short": "ZigBee 设计",
-    "title": "第 6 关：ZigBee 与系统设计：两道大题拿分模板",
-    "subtitle": "智能仓储与体温监测两道设计大题模板、ZigBee 原语与协议分层",
-    "estMin": 16,
+    "title": "第 6 关：ZigBee 协议栈、地址分配与系统设计",
+    "subtitle": "四层协议栈、数据/管理实体、父节点动态分配 16 位地址、原语与两道设计大题",
+    "estMin": 18,
     "mantras": [
-      "原语：请求/指示/响应/确认",
-      "联盟定网络层+应用层；802.15.4 定物理层+MAC",
-      "设计题万能三层框架",
-      "仓储：RFID+LED+环境传感器",
-      "体温：腕带(RFD)+路由+协调器+网关",
-      "<strong>总口诀：</strong>原语四步：请求→指示→响应→确认；ZigBee 联盟=网络层+应用层，802.15.4=物理层+MAC。设计题一律「感知层—网络层—应用层 + 协调器/路由器/终端」，再按题目填传感器和报警。"
+      "四层次：物理层、数据链路层、网络层、应用层；每层有数据实体 + 管理实体",
+      "802.15.4 定义物理层 + 数据链路层（MAC）；ZigBee 联盟制定网络层 + 应用层",
+      "16 位网络地址由父节点动态分配；父节点给首个关联路由器分比自己大 1 的地址",
+      "原语四步：请求→指示→响应→确认；设计题万能三层框架（感知/网络/应用）",
+      "<strong>总口诀：</strong>四层=物/数链/网/应，每层数据+管理实体；802.15.4 管底两层，联盟管顶两层；16 位地址父节点分，首个路由器地址 +1；设计大题一律三层框图 + 协调器/路由器/终端。"
     ]
   }
 ];
@@ -218,16 +216,16 @@
     "level": 1,
     "type": "fill",
     "num": "填空 1",
-    "src": "原卷 · 广义调制",
+    "src": "原卷 / 蓝笔 #2 · 广义调制",
     "parts": [
       "调制是指把信号转换成适合在信道中传输的形式的一种过程。广义调制分为",
       "基带调制",
       "和",
-      "带通调制（频带调制）",
+      "带通调制（频带/载波调制）",
       "。"
     ],
-    "tip": "把信号「搬上车」的两种方式：不搬频率的基带调制，和搬到高频的带通（频带）调制。",
-    "answerHtml": "<ol><li>调制：把信号转换成适合信道传输的形式的过程。</li><li>广义调制分两类：基带调制、带通调制（也叫频带调制）。</li><li>基带调制：不搬频谱，只做码型变换（如基带传输中的码型编码）。</li><li>带通调制：把基带信号搬移到高频载波上（调幅/调频/调相、ASK/FSK/PSK 等）。</li></ol><div class=\"explain-err\">⚠ 易错点：第二个空写「带通调制」或「频带调制」都行；别写成「模拟调制/数字调制」（那是按信号类型分）。</div>"
+    "tip": "把信号「搬上车」的两种方式：不搬频率的基带调制，和搬到高频的带通（频带/载波）调制。",
+    "answerHtml": "<ol><li>调制：把信号转换成适合信道传输的形式的过程。</li><li>广义调制分两类：基带调制、带通调制（教材官方答案写作「基带、频带（载波）」）。</li><li>基带调制：不搬频谱，只做码型变换（如基带传输中的码型编码）。</li><li>带通调制：把基带信号搬移到高频载波上（调幅/调频/调相、ASK/FSK/PSK 等）。</li></ol><div class=\"explain-err\">⚠ 易错点：若题干已印「____调制和____调制」，则填「基带」「频带（载波）」或「带通」均可；别写成「模拟调制/数字调制」。</div>"
   },
   {
     "id": "IOT-1-4",
@@ -372,6 +370,66 @@
     "answerHtml": "<ol><li>蓝牙无线收发器由锁相环、发送模块、接收模块等组成。</li><li>发送部分：倍频器 + 压控振荡器（VCO）直接调制；接收部分：低噪声放大器、混频器、中频放大、鉴频器等。</li><li>功能：调制/解调、帧定时恢复、跳频，收发分时（半双工）。</li></ol><div class=\"explain-err\">⚠ 易错点：填「发送模块、接收模块」（写「发送部分/接收部分」也算对）；不要填「天线、电池」。</div>"
   },
   {
+    "id": "IOT-B10",
+    "level": 2,
+    "type": "fill",
+    "num": "蓝笔 #10",
+    "src": "教材第4章 · 原第1题",
+    "parts": [
+      "蓝牙使用",
+      "跳频",
+      "技术，将传输的数据分割成数据包，通过 79 个指定的蓝牙频道分别传输数据包。每个频道的频宽为",
+      "1MHz",
+      "。蓝牙 4.0 使用",
+      "2MHz",
+      "间距，可容纳 40 个频道。"
+    ],
+    "tip": "经典蓝牙：跳频 + 79 频道 × 1MHz；蓝牙 4.0（BLE）：40 频道 × 2MHz 间距（总宽约 80MHz）。",
+    "answerHtml": "<ol><li>蓝牙在 2.4GHz ISM 频段采用跳频技术（FHSS）抵抗干扰。</li><li>经典蓝牙划分 79 个频道，每个频道频宽 1MHz（79 × 1MHz ≈ 79MHz）。</li><li>蓝牙 4.0（低功耗蓝牙 BLE）改为 2MHz 频道间距，可容纳 40 个频道（40 × 2MHz = 80MHz）。</li></ol><div class=\"explain-err\">⚠ 易错点：别把 1MHz 和 2MHz 写反——经典蓝牙 79 个窄道（1MHz），蓝牙 4.0 40 个宽道（2MHz）。</div>"
+  },
+  {
+    "id": "IOT-B21",
+    "level": 2,
+    "type": "fill",
+    "num": "蓝笔 #21",
+    "src": "教材第6章 · 原第7题",
+    "parts": [
+      "在 Ad-Hoc 模式下，WLAN 设备具有",
+      "平等",
+      "的通信关系，每个设备既是数据交互的终端也作为数据传输的路由，不需要 AP 的支持。"
+    ],
+    "tip": "Ad-Hoc 没有中心 AP，所有设备平起平坐（平等关系），既是终端又是路由。",
+    "answerHtml": "<ol><li>Ad-Hoc（自组网）为无中心分布式结构，所有 WLAN 站点地位平等、对等直连。</li><li>每个节点既充当数据终端，又承担路由转发功能，不依赖无线 AP。</li></ol><div class=\"explain-err\">⚠ 易错点：教材官方参考答案填「平等」，别写成「主从」。</div>"
+  },
+  {
+    "id": "IOT-B22",
+    "level": 2,
+    "type": "fill",
+    "num": "蓝笔 #22",
+    "src": "教材第6章 · 原第8题",
+    "parts": [
+      "",
+      "Ad Hoc",
+      "是一种特殊场合下的能够临时快速自组网的移动通信技术。"
+    ],
+    "tip": "看到「特殊场合 + 临时快速自组网」就是 Ad Hoc。",
+    "answerHtml": "<ol><li>Ad Hoc（自组织网络）无需预先架设基站/AP 等固定设施，可在救灾、军事、野外等特殊场合临时快速组网。</li><li>各移动节点自动发现邻居并多跳路由。</li></ol><div class=\"explain-err\">⚠ 易错点：注意拼写为「Ad Hoc」（或 Ad-Hoc）。</div>"
+  },
+  {
+    "id": "IOT-B23",
+    "level": 2,
+    "type": "fill",
+    "num": "蓝笔 #23",
+    "src": "教材第6章 · 原第9题",
+    "parts": [
+      "",
+      "无线路由器",
+      "本身内置无线 AP 的功能。"
+    ],
+    "tip": "家用无线路由器 = 路由器 + 交换机 + 内置无线 AP。",
+    "answerHtml": "<ol><li>无线路由器在普通路由器基础上集成了无线接入点（AP）功能，可直接为手机、电脑提供 Wi-Fi 接入。</li><li>单纯的无线 AP 只负责有线/无线桥接，不带路由拨号功能。</li></ol><div class=\"explain-err\">⚠ 易错点：填「无线路由器」，不要只写「路由器」或「交换机」。</div>"
+  },
+  {
     "id": "IOT-3-1",
     "level": 3,
     "type": "short",
@@ -390,6 +448,52 @@
     "stem": "移动通信技术中，大区制和小区制有什么区别？",
     "tip": "大区一基站长天线大功率容量小（集群）；小区多基站小功率大容量（蜂窝）。",
     "answerHtml": "<div class=\"pts-row\"><span class=\"pt-chip\">基站数量：1 个 vs 每小区 1 个</span><span class=\"pt-chip\">容量：小（集群） vs 大（蜂窝）</span><span class=\"pt-chip\">天线/功率：高、大 vs 低、小</span></div><p style=\"margin-bottom:6px;\"><strong>一句话读懂：</strong>大区制是村里一个大喇叭喊全村；小区制是每栋楼一个小喇叭，不用喊那么大声，还能同时说不同的事。</p><p style=\"margin-bottom:8px;\"><strong>参考结论：</strong><span style=\"color:var(--green);font-weight:700;\">基站数量、容量、天线与功率三方面不同：大区制 1 个基站长天线大功率、容量小（集群）；小区制多基站小功率、容量大（蜂窝）。</span></p><ol><li>基站数量：大区制——一个服务区内只有一个基站，负责全区的移动通信联络和控制；小区制——把服务区划分为若干小无线区，每个小无线区各设一个基站，负责本小区。</li><li>容量：大区制容量比较小，也叫集群移动通信；小区制容量比较大，也叫蜂窝移动通信（频率可以复用）。</li><li>天线与功率：大区制要求基站天线架得高、发射功率大；小区制移动台和基站的发射功率减小，同时减小了相互干扰。</li><li>补充：大区制覆盖半径大（30~50km）；小区制半径小、支持越区切换和漫游。</li></ol><div class=\"memo-box\"><strong>🧠 背诵版：</strong>大区一基站长天线大功率容量小（集群）；小区多基站小功率大容量（蜂窝）。</div><div class=\"explain-err\">⚠ 易错点：「大区制=集群、小区制=蜂窝」要写上；功率关系别写反（大区大、小区小）。</div>"
+  },
+  {
+    "id": "IOT-B30",
+    "level": 3,
+    "type": "fill",
+    "num": "蓝笔 #30",
+    "src": "教材第8章 · 原第3题",
+    "parts": [
+      "小区制是将",
+      "整个服务区",
+      "划分为若干小无线区，每个小无线区域分别设置一个基站，负责本区的",
+      "移动通信",
+      "的联络和控制。"
+    ],
+    "tip": "小区制定义原文：切分「整个服务区」→ 每小区设 1 基站 → 负责本区「移动通信」的联络与控制。",
+    "answerHtml": "<ol><li>小区制（蜂窝移动通信）：将整个服务区划分为若干小无线区（小区），每个小区设一个基站。</li><li>各基站负责本小区内移动通信的联络和控制，支持频率复用与越区切换。</li></ol><div class=\"explain-err\">⚠ 易错点：按教材原文填「整个服务区」「移动通信」。</div>"
+  },
+  {
+    "id": "IOT-B31",
+    "level": 3,
+    "type": "fill",
+    "num": "蓝笔 #31",
+    "src": "教材第8章 · 原第5题",
+    "parts": [
+      "CDMA 是指一种",
+      "扩频多址",
+      "数字式通信技术，通过独特的代码序列建立信道，可用于第二代和第三代移动通信技术中的任何一种协议。"
+    ],
+    "tip": "CDMA（码分多址）= 扩频 + 多址，用不同地址码区分用户信道。",
+    "answerHtml": "<ol><li>CDMA（Code Division Multiple Access，码分多址）是一种基于扩频通信的扩频多址数字通信技术。</li><li>通过给不同用户分配相互正交的独特伪随机码序列区分信道，抗干扰强、保密性好，广泛应用于 2G（IS-95）和 3G（WCDMA、CDMA2000、TD-SCDMA）。</li></ol><div class=\"explain-err\">⚠ 易错点：教材官方参考答案填「扩频多址」，别漏「扩频」二字。</div>"
+  },
+  {
+    "id": "IOT-B32",
+    "level": 3,
+    "type": "fill",
+    "num": "蓝笔 #32",
+    "src": "教材第8章 · 原第6题",
+    "parts": [
+      "第四代移动通信技术发展到今天，包括",
+      "TD-LTE",
+      "和",
+      "FDD-LTE",
+      "两种制式。"
+    ],
+    "tip": "4G LTE 两大制式：时分双工 TD-LTE + 频分双工 FDD-LTE。",
+    "answerHtml": "<ol><li>TD-LTE（时分双工 LTE）：上下行在同一频段不同时隙传输，频谱利用灵活，适合非对称业务。</li><li>FDD-LTE（频分双工 LTE）：上下行使用对称的不同频段同时传输，覆盖广、适合高速移动。</li></ol><div class=\"explain-err\">⚠ 易错点：记清两个全称缩写「TD-LTE」「FDD-LTE」（顺序可互换）。</div>"
   },
   {
     "id": "IOT-4-1",
@@ -416,7 +520,7 @@
     "level": 4,
     "type": "fill",
     "num": "填空 3",
-    "src": "原卷 · RFID 耦合方式",
+    "src": "原卷 / 蓝笔 #13 · RFID 耦合方式",
     "parts": [
       "在 RFID 系统中，读写器与电子标签之间能量与数据的传递都是利用耦合元件实现的，RFID 系统中的耦合方式有两种：",
       "电感耦合",
@@ -425,14 +529,14 @@
       "。"
     ],
     "tip": "低频/高频用「线圈变压器」式的电感耦合（近场），超高频/微波用「照光反射」式的反向散射耦合（远场）。",
-    "answerHtml": "<ol><li>电感耦合：类似变压器模型，靠交变磁场耦合，工作于低频/高频（典型 13.56MHz），距离近（cm 级）。</li><li>电磁反向散射耦合：靠电磁波反射，工作于 UHF/微波（860~960MHz、2.45GHz 等），距离远（m 级）。</li><li>顺序可互换，两个都要写。</li></ol><div class=\"explain-err\">⚠ 易错点：写「电感耦合」「电磁反向散射耦合」（或反向散射耦合）；别写成「电容耦合/电阻耦合」。</div>"
+    "answerHtml": "<ol><li>电感耦合：类似变压器模型，靠交变磁场耦合，工作于低频/高频（典型 13.56MHz），距离近（cm 级）。</li><li>电磁反向散射耦合（教材官方参考答案亦写作「电磁散射反向耦合」）：靠电磁波反射，工作于 UHF/微波（860~960MHz、2.45GHz 等），距离远（m 级）。</li><li>顺序可互换，两个都要写。</li></ol><div class=\"explain-err\">⚠ 易错点：写「电感耦合」「电磁反向散射耦合」（或「电磁散射反向耦合」）；别写成「电容耦合/电阻耦合」。</div>"
   },
   {
     "id": "IOT-4-4",
     "level": 4,
     "type": "fill",
     "num": "填空 15",
-    "src": "原卷 · RFID 天线电路",
+    "src": "原卷 / 蓝笔 #17·18 · RFID 天线电路",
     "parts": [
       "RFID 读写器天线电路一般采用",
       "串联谐振",
@@ -460,14 +564,90 @@
     "answerHtml": "<ol><li>工作频率：13.56MHz（高频 HF）。</li><li>标准：ISO/IEC 14443（Type B），也叫非接触式 IC 卡标准。</li><li>同频段的还有公交卡、校园卡（M1 卡用 ISO/IEC 14443 Type A）。</li></ol><div class=\"explain-err\">⚠ 易错点：频率写 13.56MHz；标准写 ISO/IEC 14443（写 14443-B / Type B 更完整）。</div>"
   },
   {
+    "id": "IOT-B12",
+    "level": 4,
+    "type": "fill",
+    "num": "蓝笔 #12",
+    "src": "教材第5章 · 原第4题",
+    "parts": [
+      "RFID 系统通常由",
+      "电子标签",
+      "、",
+      "读写器",
+      "和",
+      "系统高层",
+      "三部分组成。"
+    ],
+    "tip": "RFID 系统三大件（教材填空原文）：电子标签 + 读写器 + 系统高层。",
+    "answerHtml": "<ol><li>电子标签（射频标签）：附着在被识别物体上，存放唯一标识和属性数据。</li><li>读写器：通过射频信号读取或写入标签信息。</li><li>系统高层（后端应用系统/中间件与数据库）：对采集的数据进行管理与业务处理。</li></ol><div class=\"explain-err\">⚠ 易错点：教材官方参考答案第 3 空明确写作「系统高层」，填空题优先写「系统高层」。</div>"
+  },
+  {
+    "id": "IOT-B14",
+    "level": 4,
+    "type": "fill",
+    "num": "蓝笔 #14",
+    "src": "教材第5章 · 原第12题",
+    "parts": [
+      "低频 RFID 系统典型的工作频率是",
+      "125KHz",
+      "。"
+    ],
+    "tip": "低频 RFID 最典型频率 = 125KHz（近距离、可穿透水/金属以外的液体与动物组织）。",
+    "answerHtml": "<ol><li>低频（LF，30~300KHz）RFID 系统最典型的工作频率为 125KHz（另常见 134.2KHz）。</li><li>采用电感耦合，识别距离短，常用于动物识别、门禁钥匙扣。</li></ol><div class=\"explain-err\">⚠ 易错点：注意单位是 KHz（不是 MHz），教材官方答案直接写「125KHz」。</div>"
+  },
+  {
+    "id": "IOT-B15",
+    "level": 4,
+    "type": "fill",
+    "num": "蓝笔 #15",
+    "src": "教材第5章 · 原第13题",
+    "parts": [
+      "高频 RFID 系统典型的工作频率是",
+      "6.75MHz、13.56MHz 和 27.125MHz",
+      "。"
+    ],
+    "tip": "高频 RFID 三个典型频点（以 13.56 为中心翻倍/折半）：6.75MHz、13.56MHz 和 27.125MHz。",
+    "answerHtml": "<ol><li>高频（HF，3~30MHz）RFID 系统典型工作频率包括 6.75MHz、13.56MHz 和 27.125MHz。</li><li>其中 13.56MHz 应用最广（二代身份证、公交卡、校园卡），6.75MHz 约其一半，27.125MHz 约其两倍。</li></ol><div class=\"explain-err\">⚠ 易错点：教材官方参考答案给全了 3 个频点「6.75MHz、13.56MHz 和 27.125MHz」，不要只记 13.56MHz 而漏掉另外两个！</div>"
+  },
+  {
+    "id": "IOT-B16",
+    "level": 4,
+    "type": "fill",
+    "num": "蓝笔 #16",
+    "src": "教材第5章 · 原第14题",
+    "parts": [
+      "超高频 RFID 系统的识别距离一般为",
+      "3~5m",
+      "。"
+    ],
+    "tip": "超高频（UHF）RFID 一般识别距离：3~5m（远场电磁反向散射耦合）。",
+    "answerHtml": "<ol><li>超高频（UHF，860~960MHz）采用电磁反向散射耦合，读取速度快、支持多标签群读。</li><li>按教材标准口径，其一般识别距离为 3~5m（适用于仓储物流、供应链管理）。</li></ol><div class=\"explain-err\">⚠ 易错点：记住教材数字「3~5m」，别写成 cm 级。</div>"
+  },
+  {
+    "id": "IOT-B19",
+    "level": 4,
+    "type": "fill",
+    "num": "蓝笔 #19",
+    "src": "教材第5章 · 原第25题",
+    "parts": [
+      "电感耦合式系统的工作模型类似于变压器模型。其中变压器的初级和次级线圈分别是",
+      "读写器一方的天线",
+      "和",
+      "射频标签一方的天线",
+      "。"
+    ],
+    "tip": "变压器模型：主动发能量的初级 = 读写器一方的天线；感应取能的次级 = 射频标签一方的天线。",
+    "answerHtml": "<ol><li>初级线圈：读写器一方的天线（通入交变电流，产生高频交变磁场）。</li><li>次级线圈：射频标签一方的天线（在交变磁场中感应出电动势，供标签芯片工作）。</li><li>两者通过互感 M 实现能量与数据的近场耦合。</li></ol><div class=\"explain-err\">⚠ 易错点：初级/次级顺序千万别写反：初级是读写器天线，次级是射频标签天线。</div>"
+  },
+  {
     "id": "IOT-5-1",
     "level": 5,
     "type": "short",
     "num": "补充⑧",
     "src": "补充高频 · 微微网与散射网",
     "stem": "什么是微微网和散射网？它们的作用分别是什么？",
-    "tip": "一主七从成微微网（主设备给时钟和跳频）；多网互连成散射网（扩覆盖、增容量）。",
-    "answerHtml": "<div class=\"pts-row\"><span class=\"pt-chip\">微微网=1 主 + 7 活动从</span><span class=\"pt-chip\">主设备给时钟/跳频</span><span class=\"pt-chip\">散射网=多个微微网互连（共享设备）</span><span class=\"pt-chip\">作用：扩覆盖/增容量</span></div><p style=\"margin-bottom:6px;\"><strong>一句话读懂：</strong>一个主人带 7 个跟班是一个微微网；几个这样的群互相连起来、有人身兼两群成员，就是散射网。</p><p style=\"margin-bottom:8px;\"><strong>参考结论：</strong><span style=\"color:var(--green);font-weight:700;\">微微网=1 个主设备+最多 7 个活动从设备的蓝牙基本网；散射网=多个微微网通过共享设备互连。</span></p><ol><li>微微网（Piconet）：蓝牙的基本组网单元，由 1 个主设备（Master）和最多 7 个活动从设备（Slave）组成；主设备提供时钟和跳频序列，所有通信经主设备转发。</li><li>微微网的作用：在约 10m 范围内把手机、耳机、传感器等连成无线个域网（WPAN），实现点对多点通信。</li><li>散射网（Scatternet）：多个微微网通过共享（桥接）设备互连而成；桥接设备可在一个微微网中作主设备、在另一个中作从设备；各微微网有独立的跳频序列。</li><li>散射网的作用：扩展覆盖范围、增加节点数量与总带宽，实现跨微微网通信。</li></ol><div class=\"memo-box\"><strong>🧠 背诵版：</strong>一主七从成微微网（主设备给时钟和跳频）；多网互连成散射网（扩覆盖、增容量）。</div><div class=\"explain-err\">⚠ 易错点：要记住 7 个「活动」从设备（不是 8 也不是 255）；散射网不是新协议，而是多个微微网互连的组网方式。</div>"
+    "tip": "一主七从成微微网（共 8 台活动设备，主设备给时钟和跳频）；多网互连成散射网（扩覆盖、增容量）。",
+    "answerHtml": "<div class=\"pts-row\"><span class=\"pt-chip\">微微网=1 主 + 7 活动从（共 8 台）</span><span class=\"pt-chip\">主设备给时钟/跳频</span><span class=\"pt-chip\">散射网=多个微微网互连（共享设备）</span><span class=\"pt-chip\">作用：扩覆盖/增容量</span></div><p style=\"margin-bottom:6px;\"><strong>一句话读懂：</strong>一个主人带 7 个跟班是一个微微网；几个这样的群互相连起来、有人身兼两群成员，就是散射网。</p><p style=\"margin-bottom:8px;\"><strong>参考结论：</strong><span style=\"color:var(--green);font-weight:700;\">微微网=1 个主设备+最多 7 个活动从设备的蓝牙基本网；散射网=多个微微网通过共享设备互连。</span></p><ol><li>微微网（Piconet）：蓝牙的基本组网单元，由 1 个主设备（Master）和最多 7 个活动从设备（Slave）组成（合计最多 8 台活动设备）；主设备提供时钟和跳频序列，所有通信经主设备转发。</li><li>微微网的作用：在约 10m 范围内把手机、耳机、传感器等连成无线个域网（WPAN），实现点对多点通信。</li><li>散射网（Scatternet）：多个微微网通过共享（桥接）设备互连而成；桥接设备可在一个微微网中作主设备、在另一个中作从设备；各微微网有独立的跳频序列。</li><li>散射网的作用：扩展覆盖范围、增加节点数量与总带宽，实现跨微微网通信。</li></ol><div class=\"memo-box\"><strong>🧠 背诵版：</strong>一主七从成微微网（主设备给时钟和跳频）；多网互连成散射网（扩覆盖、增容量）。</div><div class=\"explain-err\">⚠ 易错点：区分「7 台活动从设备」与「含主设备共 8 台活动设备」（教材第 4 章填空官方答案为 8）；散射网是多个微微网互连的组网方式。</div>"
   },
   {
     "id": "IOT-5-2",
@@ -487,21 +667,101 @@
     "src": "补充高频 · NB-IoT 三种部署模式",
     "stem": "简述 NB-IoT 网络部署的三种模式。",
     "tip": "独立用旧频、保护带用缝、带内借 LTE 一格——都是 180kHz。",
-    "answerHtml": "<div class=\"pts-row\"><span class=\"pt-chip\">独立部署=重耕 GSM 频段</span><span class=\"pt-chip\">保护带=用 LTE 保护带</span><span class=\"pt-chip\">带内=占用 LTE 载波内一个 PRB</span><span class=\"pt-chip\">带宽均 180kHz</span></div><p style=\"margin-bottom:6px;\"><strong>一句话读懂：</strong>给 NB-IoT 找房子：独立部署是买一套新房（重耕旧频段），保护带是住楼道夹缝，带内是跟 LTE 合租一间只占一格。</p><p style=\"margin-bottom:8px;\"><strong>参考结论：</strong><span style=\"color:var(--green);font-weight:700;\">独立部署（重耕 GSM 频段）、保护带部署（用 LTE 保护带）、带内部署（占 LTE 载波内一个 PRB），带宽均为 180kHz。</span></p><ol><li>独立部署（Standalone）：用独立的（重耕 GSM）频段，替换一个 200kHz 的 GSM 载波，与 LTE 不共存，性能最好，适合 GSM 退网重耕。</li><li>保护带部署（Guard-band）：利用 LTE 载波边缘保护带中未使用的资源块（180kHz），不占额外频谱，需避免干扰 LTE。</li><li>带内部署（In-band）：在 LTE 载波内部占用一个资源块（PRB，180kHz），与 LTE 共享频谱，需与 LTE 协调调度。</li><li>三种模式的载波带宽都是 180kHz（与 LTE 一个 PRB 同宽）；NB-IoT 部署在授权频段。</li></ol><div class=\"memo-box\"><strong>🧠 背诵版：</strong>独立用旧频、保护带用缝、带内借 LTE 一格——都是 180kHz。</div><div class=\"explain-err\">⚠ 易错点：独立部署不是「新建运营商」而是重耕 GSM 频段；三种模式名称别写成「室内/室外/增强」。</div>"
+    "answerHtml": "<div class=\"pts-row\"><span class=\"pt-chip\">独立部署=重耕 GSM 频段</span><span class=\"pt-chip\">保护带=用 LTE 保护带</span><span class=\"pt-chip\">带内=占用 LTE 载波内一个 PRB</span><span class=\"pt-chip\">带宽均 180kHz</span></div><p style=\"margin-bottom:6px;\"><strong>一句话读懂：</strong>给 NB-IoT 找房子：独立部署是买一套新房（重耕旧频段），保护带是住楼道夹缝，带内是跟 LTE 合租一间只占一格。</p><p style=\"margin-bottom:8px;\"><strong>参考结论：</strong><span style=\"color:var(--green);font-weight:700;\">独立部署（重耕 GSM 频段）、保护带部署（用 LTE 保护带）、带内部署（占 LTE 载波内一个 PRB），带宽均为 180kHz。</span></p><ol><li>独立部署（Standalone）：用独立的（重耕 GSM）频段，替换一个 200kHz 的 GSM 载波，与 LTE 不共存，性能最好，适合 GSM 退网重耕。</li><li>保护带部署（Guard-band，教材亦称保护频段部署）：利用 LTE 载波边缘保护带中未使用的资源块（180kHz），不占额外频谱，需避免干扰 LTE。</li><li>带内部署（In-band，教材亦称频段带内部署）：在 LTE 载波内部占用一个资源块（PRB，180kHz），与 LTE 共享频谱，需与 LTE 协调调度。</li><li>三种模式的载波带宽都是 180kHz（与 LTE 一个 PRB 同宽）；NB-IoT 部署在授权频段。</li></ol><div class=\"memo-box\"><strong>🧠 背诵版：</strong>独立用旧频、保护带用缝、带内借 LTE 一格——都是 180kHz。</div><div class=\"explain-err\">⚠ 易错点：独立部署不是「新建运营商」而是重耕 GSM 频段；三种模式名称别写成「室内/室外/增强」。</div>"
   },
   {
     "id": "IOT-5-4",
     "level": 5,
     "type": "fill",
-    "num": "填空 14",
-    "src": "原卷 · 微微网从设备数",
+    "num": "填空 14 / 蓝笔 #11",
+    "src": "教材第4章 · 原第5题（已按官方答案校正）",
     "parts": [
       "一个蓝牙微微网可以连接",
-      "7",
+      "8",
       "台处于活动模式的设备。"
     ],
-    "tip": "1 个主设备 + 7 个活动从设备 = 一个微微网最多 8 台设备在跑。",
-    "answerHtml": "<ol><li>微微网：1 个主设备 + 最多 7 个处于活动（active）模式的从设备。</li><li>若含主设备，一个微微网最多 8 台活动设备。</li><li>更多从设备可处于 park/sniff 等低功耗状态。</li></ol><div class=\"explain-err\">⚠ 易错点：填 7（因为题目问「处于活动模式的设备」即从设备）；不要填 8。</div>"
+    "tip": "教材官方参考答案为 8（含 1 台主设备 + 最多 7 台活动从设备）；若题干专指「从设备」则是 7 台。",
+    "answerHtml": "<ol><li>微微网：由 1 台主设备（Master）+ 最多 7 台处于活动（active）模式的从设备（Slave）组成，合计最多 8 台活动设备。</li><li>《物联网通信技术及应用（第2版）》第 4 章原第 5 题官方参考答案明确为「8」。</li><li>更多从设备可处于休眠/停泊（park/sniff）等低功耗状态。</li></ol><div class=\"explain-err\">⚠ 易错点：本题问「处于活动模式的设备」而非「从设备」，按教材官方参考答案填 8（1 主 + 7 从）；若题目明确问「活动从设备数」则填 7。</div>"
+  },
+  {
+    "id": "IOT-B24",
+    "level": 5,
+    "type": "fill",
+    "num": "蓝笔 #24",
+    "src": "教材第7章 · 原第3题",
+    "parts": [
+      "LoRa 提供了一种基于",
+      "线性扩频",
+      "技术的超远距离无线传输方案。"
+    ],
+    "tip": "LoRa 核心物理层技术 = 线性扩频（CSS，Chirp Spread Spectrum），换取超远距离与抗干扰。",
+    "answerHtml": "<ol><li>LoRa 采用线性调频扩频（线性扩频，CSS）技术，将窄带信号展宽到较宽频带发送。</li><li>线性扩频具备高接收灵敏度、抗多径衰落与抗干扰能力，实现公里级超远距离低功耗通信。</li></ol><div class=\"explain-err\">⚠ 易错点：区分两道 LoRa 填空——「基于____技术的超远距离无线传输方案」填「线性扩频」；「调制解调器采用了____和前向纠错技术」填「扩频调制」。</div>"
+  },
+  {
+    "id": "IOT-B26",
+    "level": 5,
+    "type": "fill",
+    "num": "蓝笔 #26",
+    "src": "教材第7章 · 原第7题",
+    "parts": [
+      "LoRa 采用",
+      "循环纠错编码",
+      "进行前向错误检测与纠错。"
+    ],
+    "tip": "LoRa 的前向纠错（FEC）实现方式 = 循环纠错编码。",
+    "answerHtml": "<ol><li>LoRa 在物理层帧结构中引入循环纠错编码（Cyclic Error Correction Coding），实现前向错误检测与纠错（FEC）。</li><li>接收端可直接纠正突发干扰导致的误码，减少重传、降低终端功耗。</li></ol><div class=\"explain-err\">⚠ 易错点：牢记教材标准术语「循环纠错编码」，别只写「纠错码」或「奇偶校验」。</div>"
+  },
+  {
+    "id": "IOT-B27",
+    "level": 5,
+    "type": "fill",
+    "num": "蓝笔 #27",
+    "src": "教材第7章 · 原第11题",
+    "parts": [
+      "NB-IoT 的特点包括",
+      "广覆盖",
+      "、",
+      "低功耗",
+      "、",
+      "低成本",
+      "和",
+      "大连接",
+      "（注：原题印 5 空，教材官方参考答案原文为以上 4 项）。"
+    ],
+    "tip": "NB-IoT 四大核心特点（一广两低一大）：广覆盖、低功耗、低成本、大连接。",
+    "answerHtml": "<ol><li>广覆盖：比 GSM 提升约 20dB 增益，室内与地下室穿透能力强。</li><li>低功耗：引入 PSM/eDRX 节电模式，电池寿命可达数年至 10 年。</li><li>低成本：180kHz 窄带、半双工、单天线，模组成本低。</li><li>大连接：单扇区可支持数万级海量物联网终端接入。</li></ol><div class=\"explain-err\">⚠ 易错点：原题印了 5 条横线但教材官方参考答案原文只给这 4 项（广覆盖、低功耗、低成本、大连接）；若考场遇 5 空可补充「优架构 / 低速率」。</div>"
+  },
+  {
+    "id": "IOT-B28",
+    "level": 5,
+    "type": "fill",
+    "num": "蓝笔 #28",
+    "src": "教材第7章 · 原第12题",
+    "parts": [
+      "NB-IoT 支持",
+      "独立部署",
+      "、",
+      "保护频段部署",
+      "和",
+      "频段带内部署",
+      "三种部署方式。"
+    ],
+    "tip": "NB-IoT 三种部署（教材填空准确全称）：独立部署、保护频段部署、频段带内部署。",
+    "answerHtml": "<ol><li>独立部署（Standalone）：利用独立频段（如重耕 GSM 频谱）部署。</li><li>保护频段部署（Guard-band）：利用 LTE 载波边缘未使用的保护频段部署。</li><li>频段带内部署（In-band）：占用 LTE 载波内部的 1 个资源块（180kHz）部署。</li></ol><div class=\"explain-err\">⚠ 易错点：填空题优先按教材官方答案写全称「独立部署、保护频段部署、频段带内部署」。</div>"
+  },
+  {
+    "id": "IOT-B29",
+    "level": 5,
+    "type": "fill",
+    "num": "蓝笔 #29",
+    "src": "教材第7章 · 原第18题",
+    "parts": [
+      "NB-IoT 的 MME 主要负责",
+      "信令",
+      "处理部分。"
+    ],
+    "tip": "MME（移动性管理实体）管控制面 → 主要负责「信令」处理。",
+    "answerHtml": "<ol><li>MME（Mobility Management Entity，移动性管理实体）是 LTE/NB-IoT 核心网（EPC）的控制面核心网元。</li><li>主要负责终端接入鉴权、移动性管理、寻呼、承载建立等信令处理；用户面数据转发由 SGW/PGW 负责。</li></ol><div class=\"explain-err\">⚠ 易错点：MME 管「信令」（控制面），不要写成「数据」或「射频」。</div>"
   },
   {
     "id": "IOT-6-1",
@@ -530,7 +790,7 @@
     "level": 6,
     "type": "fill",
     "num": "填空 2",
-    "src": "原卷 · ZigBee 原语",
+    "src": "原卷 / 蓝笔 #8 · ZigBee 原语",
     "parts": [
       "ZigBee 原语有四种类型，分别是",
       "请求原语",
@@ -554,8 +814,96 @@
       "应用层",
       "层（原卷两次出现：填空 13 与填空 18）。"
     ],
-    "tip": "IEEE 802.15.4 只规定了最底下两层（物理层+MAC），上面两层（网络层+应用层）是 ZigBee 联盟定的。",
-    "answerHtml": "<ol><li>IEEE 802.15.4 定义：物理层（PHY）和 MAC 层。</li><li>ZigBee 联盟定义：网络层（NWK）和应用层（APL，含 APS、ZDO、AF）。</li><li>每层通过 SAP 为上层提供服务。</li></ol><div class=\"explain-err\">⚠ 易错点：填「网络层、应用层」；别填「物理层、MAC 层」（那是 IEEE 802.15.4 定义的）。</div>"
+    "tip": "IEEE 802.15.4 只规定了最底下两层（物理层+数据链路层/MAC），上面两层（网络层+应用层）是 ZigBee 联盟定的。",
+    "answerHtml": "<ol><li>IEEE 802.15.4 定义：物理层（PHY）和数据链路层（MAC 层）。</li><li>ZigBee 联盟定义：网络层（NWK）和应用层（APL，含 APS、ZDO、AF）。</li><li>每层通过 SAP 为上层提供服务。</li></ol><div class=\"explain-err\">⚠ 易错点：填「网络层、应用层」；别填「物理层、MAC 层」（那是 IEEE 802.15.4 定义的）。</div>"
+  },
+  {
+    "id": "IOT-B03",
+    "level": 6,
+    "type": "fill",
+    "num": "蓝笔 #3",
+    "src": "教材第3章 · 原第8题",
+    "parts": [
+      "ZigBee 协议栈共包括四个层次，分别为",
+      "物理层",
+      "、",
+      "数据链路层",
+      "、",
+      "网络层",
+      "和应用层。"
+    ],
+    "tip": "ZigBee 协议栈四层自下而上：物理层 → 数据链路层 → 网络层 → 应用层。",
+    "answerHtml": "<ol><li>自下而上四个层次：物理层（PHY）、数据链路层（MAC）、网络层（NWK）、应用层（APL）。</li><li>底层两层（物理层、数据链路层）由 IEEE 802.15.4 定义；上层两层（网络层、应用层）由 ZigBee 联盟制定。</li></ol><div class=\"explain-err\">⚠ 易错点：按教材官方答案第 2 空写「数据链路层」（不要漏掉或写成传输层）。</div>"
+  },
+  {
+    "id": "IOT-B04",
+    "level": 6,
+    "type": "fill",
+    "num": "蓝笔 #4",
+    "src": "教材第3章 · 原第9题",
+    "parts": [
+      "ZigBee 协议栈的物理层和",
+      "数据链路层",
+      "由 IEEE 802.15.4 标准定义。"
+    ],
+    "tip": "IEEE 802.15.4 定义底层两层：物理层 + 数据链路层（含 MAC 子层）。",
+    "answerHtml": "<ol><li>IEEE 802.15.4 负责制定 ZigBee 协议栈的底层标准：物理层和数据链路层（媒体访问控制 MAC 层）。</li><li>网络层和应用层则由 ZigBee 联盟制定。</li></ol><div class=\"explain-err\">⚠ 易错点：教材官方参考答案填「数据链路层」。</div>"
+  },
+  {
+    "id": "IOT-B05",
+    "level": 6,
+    "type": "fill",
+    "num": "蓝笔 #5",
+    "src": "教材第3章 · 原第10题",
+    "parts": [
+      "ZigBee 协议栈的网络层和应用层标准由",
+      "ZigBee 联盟",
+      "制定。"
+    ],
+    "tip": "底两层找 IEEE 802.15.4，顶两层（网络层 + 应用层）找 ZigBee 联盟。",
+    "answerHtml": "<ol><li>ZigBee 联盟在 IEEE 802.15.4 之上制定了网络层（组网与路由）和应用层规范。</li><li>与「填空 13/18」互为正反考题，务必双向记牢。</li></ol><div class=\"explain-err\">⚠ 易错点：别写成「IEEE」——IEEE 802.15.4 只制定底两层。</div>"
+  },
+  {
+    "id": "IOT-B06",
+    "level": 6,
+    "type": "fill",
+    "num": "蓝笔 #6",
+    "src": "教材第3章 · 原第11题",
+    "parts": [
+      "ZigBee 协议栈的每个协议层都有一个",
+      "数据实体",
+      "和管理实体。"
+    ],
+    "tip": "ZigBee 每层标配两个实体：数据实体（传数据）+ 管理实体（管控制与配置）。",
+    "answerHtml": "<ol><li>ZigBee 协议栈每一层都包含数据实体（Data Entity，提供数据传输服务）和管理实体（Management Entity，提供层管理服务）。</li><li>两个实体分别通过各自的服务访问点（SAP）向上层提供服务。</li></ol><div class=\"explain-err\">⚠ 易错点：填「数据实体」，不要写成「控制实体」或「应用实体」。</div>"
+  },
+  {
+    "id": "IOT-B07",
+    "level": 6,
+    "type": "fill",
+    "num": "蓝笔 #7",
+    "src": "教材第3章 · 原第15题",
+    "parts": [
+      "父节点会为第一个与它关联的路由器节点分配比自己大",
+      "1",
+      "的地址。"
+    ],
+    "tip": "ZigBee 分布式树形地址分配（Cskip）：父节点给第 1 个关联路由器分「父地址 + 1」。",
+    "answerHtml": "<ol><li>在 ZigBee 分布式地址分配机制中，协调器地址为 0，第一个与其关联的路由器地址为 0 + 1 = 1。</li><li>一般地，父节点为第 1 个关联的子路由器分配比自身网络地址大 1 的地址，后续子路由器按间隔 Cskip(d) 递增。</li></ol><div class=\"explain-err\">⚠ 易错点：记住是「大 1」，且注意对象是「第一个与它关联的路由器节点」。</div>"
+  },
+  {
+    "id": "IOT-B09",
+    "level": 6,
+    "type": "fill",
+    "num": "蓝笔 #9",
+    "src": "教材第3章 · 原第30题",
+    "parts": [
+      "ZigBee 网络中 16 位网络地址是在节点加入网络时由",
+      "父节点",
+      "动态分配，仅用于路由机制和网络中的数据传输。"
+    ],
+    "tip": "64 位 IEEE 地址出厂全球唯一；16 位网络短地址入网时由「父节点」动态分配。",
+    "answerHtml": "<ol><li>ZigBee 设备有两种地址：出厂固化的 64 位扩展（MAC）地址，以及入网时由父节点动态分配的 16 位网络短地址。</li><li>16 位网络地址长度短、开销小，仅用于网络内部路由机制与数据传输。</li></ol><div class=\"explain-err\">⚠ 易错点：16 位短地址由「父节点」动态分配（协调器或路由器都可能作为父节点），别只写「终端节点」。</div>"
   }
 ];
 
@@ -566,58 +914,61 @@
     iconBg: "linear-gradient(135deg, #10b981, #0ea5e9)",
     brandTitle: "物联网通信道场",
     brandSub: "物联网通信技术",
-    heroTag: "同步 iot-quest 题库 · 6 大主题 28 题（原卷填空合并 15 题 + 13 道简答/设计）",
+    heroTag: "iot-quest 原卷 28 题 + 教材蓝笔圈出填空新增 23 题 · 6 大主题共 51 题",
     heroTitle: "物联网通信道场 ·",
-    heroDesc: (summary, xp) => `同步 iot-quest 全部 6 大模块拆成 6 个闯关主题（${summary}）。填空题支持「遮罩背诵模式」与展开解析；简答与系统设计题附采分点、背诵版、易错点及三层矢量框图，点亮掌握攒满 ${xp} XP。`,
+    heroDesc: (summary, xp) => `整合 iot-quest 核心考题与教材第 2~8 章蓝笔圈出填空题（共 6 个闯关主题：${summary}）。填空题支持「📖 背题/核对 ↔ 🎯 自测/遮罩」切换与分步解析；简答与系统设计题附采分点、背诵版、易错点及三层矢量框图，刷满 ${xp} XP。`,
     stat3: (qs) => ({ val: qs.filter(q => q.type === "draw").length, lbl: "框图 / 系统设计矢量图" }),
     ranks: ["还没出发", "信号新兵", "调制学徒", "短距技师", "组网专家", "系统架构师", "物联网通信宗师"],
     examModes: [
-      { id: "mix", label: "🎲 随机 10 题（混合）", count: 10 },
-      { id: "fill", label: "⚡ 15 题填空全刷", count: 15, types: ["fill"] },
+      { id: "mix", label: "🎲 随机 15 题（混合）", count: 15 },
+      { id: "fill", label: "⚡ 20 题填空速刷", count: 20, types: ["fill"] },
       { id: "big", label: "🔥 6 题简答/设计专练", count: 6, types: ["short", "draw"] }
     ],
     strategies: [
-      { h: "🎯 保及格突击路线（约 40 分钟）", p: "先拿下 <strong>第 6 关两道 ZigBee 设计大题</strong>（共用感知层—网络层—应用层万能三层框图）和 <strong>第 1 关数字通信系统框图 + 性能指标</strong>，再背熟第 5 关 FFD/RFD 与 NB-IoT 三种部署模式。" },
-      { h: "🔥 冲高分完整路线（约 90 分钟）", p: "按 1→6 关顺序通关，填空题开<strong>「遮罩背诵模式」</strong>逐空默背；简答重点记三兄弟对比（距离/速率/功耗/标准）、Ad-Hoc 7 条特点、大区制 vs 小区制、微微网与散射网。" },
-      { h: "🖨️ 考前 10 分钟速查", p: "打开<strong>「考前速查表」</strong>，集中核对背诵版口诀与易错点：蓝牙 2.4GHz / 1600 跳 / 7 台活动从设备、二代证 13.56MHz / ISO 14443、NB-IoT 三模式均 180kHz、ZigBee 联盟定网络层 + 应用层。" }
+      { h: "🎯 保及格突击路线（约 45 分钟）", p: "先拿下 <strong>第 6 关两道 ZigBee 设计大题</strong>（共用感知层—网络层—应用层万能三层框图）和 <strong>第 1 关数字通信系统框图 + 性能指标</strong>，再速刷全部蓝笔高频填空（尤其是第 3~8 章数字与术语）。" },
+      { h: "🔥 冲高分完整路线（约 100 分钟）", p: "按 1→6 关顺序先用<strong>「📖 背题/核对模式」</strong>过一遍红字填空，再切<strong>「🎯 自测/遮罩模式」</strong>逐空默背；简答重点记三兄弟对比、Ad-Hoc 7 条特点、大区制 vs 小区制、微微网与散射网、NB-IoT 三部署。" },
+      { h: "🖨️ 考前 10 分钟速查", p: "打开<strong>「考前速查表」</strong>，集中核对蓝笔易混数字：蓝牙 79×1MHz / 4.0 用 40×2MHz / 微微网 8 台（官方答案）、RFID 低频 125KHz / 高频 6.75·13.56·27.125MHz / UHF 3~5m、LoRa 线性扩频+循环纠错编码、NB-IoT 四特点与 MME 信令、4G TD-LTE/FDD-LTE。" }
     ],
     cheatHtml: `
     <div class="formula-grid">
       <div class="formula-card">
-        <h4>📶 通信基础与物联网三层</h4>
+        <h4>📶 通信基础与短距无线</h4>
         <ul>
           <li>数字通信框图（9 块 + 噪声源）：信源 → 信源编码 → 信道编码 → 调制 → <strong>信道（噪声源）</strong> → 解调 → 信道译码 → 信源译码 → 信宿</li>
-          <li>模拟指标：有效性 = <strong>频带宽度</strong>，可靠性 = <strong>输出信噪比</strong></li>
-          <li>数字指标：有效性 = <strong>传输速率 / 频带利用率</strong>，可靠性 = <strong>差错率（误码/误信率）</strong></li>
-          <li>广义调制 = <strong>基带调制 + 带通（频带）调制</strong>；LoRa = <strong>扩频调制（CSS）+ 前向纠错</strong></li>
-          <li>物联网三层：<strong>感知控制层 → 网络层 → 应用层</strong>；发展趋势：<strong>宽带 + 移动</strong></li>
+          <li>模拟指标：有效性 = <strong>频带宽度</strong>，可靠性 = <strong>输出信噪比</strong>；数字：<strong>传输速率 / 频带利用率</strong> + <strong>差错率</strong></li>
+          <li>广义调制 = <strong>基带 + 频带（载波/带通）</strong>；物联网三层：<strong>感知控制层 → 网络层 → 应用层</strong>；趋势：<strong>宽带 + 移动</strong></li>
+          <li>短距三兄弟：距离/速率 <strong>WiFi &gt; ZigBee &gt; 蓝牙</strong>，功耗 <strong>WiFi &gt; 蓝牙 &gt; ZigBee</strong>；标准 802.15.1 / 802.15.4 / 802.11</li>
+          <li>蓝牙：2.4GHz ISM、跳频 <strong>1600 次/秒</strong>、<strong>79 频道 × 1MHz</strong>（蓝牙 4.0：<strong>40 频道 × 2MHz</strong>）；收发器 = 锁相环 + 发送/接收模块</li>
+          <li>Wi-Fi：拓扑 = <strong>基础结构 + 自组网</strong>；AP 基本模式 = <strong>接入点模式</strong>；<strong>无线路由器</strong>内置 AP；Ad-Hoc 节点<strong>平等</strong>、临时快速自组网</li>
         </ul>
       </div>
       <div class="formula-card">
-        <h4>🔵 短距三兄弟与蜂窝通信</h4>
+        <h4>🐝 蜂窝移动通信与 4G</h4>
         <ul>
-          <li>距离/速率：<strong>WiFi &gt; ZigBee &gt; 蓝牙</strong>；功耗：<strong>WiFi &gt; 蓝牙 &gt; ZigBee</strong>（考试口径）</li>
-          <li>标准：蓝牙 <strong>802.15.1</strong>、ZigBee <strong>802.15.4</strong>、WiFi <strong>802.11</strong></li>
-          <li>蓝牙：<strong>2.4GHz ISM</strong>，跳频 <strong>1600 次/秒</strong>；收发器 = 锁相环 + <strong>发送模块 + 接收模块</strong></li>
-          <li>WiFi 拓扑：<strong>基础结构 + 自组网</strong>；AP 基本模式 = <strong>AP（接入点）模式</strong></li>
-          <li>六边形小区：面积最大（近圆）、无缝覆盖、基站最少、便于频率复用；大区制=集群（1 基站大功率小容量）vs 小区制=蜂窝（多基站小功率大容量）</li>
+          <li>六边形小区：面积最大（近圆）、无缝覆盖、基站最少、便于频率复用</li>
+          <li>大区制 = 集群（1 基站、天线高功率大、容量小）；小区制 = 蜂窝（划<strong>整个服务区</strong>为若干小无线区，负责本区<strong>移动通信</strong>联络控制）</li>
+          <li>CDMA：一种<strong>扩频多址</strong>数字式通信技术，可用于 2G 和 3G 任意协议</li>
+          <li>4G 两种制式：<strong>TD-LTE</strong> 和 <strong>FDD-LTE</strong></li>
         </ul>
       </div>
       <div class="formula-card">
-        <h4>🏷️ RFID 与蓝牙/NB-IoT 组网</h4>
+        <h4>🏷️ RFID、蓝牙组网与 LPWAN</h4>
         <ul>
-          <li>RFID 耦合：<strong>电感耦合</strong>（近场）+ <strong>电磁反向散射耦合</strong>（远场，负载调制改反射波）</li>
-          <li>天线谐振：读写器<strong>串联谐振</strong>、标签<strong>并联谐振</strong>；二代证 = <strong>13.56MHz / ISO/IEC 14443（Type B）</strong></li>
-          <li>微微网 = <strong>1 主 + 最多 7 台活动从设备</strong>；多微微网共享设备互连 = <strong>散射网</strong></li>
-          <li>NB-IoT 三模式（均 <strong>180kHz</strong>）：<strong>独立部署</strong>（重耕 GSM）、<strong>保护带</strong>（LTE 保护带）、<strong>带内</strong>（占 LTE 一个 PRB）</li>
+          <li>RFID 三组成（教材填空）：<strong>电子标签 + 读写器 + 系统高层</strong>；二代证 = <strong>13.56MHz / ISO/IEC 14443（Type B）</strong></li>
+          <li>频段与距离：低频 <strong>125KHz</strong>；高频 <strong>6.75MHz、13.56MHz、27.125MHz</strong>；超高频距离 <strong>3~5m</strong></li>
+          <li>耦合与谐振：<strong>电感耦合</strong>（变压器初级 = <strong>读写器一方天线</strong>、次级 = <strong>射频标签一方天线</strong>）+ <strong>电磁（反向）散射耦合</strong>；读<strong>串联</strong>、标<strong>并联</strong></li>
+          <li>微微网 = <strong>1 主 + 7 从（教材填空官方答案 8 台活动设备）</strong>；多网互连 = <strong>散射网</strong></li>
+          <li>LoRa：<strong>线性扩频（扩频调制）</strong>+ <strong>循环纠错编码</strong>（前向纠错）</li>
+          <li>NB-IoT：四特点 <strong>广覆盖、低功耗、低成本、大连接</strong>；三部署（180kHz）<strong>独立部署、保护频段部署、频段带内部署</strong>；MME 负责<strong>信令</strong>处理</li>
         </ul>
       </div>
       <div class="formula-card">
-        <h4>🟢 ZigBee 与系统设计模板</h4>
+        <h4>🟢 ZigBee 协议栈与系统设计</h4>
         <ul>
-          <li>四种原语：<strong>请求 → 指示 → 响应 → 确认</strong></li>
-          <li>IEEE 802.15.4 定义 PHY + MAC；ZigBee 联盟定义 <strong>网络层 + 应用层</strong></li>
-          <li>FFD 全功能（协调器/路由，和谁都能通）；RFD 精简功能（只能当终端、只能找 FFD）</li>
+          <li>四层次：<strong>物理层、数据链路层、网络层、应用层</strong>；每层含<strong>数据实体</strong> + 管理实体</li>
+          <li>分层归属：IEEE 802.15.4 定义<strong>物理层 + 数据链路层</strong>；<strong>ZigBee 联盟</strong>制定<strong>网络层 + 应用层</strong></li>
+          <li>地址分配：16 位网络地址由<strong>父节点</strong>动态分配；首个关联路由器地址比父节点大 <strong>1</strong></li>
+          <li>四种原语：<strong>请求 → 指示 → 响应 → 确认</strong>；FFD 全功能（协调器/路由）vs RFD 精简功能（只能当终端、只找 FFD）</li>
           <li>设计题万能三层：<strong>感知层</strong>（传感器/标签/LED/腕带 RFD）→ <strong>网络层</strong>（ZigBee 协调器 + 路由器 Mesh + 网关）→ <strong>应用层</strong>（上位机/数据库/阈值报警）</li>
         </ul>
       </div>
